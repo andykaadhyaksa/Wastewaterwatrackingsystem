@@ -1248,7 +1248,7 @@ body{font-family:'Plus Jakarta Sans','Poppins',system-ui,sans-serif;font-variant
 </style>
 <style id="tidy">
 /* ═══ RAPI: header 2 baris + baris kegiatan berkolom ═══ */
-#paHead{grid-column:1/-1;position:sticky;top:50px;z-index:16;background:var(--bg);padding:8px 0 8px;margin-bottom:4px}
+#paHead{grid-column:1/-1;position:sticky;top:var(--pa-top-1,50px);z-index:16;background:var(--bg);padding:8px 0 8px;margin-bottom:4px}
 #paHead .simple-page-hd{display:flex;align-items:center;gap:16px;margin:0 0 8px}
 #paHead .simple-page-hd p{display:none}
 #paHead .simple-page-hd .pa-stats{order:0;margin:0 0 0 auto;display:flex;gap:8px;position:static;background:none;border:0;box-shadow:none;overflow:visible}
@@ -1286,7 +1286,7 @@ body{font-family:'Plus Jakarta Sans','Poppins',system-ui,sans-serif;font-variant
 #stepNav{top:66px}
 
 /* Header: judul + chip, lalu bar aksi — dengan jarak jelas */
-#paHead{top:58px;padding:14px 0 14px}
+#paHead{top:var(--pa-top-1,58px);padding:14px 0 14px}
 #paHead .simple-page-hd{margin:0 0 14px;gap:18px}
 #paHead .simple-page-hd h2{font-size:1.35rem}
 #paHead .simple-page-hd .pa-stats{gap:10px}
@@ -1449,12 +1449,14 @@ body{font-family:'Plus Jakarta Sans','Poppins',system-ui,sans-serif;font-variant
 #paHead .pa-search{width:170px;padding-left:32px;background-position:10px center}
 
 /* Daftar = satu tabel */
-#paCards{--pr-cols:54px minmax(110px,1fr) 112px minmax(220px,2.2fr) 104px 78px 112px minmax(90px,.8fr) 78px 120px 26px;
-  display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);overflow:hidden;container-type:inline-size}
-#paCards[data-grp="0"]{--pr-cols:54px minmax(110px,1fr) 112px minmax(220px,2.2fr) 104px 78px 112px minmax(90px,.8fr) 78px 26px}
+#paCards{--pr-cols:54px minmax(110px,1fr) 112px minmax(220px,2.2fr) 104px 78px 150px 78px 120px 26px;
+  display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);container-type:inline-size}
+#paCards[data-grp="0"]{--pr-cols:54px minmax(110px,1fr) 112px minmax(220px,2.2fr) 104px 78px 150px 78px 26px}
 #paCards:empty{display:none}
 
 .pr-head,#paCards .pa-card.pr{display:grid;grid-template-columns:var(--pr-cols);column-gap:8px;align-items:center;padding:0 12px}
+#paCards .pr-head{position:sticky;top:var(--pa-top-3,150px);z-index:11;box-shadow:0 1px 0 var(--line);border-radius:12px 12px 0 0}
+#paCards>.pa-card.pr:last-child,#paCards>.pa-group-wrap:last-child .pa-group-footer,#paCards>.pa-group-wrap:last-child:not(:has(.pa-group-footer)) .pa-card.pr:last-child{border-radius:0 0 12px 12px}
 .pr-head{padding-top:6px;padding-bottom:6px;background:var(--line-soft);border-bottom:1px solid var(--line);font-size:.68rem;font-weight:700;color:var(--muted);line-height:1.2}
 .pr-head .pr-n{text-align:center}
 .pr-head .pr-bo,.pr-head .pr-lo{text-align:right;padding-right:8px}
@@ -1517,9 +1519,9 @@ body{font-family:'Plus Jakarta Sans','Poppins',system-ui,sans-serif;font-variant
 @container (max-width:1060px){
   .pr-head{display:none}
   #paCards .pa-card.pr,#paCards[data-grp="0"] .pa-card.pr{grid-template-columns:52px 96px minmax(0,1fr) 78px 26px;
-    grid-template-areas:"n nm nm nm x" ". bm bi bo ." ". . bs . ." ". lm li lo ." ". g g g .";row-gap:4px;padding-top:8px;padding-bottom:8px}
+    grid-template-areas:"n nm nm nm x" ". bm bi bo ." ". . bs . ." ". lm lm lo ." ". g g g .";row-gap:4px;padding-top:8px;padding-bottom:8px}
   .pr .pr-n{grid-area:n}.pr .pr-nm{grid-area:nm}.pr .pr-bm{grid-area:bm}.pr .pr-bi{grid-area:bi}.pr .pr-bs{grid-area:bs}.pr .pr-bo{grid-area:bo}
-  .pr .pr-lm{grid-area:lm}.pr .pr-li{grid-area:li}.pr .pr-lo{grid-area:lo}.pr .pr-g{grid-area:g}.pr .pr-x{grid-area:x}
+  .pr .pr-lm{grid-area:lm}.pr .pr-lo{grid-area:lo}.pr .pr-g{grid-area:g}.pr .pr-x{grid-area:x}
   .pr .pr-bo,.pr .pr-lo{align-self:end}
   .pr .pr-bm::before,.pr .pr-lm::before{display:block;font-size:.62rem;font-weight:700;margin-bottom:2px}
   .pr .pr-bm::before{content:"Sumber air baku";color:#0077cc}
@@ -1530,8 +1532,8 @@ body{font-family:'Plus Jakarta Sans','Poppins',system-ui,sans-serif;font-variant
 /* ═══ PENGGUNAAN AIR v5 — nama kegiatan lebih lebar, spasi lebih lega, rekap IPAL ringkas ═══ */
 
 /* Tabel kegiatan: kolom nama diperlebar, jarak antar kolom & baris ditambah */
-#paCards{--pr-cols:58px minmax(150px,1.4fr) 112px minmax(170px,1.4fr) 104px 76px 112px minmax(64px,.5fr) 76px 104px 28px;border-radius:14px}
-#paCards[data-grp="0"]{--pr-cols:58px minmax(150px,1.4fr) 112px minmax(170px,1.4fr) 104px 76px 112px minmax(64px,.5fr) 76px 28px}
+#paCards{--pr-cols:58px minmax(150px,1.4fr) 112px minmax(170px,1.4fr) 104px 76px 168px 76px 104px 28px;border-radius:14px}
+#paCards[data-grp="0"]{--pr-cols:58px minmax(150px,1.4fr) 112px minmax(170px,1.4fr) 104px 76px 168px 76px 28px}
 .pr-head,#paCards .pa-card.pr{column-gap:12px;padding-left:16px;padding-right:16px}
 .pr-head{padding-top:11px;padding-bottom:11px;font-size:.7rem;letter-spacing:.01em}
 #paCards .pa-card.pr{padding-top:10px;padding-bottom:10px;min-height:56px}
@@ -1561,14 +1563,14 @@ html[data-theme="dark"] .pr-std b,html[data-theme="dark"] .pr-head .pr-bs{color:
 /* Kontainer sempit: baris bertumpuk, tetap lega */
 @container (max-width:1190px){
   .pr .pr-n{grid-area:n}.pr .pr-nm{grid-area:nm}.pr .pr-bm{grid-area:bm}.pr .pr-bi{grid-area:bi}.pr .pr-bs{grid-area:bs}.pr .pr-bo{grid-area:bo}
-  .pr .pr-lm{grid-area:lm}.pr .pr-li{grid-area:li}.pr .pr-lo{grid-area:lo}.pr .pr-g{grid-area:g}.pr .pr-x{grid-area:x}
+  .pr .pr-lm{grid-area:lm}.pr .pr-lo{grid-area:lo}.pr .pr-g{grid-area:g}.pr .pr-x{grid-area:x}
   .pr .pr-bo,.pr .pr-lo{align-self:end}
   .pr .pr-bm::before,.pr .pr-lm::before{display:block;font-size:.62rem;font-weight:700;margin-bottom:2px}
   .pr .pr-bm::before{content:"Sumber air baku";color:#0077cc}
-  .pr .pr-lm::before{content:"Sumber air limbah";color:#0b7a62}
+  .pr .pr-lm::before{content:"Air limbah";color:#0b7a62}
   .pr-head{display:none}
   #paCards .pa-card.pr,#paCards[data-grp="0"] .pa-card.pr{grid-template-columns:28px 112px minmax(0,1fr) 84px 28px;
-    grid-template-areas:"n nm nm nm x" ". bm bi bo ." ". . bs . ." ". lm li lo ." ". g g g .";
+    grid-template-areas:"n nm nm nm x" ". bm bi bo ." ". . bs . ." ". lm lm lo ." ". g g g .";
     row-gap:8px;column-gap:12px;padding:14px 16px}
   #paCards .pa-card.pr{min-height:0}
 }
@@ -1903,7 +1905,140 @@ html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::pla
 html[data-theme="dark"] .leaflet-tile-pane,html[data-theme="dark"] img.leaflet-tile{filter:brightness(.75) contrast(1.05)}
 html[data-theme="dark"][data-theme="dark"] .hd-reg{color:#75fadf!important}html[data-theme="dark"][data-theme="dark"] .fg input.mf{background:#463914!important;color:#eeca7c!important;border-color:#635330!important}html[data-theme="dark"][data-theme="dark"] .mb{background:#5a4613!important;color:#eeca7c!important}html[data-theme="dark"][data-theme="dark"] .removal-section{background:var(--accent-soft,#214137)!important}html[data-theme="dark"][data-theme="dark"] .removal-section .sub-lbl{color:var(--accent,#77f3d0)!important}html[data-theme="dark"][data-theme="dark"] .removal-table th{background:var(--faint,#323232)!important}html[data-theme="dark"][data-theme="dark"] .rem-ok{color:#98e698!important}html[data-theme="dark"][data-theme="dark"] .rem-fail{color:#ff5858!important}html[data-theme="dark"][data-theme="dark"] .rem-na{color:#9e9e9e!important}html[data-theme="dark"][data-theme="dark"] .removal-info-bar{background:#0b2750!important;border:1px solid #2e415d!important}html[data-theme="dark"][data-theme="dark"] .removal-help{background:#5b4e0d!important}html[data-theme="dark"][data-theme="dark"] .removal-refs{background:#2d2d2d!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-wrap{border:1px solid #454545!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl th,html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl td{border-right:1px solid #525252!important;border-bottom:1px solid #525252!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl thead tr:first-child th{border-top:1px solid #525252!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl td:first-child,html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl th:first-child{border-left:1px solid #525252!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl th{background:#313e50!important;color:#bac7e5!important}html[data-theme="dark"][data-theme="dark"] .rem-freeze-no{background:#313e50!important}html[data-theme="dark"][data-theme="dark"] .rem-freeze-param{background:#313131!important}html[data-theme="dark"][data-theme="dark"] .rem-freeze-no.td-freeze{background:#2d2d2d!important}html[data-theme="dark"][data-theme="dark"] .rem-freeze-param.td-freeze{background:#313131!important}html[data-theme="dark"][data-theme="dark"] .rem-freeze-no::before{background:#666666!important}html[data-theme="dark"][data-theme="dark"] .rem-param-col{background:#313131!important}html[data-theme="dark"][data-theme="dark"] .rem-unit-col{color:#a1a1a1!important}html[data-theme="dark"][data-theme="dark"] .rem-inf-col{background:#2a2a2a!important}html[data-theme="dark"][data-theme="dark"] .rem-pct-cell{background:#5b4e0d!important}html[data-theme="dark"][data-theme="dark"] .rem-out-cell{background:#0a450a!important}html[data-theme="dark"][data-theme="dark"] .rem-outlet-col{background:#284a38!important;color:#a5e6c4!important}html[data-theme="dark"][data-theme="dark"] .rem-bm-col{background:#605311!important}html[data-theme="dark"][data-theme="dark"] input.rem-input{background:#614d0e!important}html[data-theme="dark"][data-theme="dark"] input.rem-input:focus{background:#242424!important}html[data-theme="dark"][data-theme="dark"] select.rem-sel{background:#5a530d!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl tr.rem-row-active>td,html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl tr.rem-row-active>th{background-color:rgba(125,104,20,0.7)!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl td.rem-col-active,html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl th.rem-col-active{background-color:rgba(21,72,135,0.6)!important}html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl tr.rem-row-active>td.rem-freeze-no,html[data-theme="dark"][data-theme="dark"] .removal-recap-tbl tr.rem-row-active>td.rem-freeze-param{background-color:rgba(125,104,20,0.85)!important}html[data-theme="dark"][data-theme="dark"] .dim-row.dim-extra{border-top:1px dashed var(--border,#454545)!important}html[data-theme="dark"][data-theme="dark"] .rt tr.rp td{background:#153821!important}html[data-theme="dark"][data-theme="dark"] .rt tr.rf td{background:#44150a!important}html[data-theme="dark"][data-theme="dark"] .sidebar{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .side-logo .side-logo-text{color:#cddff4!important}html[data-theme="dark"][data-theme="dark"] .side-logo .side-logo-text span{background:linear-gradient(90deg,#62d3b9,#54afd7)!important}html[data-theme="dark"][data-theme="dark"] .side-group-label{color:rgba(205,223,244,0.4)!important}html[data-theme="dark"][data-theme="dark"] .side-item{color:rgba(205,223,244,0.62)!important}html[data-theme="dark"][data-theme="dark"] .side-item:hover{color:#cddff4!important}html[data-theme="dark"][data-theme="dark"] .side-help{color:#cddff4!important}html[data-theme="dark"][data-theme="dark"] .side-help p{color:rgba(205,223,244,0.55)!important}html[data-theme="dark"][data-theme="dark"] .pa-ipal-badge{background:#133d5b!important;color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pa-card-del:hover{color:#dc6c61!important;background:#4a1414!important}html[data-theme="dark"][data-theme="dark"] .pa-card input.pa-auto{background:#284a2b!important;color:#8ad48d!important}html[data-theme="dark"][data-theme="dark"] .pa-result-pill-green{background:#284a2b!important}html[data-theme="dark"][data-theme="dark"] .pa-result-pill-green .pa-rp-val{color:#8ad48d!important}html[data-theme="dark"][data-theme="dark"] .pa-summary-pill.green{background:#284a2b!important;color:#8ad48d!important}html[data-theme="dark"][data-theme="dark"] .pa-group-btn{border:1px solid rgba(43,43,43,0.35)!important}html[data-theme="dark"][data-theme="dark"] .pa-group-btn:hover{background:rgba(36,36,36,0.15)!important}html[data-theme="dark"][data-theme="dark"] .pa-group-footer{background:#133d5b!important}html[data-theme="dark"][data-theme="dark"] .pa-group-footer-label{color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pa-group-footer-val{color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pa-del-btn:hover{color:var(--fail,#dc6c61)!important}html[data-theme="dark"][data-theme="dark"] .pa-tfoot td{background:#1e2b3d!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-group-table .td-green{color:#8ad48d!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-group-table tfoot td{background:#1e2b3d!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-group-ipal-tag{background:#133d5b!important;color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-group-ipal-title{color:#42b0ff!important;background:#133d5b!important}html[data-theme="dark"][data-theme="dark"] .pa-node-src{stroke:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pa-node-unassigned{stroke:#eaad52!important}html[data-theme="dark"][data-theme="dark"] .toggle::after{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .fl-tbl tr.fl-tbl-total td{background:#1e2b3d!important}html[data-theme="dark"][data-theme="dark"] .fl-tbl .fl-peak{background:#614d0e!important;color:#f79c57!important}html[data-theme="dark"][data-theme="dark"] .fl-info-box{background:#0b2750!important;border:1px solid #2e415d!important}html[data-theme="dark"][data-theme="dark"] .fx-kpi.pk{background:#614d0e!important}html[data-theme="dark"][data-theme="dark"] .fx-kpi.pk .fx-v{color:#f79c57!important}html[data-theme="dark"][data-theme="dark"] .fx-warn{background:#614d0e!important;color:#f2a475!important}html[data-theme="dark"][data-theme="dark"] .fx-gh td{background:#1b2435!important}html[data-theme="dark"][data-theme="dark"] .fx-gh:hover td{background:#1c2b43!important}html[data-theme="dark"][data-theme="dark"] .fx-tbl tr.fx-gh td.fx-lbl{background:#1b2435!important}html[data-theme="dark"][data-theme="dark"] #page_fluktuasi .fl-chart-legend .fl-cl-grp{background:#1a2c48!important}html[data-theme="dark"][data-theme="dark"] #page_fluktuasi .fl-chart-legend .fl-cl-grp .fl-grp-x{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #page_fluktuasi .fl-chart-legend .fl-cl-mem{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .fx-dl{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #page_fluktuasi .fl-chart-legend .fl-cl-item{background:#1c2839!important}html[data-theme="dark"][data-theme="dark"] .fx-mini tr.fx-total td{background:#1e2b3d!important}html[data-theme="dark"][data-theme="dark"] .fx-bar{background:#3b3f48!important}html[data-theme="dark"][data-theme="dark"] .fx-seg button{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .fx-scroll .fx-mini thead th{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .fx-tbl td.fx-pk{background:#614d0e!important;color:#f79c57!important}html[data-theme="dark"][data-theme="dark"] .fx-tbl tr.fx-total td{background:#1e2b3d!important}html[data-theme="dark"][data-theme="dark"] .fx-tbl tr.fx-total td.fx-pk{background:#977719!important}html[data-theme="dark"][data-theme="dark"] .fx-tbl tbody+tbody tr:first-child th{border-top:8px solid #2b2b2b!important}html[data-theme="dark"][data-theme="dark"] #paCards .pa-card.pr:hover .pr-grip{color:#8a98b2!important}html[data-theme="dark"][data-theme="dark"] .pr-grip:hover{background:#132c5b!important;color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] #paCards .pa-card.pr.pr-lifted{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pr-ph{background:#0c2452!important}html[data-theme="dark"][data-theme="dark"] .pa-ur button{background:#242424!important;color:#a4b7ce!important}html[data-theme="dark"][data-theme="dark"] .pa-ur button:hover:not(:disabled){background:#132c5b!important;color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .side-logo{border-bottom:1px solid rgba(43,43,43,0.1)!important}html[data-theme="dark"][data-theme="dark"] .side-logo .side-logo-text span{color:#5edece!important}html[data-theme="dark"][data-theme="dark"] .side-group-label{color:#8c9eb1!important}html[data-theme="dark"][data-theme="dark"] .side-item .side-ico{background:rgba(36,36,36,0.07)!important}html[data-theme="dark"][data-theme="dark"] .side-item:hover{background:rgba(36,36,36,0.08)!important}html[data-theme="dark"][data-theme="dark"] .side-item:hover .side-ico{background:rgba(36,36,36,0.12)!important}html[data-theme="dark"][data-theme="dark"] .side-item.active{background:rgba(36,36,36,0.12)!important}html[data-theme="dark"][data-theme="dark"] .side-help{background:rgba(36,36,36,0.06)!important;border:1px solid rgba(43,43,43,0.1)!important}html[data-theme="dark"][data-theme="dark"] .side-help:hover{border-color:rgba(43,43,43,0.2)!important}html[data-theme="dark"][data-theme="dark"] .side-help a{color:#5edece!important}html[data-theme="dark"][data-theme="dark"] .topbar{background:rgba(36,36,36,0.88)!important}html[data-theme="dark"][data-theme="dark"] .ipal-tab:hover:not(.active){background:rgba(36,36,36,0.7)!important}html[data-theme="dark"][data-theme="dark"] .ipal-tab.active{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .btn-tool[onclick^="resetApp"]:hover{background:#4f1313!important}html[data-theme="dark"][data-theme="dark"] .fg input,html[data-theme="dark"][data-theme="dark"] .fg select,html[data-theme="dark"][data-theme="dark"] .add-sel,html[data-theme="dark"][data-theme="dark"] .pa-card select,html[data-theme="dark"][data-theme="dark"] .pa-card input[type=text],html[data-theme="dark"][data-theme="dark"] .pa-card-name-input{background:#1c2839!important}html[data-theme="dark"][data-theme="dark"] .fg input:focus,html[data-theme="dark"][data-theme="dark"] .fg select:focus,html[data-theme="dark"][data-theme="dark"] .add-sel:focus,html[data-theme="dark"][data-theme="dark"] .pa-card select:focus,html[data-theme="dark"][data-theme="dark"] .pa-card input[type=text]:focus,html[data-theme="dark"][data-theme="dark"] .pa-card-name-input:focus{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .fg input.af,html[data-theme="dark"][data-theme="dark"] .pa-card input.pa-auto{background:#215046!important;color:#89f4dd!important}html[data-theme="dark"][data-theme="dark"] .tipe-btn,html[data-theme="dark"][data-theme="dark"] .shp-btn,html[data-theme="dark"][data-theme="dark"] .fl-ipal-btn{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-toolbar .btn-minimize-all{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .rt tr:hover td,html[data-theme="dark"][data-theme="dark"] .ref-table tr:hover td{background:#0a2148!important}html[data-theme="dark"][data-theme="dark"] .sum-card.pass{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .sum-card.fail{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .sum-card.warn{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #page_penggunaan_air.active>.pa-toolbar{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-stats{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-card-body .pa-pill-toggle{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-group-footer{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-search{background:#1c2839 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center!important}html[data-theme="dark"][data-theme="dark"] .pa-search:focus{background-color:#242424!important}html[data-theme="dark"][data-theme="dark"] #paEmptyHint,html[data-theme="dark"][data-theme="dark"] .pa-noresult{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-empty-actions button{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #paHead .pa-stat{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #paHead .pa-toolbar{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-card.is-collapsed:hover{background:#0a2144!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-group-ipal-block{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-group-table th{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-card:not(.is-collapsed){border-color:#2b3f5e!important}html[data-theme="dark"][data-theme="dark"] .pa-card:not(.is-collapsed) .pa-card-name-input:hover{background:#1c2839!important}html[data-theme="dark"][data-theme="dark"] .pa-card:not(.is-collapsed) .pa-card-name-input:focus{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-out-baku{background:#163c56!important;border-color:#203a65!important}html[data-theme="dark"][data-theme="dark"] .pa-card-body .pa-out-baku .pa-out-v{color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pa-out-limbah{background:#215046!important}html[data-theme="dark"][data-theme="dark"] .pa-card-body .pa-out-limbah .pa-out-v{color:#89f4dd!important}html[data-theme="dark"][data-theme="dark"] #paCards{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pr-head .pr-bm,html[data-theme="dark"][data-theme="dark"] .pr-head .pr-bi,html[data-theme="dark"][data-theme="dark"] .pr-head .pr-bo{color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pr-head .pr-lm,html[data-theme="dark"][data-theme="dark"] .pr-head .pr-li,html[data-theme="dark"][data-theme="dark"] .pr-head .pr-lo{color:#89f4dd!important}html[data-theme="dark"][data-theme="dark"] #paCards .pa-card.pr{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #paCards .pa-card.pr:hover{background:#0a1f49!important}html[data-theme="dark"][data-theme="dark"] #paCards .pa-card.pr:focus-within{background:#0b264c!important}html[data-theme="dark"][data-theme="dark"] #paCards .pr select,html[data-theme="dark"][data-theme="dark"] #paCards .pr input[type=text]{background:#1c2839!important}html[data-theme="dark"][data-theme="dark"] #paCards .pr select:focus,html[data-theme="dark"][data-theme="dark"] #paCards .pr input[type=text]:focus{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #paCards .pr input.pa-card-name-input[type=text]:hover{background:#1e2b3d!important}html[data-theme="dark"][data-theme="dark"] #paCards .pr input.pa-card-name-input[type=text]:focus{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pr-out-baku{background:#163c56!important;color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] .pr-out-limbah{background:#215046!important;color:#89f4dd!important}html[data-theme="dark"][data-theme="dark"] .pr-del:hover{background:#4f1313!important}html[data-theme="dark"][data-theme="dark"] #paCards .pa-group-wrap:not(.is-collapsed) .pa-group-body{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-grid{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-card.is-active{background:#0b234e!important}html[data-theme="dark"][data-theme="dark"] .pa-recap-card.is-total .pa-recap-val{color:#89f4dd!important}html[data-theme="dark"][data-theme="dark"] .ipal-tab .tab-pwr{background:#536171!important}html[data-theme="dark"][data-theme="dark"] .ipal-tab .tab-pwr i{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .ipal-tab .tab-del:hover{background:#4f1313!important}html[data-theme="dark"][data-theme="dark"] .ipal-tab.active .tab-rename:hover{background:#163c56!important}html[data-theme="dark"][data-theme="dark"] .tabs-more-item.active{background:#163c56!important}html[data-theme="dark"][data-theme="dark"] .tab-add:hover{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .tabs-scroll-btn:hover,html[data-theme="dark"][data-theme="dark"] .tabs-more-btn:hover{background:rgba(36,36,36,0.85)!important}html[data-theme="dark"][data-theme="dark"] .tab-add:hover{background:#163c56!important}html[data-theme="dark"][data-theme="dark"] #page_dashboard .tipe-btn.active .tipe-icon{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #qTotalFg .pa-mode-toggle{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #page_dashboard .uc-hd{background:#1f2a39!important}html[data-theme="dark"][data-theme="dark"] #page_dashboard .shp-btn{background:#242424!important}html[data-theme="dark"][data-theme="dark"] #page_dashboard .kl-calc{background:#1e2a37!important}html[data-theme="dark"][data-theme="dark"] .pa-toolbar .btn-minimize-all{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .pa-toolbar .btn-minimize-all:hover{border-color:#264369!important}html[data-theme="dark"][data-theme="dark"] .pa-card.pr:hover{background:#0a2446!important}html[data-theme="dark"][data-theme="dark"] .pa-empty-hint{background:#242424!important}html[data-theme="dark"][data-theme="dark"] .side-logo .logo{background:#242424!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#dbe9ff" i]{background:#0f3167!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #dbe9ff" i]{background:#0f3167!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#e8f5e9" i]{background:#284a2b!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #e8f5e9" i]{background:#284a2b!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fde68a" i]{background:#c3a21f!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fde68a" i]{background:#c3a21f!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fdf0f0" i]{background:#4a1414!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fdf0f0" i]{background:#4a1414!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fee2e2" i]{background:#5e1111!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fee2e2" i]{background:#5e1111!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fff" i]{background:#242424!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fff" i]{background:#242424!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fff3cd" i]{background:#775f11!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fff3cd" i]{background:#775f11!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fff8e1" i]{background:#614d0e!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fff8e1" i]{background:#614d0e!important}html[data-theme="dark"][data-theme="dark"] [style*="background:#fff9e6" i]{background:#5b480d!important}html[data-theme="dark"][data-theme="dark"] [style*="background: #fff9e6" i]{background:#5b480d!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#0077cc" i]{color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #0077cc" i]{color:#42b0ff!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#0a6b55" i]{color:#96f5e0!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #0a6b55" i]{color:#96f5e0!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#0a8fb8" i]{color:#54d0f6!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #0a8fb8" i]{color:#54d0f6!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#1B5E20" i]{color:#a3e5a8!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #1B5E20" i]{color:#a3e5a8!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#2e7d32" i]{color:#8ad48d!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #2e7d32" i]{color:#8ad48d!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#664d03" i]{color:#fce399!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #664d03" i]{color:#fce399!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#666" i]{color:#a1a1a1!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #666" i]{color:#a1a1a1!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#667" i]{color:#9797a6!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #667" i]{color:#9797a6!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#7a5a12" i]{color:#eecf8a!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #7a5a12" i]{color:#eecf8a!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#856404" i]{color:#fbdb7f!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #856404" i]{color:#fbdb7f!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#888" i]{color:#9e9e9e!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #888" i]{color:#9e9e9e!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#8a4a4a" i]{color:#bb8181!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #8a4a4a" i]{color:#bb8181!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#8a6100" i]{color:#ffd87a!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #8a6100" i]{color:#ffd87a!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#999" i]{color:#9e9e9e!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #999" i]{color:#9e9e9e!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#b00" i]{color:#ff5151!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #b00" i]{color:#ff5151!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#b30000" i]{color:#ff5858!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #b30000" i]{color:#ff5858!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#b3261e" i]{color:#e3615a!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #b3261e" i]{color:#e3615a!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#b91c1c" i]{color:#e65757!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #b91c1c" i]{color:#e65757!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#c0392b" i]{color:#dc6c61!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #c0392b" i]{color:#dc6c61!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#c06000" i]{color:#ffa64c!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #c06000" i]{color:#ffa64c!important}html[data-theme="dark"][data-theme="dark"] [style*="color:#c92a2a" i]{color:#de5f5f!important}html[data-theme="dark"][data-theme="dark"] [style*="color: #c92a2a" i]{color:#de5f5f!important}}
 </style>
+<style id="pa-inflow-css">
+/* ═══ Sumber dari IPAL lain (v16) ═══ */
+#paInflowWrap{margin-top:18px}
+.pa-inflow{background:var(--card);border:1px solid var(--line);border-left:4px solid #7c3aed;border-radius:12px;padding:14px 16px}
+.pa-inflow.is-empty{border-left-color:var(--line);padding:12px 16px}
+.pa-inf-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pa-inf-title{font-weight:700;font-size:.92rem;color:var(--ink)}
+.pa-inf-sub{font-size:.76rem;color:var(--muted);margin-top:2px;max-width:640px}
+.pa-inf-add{border:1px dashed #a78bfa;background:#f5f3ff;color:#5b21b6;font-weight:700;font-size:.78rem;border-radius:8px;padding:7px 14px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pa-inf-add:hover{background:#ede9fe}
+.pa-inf-add[disabled]{opacity:.5;cursor:not-allowed}
+.pa-inf-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pa-inf-row{display:grid;grid-template-columns:minmax(150px,1.3fr) auto minmax(150px,1fr) minmax(170px,1.1fr) minmax(110px,.7fr) 28px;gap:10px 14px;align-items:start;background:var(--line-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pa-inf-cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pa-inf-cell>label{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.pa-inf-cell small{font-size:.68rem;color:var(--muted);line-height:1.3}
+.pa-inf-cell select,.pa-inf-inp input{font:inherit;font-size:.82rem;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.pa-inf-inp{display:flex;align-items:center;gap:6px}
+.pa-inf-inp input{text-align:right;font-weight:700}
+.pa-inf-inp span{font-size:.74rem;color:var(--muted);white-space:nowrap}
+.pa-inf-mode .pa-mode-toggle{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+.pa-inf-mode .pa-mode-btn{border:0;background:transparent;padding:6px 10px;font-size:.72rem;font-weight:600;color:var(--ink-soft);cursor:pointer;font-family:inherit;white-space:nowrap}
+.pa-inf-mode .pa-mode-btn+.pa-mode-btn{border-left:1px solid var(--line)}
+.pa-inf-mode .pa-mode-btn.active{background:#7c3aed;color:#fff}
+.pa-inf-chk{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--ink);cursor:pointer;margin-top:15px}
+.pa-inf-chk input{accent-color:#7c3aed;width:15px;height:15px}
+.pa-inf-res b{font-size:1.05rem;color:#5b21b6}
+.pa-inf-res span{font-size:.72rem;color:var(--muted)}
+.pa-inf-del{border:0;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer;padding:16px 0 0;border-radius:6px}
+.pa-inf-del:hover{color:#c0392b}
+.pa-inf-row .pa-inf-note{grid-column:1/-1}
+.pa-inf-note{font-size:.74rem;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:8px}
+.pa-inf-note.warn{color:#92400e;background:#fffbeb;border-color:#fcd34d}
+.pa-inf-row .pa-inf-note{margin-top:0}
+.pa-inf-link{border:0;background:none;color:#5b21b6;font-weight:700;cursor:pointer;text-decoration:underline;font:inherit;font-size:inherit;padding:0 2px}
+.pa-inf-out{margin-top:12px;font-size:.78rem;color:var(--ink-soft)}
+.pa-inf-out-hd{font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.pa-inf-out ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.pa-inf-sum{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.pa-inf-sum span{display:flex;flex-direction:column;font-size:.92rem}
+.pa-inf-sum small{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.pa-inf-sum i{font-style:normal;color:var(--muted);font-weight:700;font-size:1rem}
+.pa-inf-sum .tot{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:4px 12px;color:#5b21b6}
+.pa-inf-sum .tot b{font-size:1.08rem}
+.pa-inf-sum .tot em{font-style:normal;white-space:nowrap}
+@media(max-width:1100px){.pa-inf-row{grid-template-columns:1fr 1fr;}.pa-inf-del{position:absolute;right:8px;top:4px;padding:0}.pa-inf-row{position:relative;padding-right:30px}.pa-inf-chk{margin-top:4px}}
+html[data-theme="dark"] .pa-inf-add,html[data-theme="dark"] .pa-inf-sum .tot{background:rgba(124,58,237,.18);border-color:rgba(167,139,250,.45);color:#ddd6fe}
+html[data-theme="dark"] .pa-inf-mode .pa-mode-btn.active{background:#7c3aed!important;color:#fff!important}
+html[data-theme="dark"] .pa-inf-res b,html[data-theme="dark"] .pa-inf-link{color:#c4b5fd}
+html[data-theme="dark"] .pa-inf-note.warn{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4);color:#fcd34d}
+.pr-lim-wrap{display:flex;align-items:center;gap:5px;min-width:0;width:100%}
+.pr-seg-sm{flex:0 0 auto;padding:2px}
+.pr-seg-sm button{padding:5px 5px;font-size:.64rem;min-width:22px}
+.pr-lim-inp{display:flex;align-items:center;gap:3px;min-width:0;flex:1 1 auto}
+.pr .pr-lim-inp input.pr-pct,#paCards .pr input.pr-pct[type=text]{width:44px;min-width:44px;flex:0 0 44px;text-align:right;font-weight:700;padding:5px 5px}
+.pr-lim-inp input:not(.pr-pct){width:100%;min-width:0;flex:1 1 auto;text-align:right;font-weight:700;padding:5px 6px}
+.pr-pct-u{font-size:.7rem;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.pr-lim-inp.is-custom input.pr-pct{border-color:#f59e0b!important;background:#fffbeb!important;color:#92400e!important}
+.pr-pct-reset{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0 1px;line-height:1;flex:0 0 auto}
+.pr-pct-reset:hover{color:#0b7a62}
+html[data-theme="dark"] .pr-lim-inp.is-custom input.pr-pct{background:#4a3a0e!important;color:#fcd34d!important;border-color:#b7791f!important}
+/* ═══ Pindah / duplikat ke IPAL lain (v18) ═══ */
+.pr-sel{width:14px;height:14px;margin:0 2px 0 0;accent-color:#0077cc;cursor:pointer;flex:0 0 auto}
+.pr-head .pr-n{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+#paCards .pa-card.pr.is-sel{background:#eef6ff!important;box-shadow:inset 3px 0 0 #0077cc}
+.pr-x{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pr-mv{width:26px;height:24px;border:0;border-radius:6px;background:transparent;color:#5f7191;font-size:.9rem;cursor:pointer;padding:0;line-height:1}
+.pr-mv:hover{background:#e3ecfd;color:#0077cc}
+.pr-x .pr-del{height:24px}
+.pa-selbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0a2540;color:#fff;border-radius:12px;padding:8px 10px 8px 16px;margin:0 0 10px;position:sticky;top:var(--pa-top-2,70px);z-index:12;box-shadow:0 6px 18px rgba(10,37,64,.18);font-size:.82rem}
+.pa-selbar-sp{flex:1}
+.pa-selbar-btn{border:0;background:#14b0d8;color:#fff;font-weight:700;border-radius:8px;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:.8rem}
+.pa-selbar-btn:hover{background:#0f9cc0}
+.pa-selbar-link{border:0;background:none;color:#a9d8f5;cursor:pointer;font:inherit;font-size:.78rem;text-decoration:underline;padding:0 4px}
+.pa-mv-ov{position:fixed;inset:0;background:rgba(10,37,64,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.pa-mv-ov.open{display:flex}
+.pa-mv{background:var(--card);color:var(--ink);border-radius:14px;width:min(520px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden}
+.pa-mv-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.pa-mv-x{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted)}
+.pa-mv-bd{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.pa-mv-src{font-size:.8rem;color:var(--ink-soft)}
+.pa-mv-list{list-style:none;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--line-soft);max-height:170px;overflow:auto}
+.pa-mv-list li{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;padding:3px 0}
+.pa-mv-list li b{color:#0b7a62;white-space:nowrap}
+.pa-mv-list li.more{color:var(--muted);font-style:italic}
+.pa-mv-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.pa-mv-sel{font:inherit;font-size:.86rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pa-mv-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pa-mv-opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.pa-mv-opt:has(input:checked){border-color:#0077cc;background:#eef6ff}
+.pa-mv-opt input{margin-top:3px;accent-color:#0077cc}
+.pa-mv-opt span{display:flex;flex-direction:column;gap:2px;font-size:.84rem}
+.pa-mv-opt small{font-size:.72rem;color:var(--muted);line-height:1.3}
+.pa-mv-chk{display:flex;gap:8px;align-items:center;font-size:.78rem;color:var(--ink-soft);margin-top:4px}
+.pa-mv-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.pa-mv-cancel,.pa-mv-ok{font:inherit;font-size:.84rem;font-weight:700;border-radius:8px;padding:8px 16px;cursor:pointer}
+.pa-mv-cancel{border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
+.pa-mv-ok{border:0;background:#0077cc;color:#fff}
+.pa-mv-ok:hover{background:#005fa3}
+.pa-mv-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .2s;background:#0a2540;color:#fff;border-radius:12px;padding:10px 14px;font-size:.82rem;display:flex;align-items:center;gap:12px;z-index:10000;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.pa-mv-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pa-mv-toast button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:7px;padding:5px 10px;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.pa-mv-toast button:hover{background:rgba(255,255,255,.25)}
+@media(max-width:600px){.pa-mv-opts{grid-template-columns:1fr}.pa-mv-toast{flex-wrap:wrap;bottom:84px}}
+html[data-theme="dark"] #paCards .pa-card.pr.is-sel{background:#0c2a4d!important}
+html[data-theme="dark"] .pa-mv-opt:has(input:checked){background:#0c2a4d}
+html[data-theme="dark"] .pr-mv:hover{background:#132c5b;color:#42b0ff}
+.pa-grp-sel{width:15px;height:15px;accent-color:#14b0d8;cursor:pointer;margin:0 2px 0 0;flex:0 0 auto}
+.pa-grp-sel[data-part="1"]{outline:2px solid #14b0d8;outline-offset:1px;opacity:.75}
+#paCards .pa-group-btn.pa-grp-mv{background:#14b0d8;border-color:#14b0d8;color:#fff;font-weight:700}
+#paCards .pa-group-btn.pa-grp-mv:hover{background:#0f9cc0}
+.pa-group-name{flex:1;min-width:0}
+.pa-selbar.is-idle{background:var(--card);color:var(--ink-soft);border:1px dashed #9ec9ea;box-shadow:none;position:static;padding:7px 12px}
+.pa-selbar-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#e3f2fd;color:#0077cc;font-weight:700}
+.pa-selbar-btn2{border:1px solid #9ec9ea;background:#eef6ff;color:#0077cc;font-weight:700;border-radius:8px;padding:5px 12px;cursor:pointer;font-family:inherit;font-size:.78rem}
+.pa-selbar-btn2:hover{background:#dcecff}
+.pa-selbar-hint{font-size:.74rem;color:var(--muted)}
+.pa-mv-grps{display:flex;flex-wrap:wrap;gap:6px}
+.pa-mv-grps span{background:#eef6ff;border:1px solid #cfe3f7;border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:700;color:#0a2540}
+.pa-mv-grps small{font-weight:500;color:var(--muted);margin-left:4px}
+html[data-theme="dark"] .pa-selbar.is-idle{background:#1c2839;border-color:#2e4a6b}
+html[data-theme="dark"] .pa-selbar-ico,html[data-theme="dark"] .pa-selbar-btn2,html[data-theme="dark"] .pa-mv-grps span{background:#132c5b;color:#9fd0ff;border-color:#2e4a6b}
+<style id="pa-ai-pct">
+.ai-pct-wrap{display:flex;align-items:center;gap:6px}
+.ai-pct-wrap input{text-align:right;font-weight:700}
+.ai-pct-wrap span{font-size:.74rem;color:var(--muted,#64748b);white-space:nowrap}
+<style id="pa-sticky-sync">
+/* ═══ Sinkronisasi posisi sticky (v21) ═══
+   #paHead dan bilah pilihan tingginya berubah-ubah (isi, lebar, zoom browser), jadi
+   posisi "top" elemen sticky di bawahnya dihitung ulang lewat JS (bukan angka tetap),
+   supaya baris judul tabel tidak pernah setengah tertutup saat menggulir. */
+</style>
 </head>
+
 <body>
 
 <!-- APP SHELL -->
@@ -4422,10 +4557,28 @@ function daGetPos(id){
   return p;
 }
 // Penataan otomatis berlapis: kiri→kanan mengikuti arah aliran, urutan vertikal diatur (barycenter) agar garis minim bersilang
+// Sambungan otomatis dari "Sumber dari IPAL lain" (Penggunaan Air) — hanya ditampilkan,
+// tidak ikut daCompute karena debitnya sudah termasuk dalam Q IPAL penerima.
+function daAutoEdges(){
+  let calc; try{ calc = ipalFlowCalc(); }catch(e){ return []; }
+  const out = [];
+  ipals.forEach(ip=>ipInflows(ip).forEach(f=>{
+    if(!ipalById(f.from)) return;
+    const it = (calc.by[ip.id].inItems.find(x=>x.f===f)) || {v:0};
+    out.push({ id:'inf'+ip.id+'_'+f.id, from:f.from, to:ip.id, debit: f.mode==='pct' ? (f.nilai||'0')+'%' : (f.nilai||'0'), auto:true, alih:f.alih!==false, v:it.v });
+  }));
+  return out;
+}
+function daAllEdges(){ return diagramEdges.concat(daAutoEdges()); }
+function paInflowOpen(id){
+  if(String(activeIpalId)!==String(id)) switchIpal(ipalById(id)?ipalById(id).id:id);
+  showPage('penggunaan_air');
+  setTimeout(()=>{ const w=document.getElementById('paInflowWrap'); if(w) w.scrollIntoView({block:'center',behavior:'smooth'}); }, 80);
+}
 function daComputeLayout(){
   const nodes = daAllNodes().map(n=>String(n.id));
   const idx = {}; nodes.forEach((k,i)=>idx[k]=i);
-  const edges = diagramEdges.map(e=>[String(e.from),String(e.to)])
+  const edges = daAllEdges().map(e=>[String(e.from),String(e.to)])
     .filter(([a,b])=>a!==b && a in idx && b in idx);
   const out = {}, inn = {}; nodes.forEach(k=>{out[k]=[];inn[k]=[];});
   // buang sambungan balik (loop) lewat DFS agar pelapisan tetap terdefinisi
@@ -4579,6 +4732,7 @@ function daEdgeMidpoint(e){
 }
 function daEdgeText(e, v){
   const sp = daParseSpec(e.debit);
+  if(e.auto) return [fmtID(v) + ' m³/hari', (sp.t==='pct' ? `${sp.v}% · ` : '') + (e.alih ? 'dialihkan' : 'efluen') + ' · otomatis'];
   return [fmtID(v) + ' m³/hari', sp.t==='pct' ? `(${sp.v}% dari asal)` : sp.t==='rest' ? '(sisa)' : ''];
 }
 let daAuto = true;   // susun otomatis tiap kali kotak/sambungan berubah; mati bila kotak digeser manual
@@ -4604,6 +4758,7 @@ function renderDiagramAlirPage(){
     daRenderBalanceBadge(); renderDaEdgeList();
     return;
   }
+  if(daAuto && daDragNode==null){ try{ diagramNodePos = daComputeLayout(); }catch(e){} }   // ikut sambungan otomatis antar-IPAL
   nodeLayer.innerHTML = '';
   Array.from(svg.childNodes).forEach(n=>{ if(n.tagName!=='defs') svg.removeChild(n); });
   const calc = daCompute();
@@ -4646,7 +4801,7 @@ function renderDiagramAlirPage(){
 
   // 2) garis melengkung; titik sambung disebar di sisi kotak agar tidak menumpuk
   const W = 180, SVGNS = 'http://www.w3.org/2000/svg';
-  const items = diagramEdges.filter(e=>daNode(e.from)&&daNode(e.to)&&String(e.from)!==String(e.to)).map(e=>{
+  const items = daAllEdges().filter(e=>daNode(e.from)&&daNode(e.to)&&String(e.from)!==String(e.to)).map(e=>{
     const a = daGetPos(e.from), b = daGetPos(e.to);
     const mode = b.x >= a.x+W+20 ? 'fwd' : b.x+W+20 <= a.x ? 'bwd' : (b.y >= a.y ? 'down' : 'up');
     const sides = {fwd:['R','L'], bwd:['L','R'], down:['B','T'], up:['T','B']}[mode];
@@ -4666,7 +4821,7 @@ function renderDiagramAlirPage(){
   const port = (p,h,side,f)=> side==='R' ? {x:p.x+W, y:p.y+h*f} : side==='L' ? {x:p.x, y:p.y+h*f} : side==='B' ? {x:p.x+W*f, y:p.y+h} : {x:p.x+W*f, y:p.y};
   const placed = [];
   items.forEach(it=>{
-    const e = it.e, v = calc.edgeVal[e.id]||0;
+    const e = it.e, v = e.auto ? (e.v||0) : (calc.edgeVal[e.id]||0);
     const P0 = port(it.a, it.ha, it.sS, it.sf), P3 = port(it.b, it.hb, it.tS, it.tf);
     let C1, C2;
     if(it.mode==='fwd' || it.mode==='bwd'){ const d = Math.max(45, Math.abs(P3.x-P0.x)/2), s = it.mode==='fwd'?1:-1;
@@ -4675,10 +4830,11 @@ function renderDiagramAlirPage(){
       C1 = {x:P0.x, y:P0.y+s*d}; C2 = {x:P3.x, y:P3.y-s*d}; }
     const path = document.createElementNS(SVGNS,'path');
     path.setAttribute('d', `M${P0.x},${P0.y} C${C1.x},${C1.y} ${C2.x},${C2.y} ${P3.x},${P3.y}`);
-    path.setAttribute('fill','none'); path.setAttribute('stroke','#8a95a3'); path.setAttribute('stroke-width','2');
+    path.setAttribute('fill','none'); path.setAttribute('stroke', e.auto ? '#7c3aed' : '#8a95a3'); path.setAttribute('stroke-width','2');
+    if(e.auto){ path.setAttribute('stroke-dasharray','7 5'); const tt=document.createElementNS(SVGNS,'title'); tt.textContent='Otomatis dari Penggunaan Air › Sumber dari IPAL lain. Klik untuk mengubah.'; path.appendChild(tt); }
     path.setAttribute('marker-end','url(#daArrow)');
     path.style.pointerEvents = 'stroke'; path.style.cursor = 'pointer';
-    path.onclick = ()=> daOpenEdgeModalForEdit(e.id);
+    path.onclick = ()=> e.auto ? paInflowOpen(e.to) : daOpenEdgeModalForEdit(e.id);
     svg.appendChild(path);
     // label di tengah kurva; geser bila bertabrakan dengan label lain
     let lx = (P0.x+3*C1.x+3*C2.x+P3.x)/8, ly = (P0.y+3*C1.y+3*C2.y+P3.y)/8;
@@ -4762,9 +4918,15 @@ function daDeleteEdgeConfirm(){
 function renderDaEdgeList(){
   const wrap = document.getElementById('daEdgeList');
   if(!wrap) return;
-  if(!diagramEdges.length){ wrap.innerHTML=''; return; }
+  const autoE = daAutoEdges();
+  if(!diagramEdges.length && !autoE.length){ wrap.innerHTML=''; return; }
   const calc = daCompute();
-  const rows = diagramEdges.map(e=>{
+  const autoRows = autoE.map(e=>{
+    const a = daNode(e.from), b = daNode(e.to); if(!a||!b) return '';
+    return `<tr style="color:#5b21b6;"><td>${daEsc(a.name)}</td><td>⇢</td><td>${daEsc(b.name)}</td><td>${daEsc(e.debit)}${String(e.debit).indexOf('%')<0?' m³/hari':''} · ${e.alih?'dialihkan':'efluen'} <i style="opacity:.7">(otomatis)</i></td><td><b>${fmtID(e.v||0)}</b> m³/hari</td>
+      <td><button type="button" class="da-btn" style="padding:3px 8px;font-size:0.72rem;" onclick="paInflowOpen(${b.id})">Ubah</button></td></tr>`;
+  }).join('');
+  const rows = autoRows + diagramEdges.map(e=>{
     const a = daNode(e.from), b = daNode(e.to);
     if(!a||!b) return '';
     return `<tr><td>${daEsc(a.name)}</td><td>→</td><td>${daEsc(b.name)}</td><td>${daEsc(String(e.debit||''))}</td><td><b>${fmtID(calc.edgeVal[e.id]||0)}</b> m³/hari</td>
@@ -4999,12 +5161,444 @@ function setTipe(t){
 // Sums the "Air Limbah" (m3/hari) of every Penggunaan Air row assigned to
 // the given IPAL id. Reuses the same paAirLimbah() calc used in the
 // Penggunaan Air recap, so the number always matches BAB 1/2 of the export.
+
+// ══════════════════════════════════════════════════════════════════════
+// SUMBER AIR LIMBAH DARI IPAL LAIN (v16)
+// Tiap IPAL boleh menerima air limbah dari IPAL lain, selain dari kegiatan/
+// fasilitas sendiri. Disimpan di ipal.inflows = [{id, from, mode, nilai, alih}]
+//   mode  : 'abs' (m³/hari) | 'pct' (% dari air limbah IPAL sumber)
+//   nilai : string format Indonesia (koma desimal)
+//   alih  : true  = dialihkan → debit IPAL sumber berkurang sebesar kiriman
+//           false = efluen olahan IPAL sumber diolah lanjut → sumber tetap penuh
+// Basis persen = air limbah bruto IPAL sumber (fasilitas sendiri + kiriman yang
+// diterimanya). Siklus (A→B→A) ditolak. Hanya IPAL dengan Debit Total (Q) mode
+// "Otomatis" yang debitnya dihitung ulang; mode Manual tetap memakai angka ketikan.
+// ══════════════════════════════════════════════════════════════════════
+let inflowCounter = 0;
+function ipInflows(ip){ return (ip && Array.isArray(ip.inflows)) ? ip.inflows : []; }
+function ipalById(id){ return ipals.find(x=>String(x.id)===String(id)); }
+function paOwnLimbahForIpal(id){
+  if(typeof paRows==='undefined') return 0;
+  return paRows.filter(r=>String(r.ipalId)===String(id)).reduce((s,r)=>s+paAirLimbah(r),0);
+}
+function ipalIsAuto(ip){ return !!ip && (ip.qMode||'manual')==='auto'; }
+// Rapikan data lama / hasil impor: buang entri yatim & isi id yang hilang
+function ipalInflowSanitize(){
+  let maxId = inflowCounter;
+  ipals.forEach(ip=>{
+    if(!Array.isArray(ip.inflows)){ if(ip.inflows!==undefined) ip.inflows=[]; return; }
+    ip.inflows = ip.inflows.filter(f=>f && ipalById(f.from) && String(f.from)!==String(ip.id));
+    ip.inflows.forEach(f=>{
+      if(!f.id) f.id = ++maxId; maxId = Math.max(maxId, +f.id||0);
+      if(f.mode!=='pct') f.mode='abs';
+      if(f.alih===undefined) f.alih = true;
+      if(f.nilai==null) f.nilai='';
+    });
+  });
+  inflowCounter = maxId;
+}
+// Apakah menambah aliran src → dst membuat siklus? (dst sudah, langsung/tidak, mengirim ke src)
+function ipalInflowMakesCycle(src, dst, ignoreId){
+  src = String(src); dst = String(dst);
+  if(src===dst) return true;
+  const seen = {}, stack = [src];
+  while(stack.length){             // telusuri ke hulu dari src: siapa saja yang mengirim ke src
+    const k = stack.pop(); if(seen[k]) continue; seen[k]=1;
+    if(k===dst) return true;
+    const ip = ipalById(k);
+    ipInflows(ip).forEach(f=>{ if(ignoreId==null || f.id!==ignoreId) stack.push(String(f.from)); });
+  }
+  return false;
+}
+function ipalFlowCalc(){
+  const memoG = {}, busy = {}, val = {}; let loop = false;
+  function base(ip){
+    if(ipalIsAuto(ip)) return paOwnLimbahForIpal(ip.id);
+    const q = parseID(ip.Q); return isNaN(q) ? 0 : q;
+  }
+  function G(id){
+    const k = String(id);
+    if(k in memoG) return memoG[k];
+    const ip = ipalById(id);
+    if(!ip || !ipalOn(ip)) return (memoG[k] = 0);
+    if(busy[k]){ loop = true; return 0; }
+    busy[k] = 1;
+    let s = base(ip);
+    ipInflows(ip).forEach(f=>{ s += V(ip, f); });
+    busy[k] = 0;
+    return (memoG[k] = s);
+  }
+  function V(rcv, f){
+    const key = rcv.id + ':' + f.id;
+    if(key in val) return val[key];
+    const src = ipalById(f.from); let v = 0;
+    if(src && ipalOn(src) && ipalOn(rcv) && String(src.id)!==String(rcv.id)){
+      const n = parseID(f.nilai);
+      if(!isNaN(n) && n>0) v = f.mode==='pct' ? G(src.id) * Math.min(n,100) / 100 : n;
+    }
+    return (val[key] = v);
+  }
+  const by = {};
+  ipals.forEach(ip=>{ by[ip.id] = { ip, own: base(ip), ownFasilitas: paOwnLimbahForIpal(ip.id), auto: ipalIsAuto(ip),
+    gross: G(ip.id), recv: 0, recvEfluen: 0, sentAlih: 0, sentAll: 0, pctOut: 0, inItems: [], outItems: [] }; });
+  ipals.forEach(ip=>{
+    ipInflows(ip).forEach(f=>{
+      const v = V(ip, f), o = by[ip.id], so = by[f.from], src = ipalById(f.from);
+      o.recv += v; if(f.alih===false) o.recvEfluen += v;
+      o.inItems.push({ f, v, src });
+      if(so){
+        so.sentAll += v; if(f.alih!==false) so.sentAlih += v;
+        if(f.mode==='pct'){ const n = parseID(f.nilai); if(!isNaN(n)) so.pctOut += n; }
+        so.outItems.push({ f, v, rcv: ip });
+      }
+    });
+  });
+  ipals.forEach(ip=>{
+    const o = by[ip.id];
+    o.net = o.auto ? Math.max(0, o.gross - o.sentAlih) : o.own;
+    o.over = o.sentAll > o.gross + 1e-6 || o.pctOut > 100 + 1e-6;
+  });
+  return { by, loop };
+}
+// Debit rencana (Q) IPAL dalam mode Otomatis = fasilitas sendiri + kiriman diterima − yang dialihkan keluar
 function paGetTotalLimbahForIpal(ipalId){
   if(!ipalId || typeof paRows==='undefined') return 0;
-  return paRows
-    .filter(r=>String(r.ipalId)===String(ipalId))
-    .reduce((sum,r)=>sum + paAirLimbah(r), 0);
+  const ip = ipalById(ipalId);
+  if(!ip) return paOwnLimbahForIpal(ipalId);
+  const o = ipalFlowCalc().by[ip.id];
+  if(!o) return paOwnLimbahForIpal(ipalId);
+  return Math.max(0, paOwnLimbahForIpal(ipalId) + o.recv - o.sentAlih);
 }
+// Q semua IPAL mode Otomatis ikut diperbarui (kiriman antar-IPAL memengaruhi IPAL lain)
+function ipalSyncAutoQ(){
+  ipals.forEach(ip=>{ if(ipalIsAuto(ip)) ip.Q = paFmt(paGetTotalLimbahForIpal(ip.id)); });
+}
+function ipalFlowItemsText(o){
+  const parts = [];
+  o.inItems.forEach(it=>parts.push(`+ ${it.src?it.src.name:'?'} ${fmtID(it.v)}`));
+  o.outItems.filter(it=>it.f.alih!==false).forEach(it=>parts.push(`− ke ${it.rcv.name} ${fmtID(it.v)}`));
+  return parts.join(', ');
+}
+
+// ── UI: panel di halaman Penggunaan Air ─────────────────────────────
+function paInflowChanged(){
+  ipalSyncAutoQ();
+  try{ if(typeof daMaybeTidy==='function') daMaybeTidy(); }catch(e){}
+  renderPenggunaanAirPage();
+  if(typeof renderQTotalField==='function') renderQTotalField();
+  if(typeof updateSummary==='function'){ try{ updateSummary(); }catch(e){} }
+  scheduleAutosave();
+}
+function paInflowAdd(){
+  ipalInflowSanitize();
+  const ip = getActiveIpal(); if(!ip) return;
+  const cand = ipals.filter(s=>String(s.id)!==String(ip.id) && !ipalInflowMakesCycle(s.id, ip.id));
+  if(!cand.length){
+    paInflowFlash(ipals.length<2
+      ? 'Tambahkan minimal satu IPAL lain dulu (tombol "+ IPAL" di atas).'
+      : 'Semua IPAL lain sudah menerima air dari IPAL ini, jadi tidak bisa dijadikan sumber (akan membuat aliran berputar).');
+    return;
+  }
+  if(!Array.isArray(ip.inflows)) ip.inflows = [];
+  const used = new Set(ip.inflows.map(f=>String(f.from)));
+  const src = cand.find(s=>!used.has(String(s.id))) || cand[0];
+  ip.inflows.push({ id: ++inflowCounter, from: src.id, mode: 'pct', nilai: '', alih: true });
+  // IPAL penerima yang belum punya Q manual langsung dipindah ke mode Otomatis
+  if(!ipalIsAuto(ip) && !(parseID(ip.Q)>0)) ip.qMode = 'auto';
+  paInflowChanged();
+  setTimeout(()=>{ const el = document.getElementById('paInf'+inflowCounter+'_nilai'); if(el) el.focus(); }, 40);
+}
+function paInflowDelete(fid){
+  const ip = getActiveIpal(); if(!ip) return;
+  ip.inflows = ipInflows(ip).filter(f=>f.id!==fid);
+  paInflowChanged();
+}
+function paInflowSet(fid, key, value){
+  const ip = getActiveIpal(); if(!ip) return;
+  const f = ipInflows(ip).find(x=>x.id===fid); if(!f) return;
+  if(key==='from'){
+    if(ipalInflowMakesCycle(value, ip.id, fid)){
+      paInflowFlash('IPAL itu sudah menerima air dari '+ip.name+'. Memilihnya akan membuat aliran berputar (A → B → A).');
+      paInflowChanged(); return;
+    }
+    const s = ipalById(value); f.from = s ? s.id : value;
+  } else if(key==='mode'){
+    if(f.mode===value) return;
+    // konversi angka agar debit tidak melompat saat ganti satuan
+    const calc = ipalFlowCalc(), cur = (calc.by[ip.id].inItems.find(it=>it.f===f)||{}).v || 0;
+    const g = (calc.by[f.from]||{}).gross || 0;
+    f.mode = value;
+    if(cur>0) f.nilai = value==='pct' ? (g>0 ? fmtID(Math.min(100, cur/g*100), 2) : '') : fmtID(cur, 2);
+  } else if(key==='nilai'){
+    let n = parseID(value);
+    if(isNaN(n) || n<0){ f.nilai = ''; }
+    else {
+      if(f.mode==='pct'){
+        // total persen dari satu IPAL sumber (ke semua penerima) tidak boleh > 100%
+        let others = 0;
+        ipals.forEach(r=>ipInflows(r).forEach(x=>{ if(x!==f && String(x.from)===String(f.from) && x.mode==='pct'){ const v=parseID(x.nilai); if(!isNaN(v)) others+=v; } }));
+        const room = Math.max(0, 100 - others);
+        if(n > room + 1e-9){
+          n = room;
+          paInflowFlash(`Total persentase dari ${ipalById(f.from)?.name||'IPAL sumber'} tidak boleh melebihi 100%. Nilai disesuaikan menjadi ${fmtID(room,2)}%.`);
+        }
+      }
+      f.nilai = fmtID(n, 2);
+    }
+  } else if(key==='alih'){
+    f.alih = !!value;
+  }
+  paInflowChanged();
+}
+function paInflowSetQAuto(){
+  const ip = getActiveIpal(); if(!ip) return;
+  ip.qMode = 'auto'; paInflowChanged();
+}
+let _paInflowMsg = '';
+function paInflowFlash(msg){
+  _paInflowMsg = msg; renderPaInflowPanel();
+  setTimeout(()=>{ if(_paInflowMsg===msg){ _paInflowMsg=''; renderPaInflowPanel(); } }, 6000);
+}
+function renderPaInflowPanel(){
+  let wrap = document.getElementById('paInflowWrap');
+  if(!wrap){
+    const anchor = document.getElementById('paRecapWrap');
+    if(!anchor) return;
+    wrap = document.createElement('div'); wrap.id = 'paInflowWrap';
+    anchor.parentNode.insertBefore(wrap, anchor);
+  }
+  ipalInflowSanitize();
+  const ip = getActiveIpal();
+  if(!ip){ wrap.innerHTML=''; return; }
+  const calc = ipalFlowCalc(), o = calc.by[ip.id];
+  const others = ipals.filter(s=>String(s.id)!==String(ip.id));
+  const own = o.ownFasilitas;
+  const rows = ipInflows(ip).map(f=>{
+    const it = o.inItems.find(x=>x.f===f) || {v:0};
+    const src = ipalById(f.from), so = calc.by[f.from];
+    const opts = others.map(s=>{
+      const cyc = String(s.id)!==String(f.from) && ipalInflowMakesCycle(s.id, ip.id, f.id);
+      return `<option value="${s.id}"${String(s.id)===String(f.from)?' selected':''}${cyc?' disabled':''}>${escH(s.name)}${ipalOn(s)?'':' (nonaktif)'}${cyc?' — aliran berputar':''}</option>`;
+    }).join('');
+    const basis = so ? `dari ${fmtID(so.gross)} m³/hari air limbah ${escH(src?src.name:'')}` : '';
+    let note = '';
+    if(src && !ipalOn(src)) note = `<div class="pa-inf-note warn">${escH(src.name)} sedang nonaktif, kiriman dihitung 0.</div>`;
+    else if(so && so.over) note = `<div class="pa-inf-note warn">Total kiriman dari ${escH(src.name)} (${fmtID(so.sentAll)} m³/hari${so.pctOut?`, ${fmtID(so.pctOut,1)}%`:''}) melebihi air limbahnya (${fmtID(so.gross)} m³/hari).</div>`;
+    else if(f.alih!==false && so && !so.auto && it.v>0) note = `<div class="pa-inf-note">Debit ${escH(src.name)} diisi manual, jadi tidak otomatis dikurangi. Sesuaikan Q-nya di Data IPAL bila perlu.</div>`;
+    return `<div class="pa-inf-row" data-fid="${f.id}">
+      <div class="pa-inf-cell pa-inf-src"><label>Dari IPAL</label><select onchange="paInflowSet(${f.id},'from',this.value)">${opts}</select></div>
+      <div class="pa-inf-cell pa-inf-mode"><label>Isian</label><div class="pa-mode-toggle">
+        <button type="button" class="pa-mode-btn${f.mode==='pct'?' active':''}" onclick="paInflowSet(${f.id},'mode','pct')">% air limbah</button>
+        <button type="button" class="pa-mode-btn${f.mode!=='pct'?' active':''}" onclick="paInflowSet(${f.id},'mode','abs')">m³/hari</button></div></div>
+      <div class="pa-inf-cell pa-inf-val"><label>${f.mode==='pct'?'Persentase':'Jumlah'}</label><div class="pa-inf-inp"><input type="text" id="paInf${f.id}_nilai" value="${escH(f.nilai||'')}" placeholder="0" inputmode="decimal" oninput="maskID(this)" onchange="paInflowSet(${f.id},'nilai',this.value)"><span>${f.mode==='pct'?'%':'m³/hari'}</span></div>
+        ${f.mode==='pct'&&basis?`<small>${basis}</small>`:''}</div>
+      <div class="pa-inf-cell pa-inf-alih"><label class="pa-inf-chk" title="Centang bila air limbah dari IPAL sumber dialihkan (tidak lagi diolah di sana). Kosongkan bila yang dikirim adalah efluen olahan IPAL sumber untuk diolah lanjut di sini."><input type="checkbox"${f.alih!==false?' checked':''} onchange="paInflowSet(${f.id},'alih',this.checked)"> Kurangi debit IPAL sumber</label>
+        <small>${f.alih!==false?'Dialihkan: debit '+escH(src?src.name:'sumber')+' berkurang':'Efluen olahan: debit sumber tetap'}</small></div>
+      <div class="pa-inf-cell pa-inf-res"><label>Diterima</label><div><b>${fmtID(it.v)}</b><span> m³/hari</span></div></div>
+      <button type="button" class="pa-inf-del" title="Hapus sumber ini" onclick="paInflowDelete(${f.id})">×</button>
+      ${note}
+    </div>`;
+  }).join('');
+  const outs = o.outItems.map(it=>`<li><b>${escH(it.rcv.name)}</b> menerima ${fmtID(it.v)} m³/hari${it.f.mode==='pct'?` (${escH(it.f.nilai||'0')}%)`:''} — ${it.f.alih!==false?'dialihkan, mengurangi debit IPAL ini':'efluen olahan, debit IPAL ini tetap'} <button type="button" class="pa-inf-link" onclick="switchIpal(${it.rcv.id})">buka</button></li>`).join('');
+  const hasAny = rows || outs;
+  const qLbl = o.auto ? 'Debit IPAL (Q)' : 'Q (otomatis bila mode Otomatis)';
+  const qVal = Math.max(0, own + o.recv - o.sentAlih);
+  const formula = hasAny ? `<div class="pa-inf-sum">
+      <span><small>Air limbah fasilitas</small><b>${fmtID(own)}</b></span><i>+</i>
+      <span><small>Diterima dari IPAL lain</small><b>${fmtID(o.recv)}</b></span><i>−</i>
+      <span><small>Dialihkan ke IPAL lain</small><b>${fmtID(o.sentAlih)}</b></span><i>=</i>
+      <span class="tot"><small>${qLbl}</small><em><b>${fmtID(qVal)}</b> m³/hari</em></span>
+    </div>` : '';
+  const manualWarn = (rows && !o.auto) ? `<div class="pa-inf-note warn">Debit Total (Q) ${escH(ip.name)} di Data IPAL masih <b>Manual</b> (${escH(ip.Q||'0')} m³/hari), jadi kiriman di atas belum ikut dihitung. <button type="button" class="pa-inf-link" onclick="paInflowSetQAuto()">Ubah ke Otomatis</button></div>` : '';
+  const loopWarn = calc.loop ? `<div class="pa-inf-note warn">Ada aliran antar-IPAL yang berputar. Periksa kembali sumber tiap IPAL.</div>` : '';
+  wrap.innerHTML = `<div class="pa-inflow${hasAny?'':' is-empty'}">
+    <div class="pa-inf-hd">
+      <div><div class="pa-inf-title">Sumber dari IPAL lain</div>
+      <div class="pa-inf-sub">Air limbah yang diterima <b>${escH(ip.name)}</b> dari IPAL lain, diisi sebagai jumlah (m³/hari) atau persentase air limbah IPAL sumber.</div></div>
+      <button type="button" class="pa-inf-add" onclick="paInflowAdd()"${others.length?'':' disabled title="Tambahkan IPAL lain dulu"'}>+ Tambah sumber dari IPAL lain</button>
+    </div>
+    ${_paInflowMsg?`<div class="pa-inf-note warn">${escH(_paInflowMsg)}</div>`:''}
+    ${rows?`<div class="pa-inf-list">${rows}</div>`:''}
+    ${outs?`<div class="pa-inf-out"><div class="pa-inf-out-hd">Dikirim dari ${escH(ip.name)} ke IPAL lain</div><ul>${outs}</ul></div>`:''}
+    ${manualWarn}${loopWarn}${formula}
+  </div>`;
+}
+
+
+
+// ══════════════════════════════════════════════════════════════════════
+// PINDAHKAN / DUPLIKAT KEGIATAN-FASILITAS KE IPAL LAIN (v18)
+// Per baris (tombol ⇄) atau beberapa sekaligus (centang → bilah aksi).
+// Grup ikut: dicari grup bernama sama di IPAL tujuan, bila tidak ada dibuat baru.
+// ══════════════════════════════════════════════════════════════════════
+let paSel = new Set();          // id baris yang dicentang (hanya IPAL aktif)
+let paMoveIds = [];             // baris yang sedang diproses di dialog
+let _paMoveUndo = null;
+function paSelVisibleIds(){ return paRows.filter(r=>String(r.ipalId)===String(activeIpalId)).map(r=>r.id); }
+function paSelPrune(){ const vis = new Set(paSelVisibleIds()); [...paSel].forEach(id=>{ if(!vis.has(id)) paSel.delete(id); }); }
+function paSelToggle(id, on){
+  if(on) paSel.add(id); else paSel.delete(id);
+  const card = document.querySelector(`#paCards .pa-card.pr[data-rid="${id}"]`);
+  if(card) card.classList.toggle('is-sel', !!on);
+  renderPaSelBar();
+}
+function paSelGroup(gid, on){
+  paRows.filter(r=>r.groupId===gid && String(r.ipalId)===String(activeIpalId)).forEach(r=>{ if(on) paSel.add(r.id); else paSel.delete(r.id); });
+  renderPenggunaanAirPage();
+}
+function paOpenMoveGroup(gid){
+  const ids = paRows.filter(r=>r.groupId===gid && String(r.ipalId)===String(activeIpalId)).map(r=>r.id);
+  paOpenMove(ids, 'move', [gid]);
+}
+function paSelAll(on){
+  if(on) paSelVisibleIds().forEach(id=>paSel.add(id)); else paSel.clear();
+  renderPenggunaanAirPage();
+}
+function renderPaSelBar(){
+  paSelPrune();
+  let bar = document.getElementById('paSelBar');
+  const cards = document.getElementById('paCards');
+  if(!cards) return;
+  if(!bar){ bar = document.createElement('div'); bar.id = 'paSelBar'; cards.parentNode.insertBefore(bar, cards); }
+  const n = paSel.size, total = paSelVisibleIds().length;
+  if(!n){
+    if(!total){ bar.innerHTML=''; bar.className=''; return; }
+    const nGrp = paGroups.filter(g=>String(g.ipalId)===String(activeIpalId) && paRows.some(r=>r.groupId===g.id)).length;
+    bar.className = 'pa-selbar is-idle';
+    bar.innerHTML = `<span class="pa-selbar-ico">⇄</span><span class="pa-selbar-n">Pindah / duplikat ke IPAL lain: centang kegiatan${nGrp?', centang grup,':''} atau</span>
+      <button type="button" class="pa-selbar-btn2" onclick="paSelAll(true)">☑ Pilih semua (${total})</button>
+      ${nGrp?`<span class="pa-selbar-hint">· tombol ⇄ di judul grup memindahkan satu grup utuh</span>`:''}`;
+    return;
+  }
+  bar.className = 'pa-selbar';
+  const _fullG = paGroups.filter(g=>String(g.ipalId)===String(activeIpalId)).filter(g=>{ const gr=paRows.filter(r=>r.groupId===g.id); return gr.length && gr.every(r=>paSel.has(r.id)); });
+  bar.innerHTML = `<span class="pa-selbar-n"><b>${n}</b> kegiatan/fasilitas dipilih${_fullG.length?` · ${_fullG.length} grup utuh`:''}</span>
+    ${n<total?`<button type="button" class="pa-selbar-link" onclick="paSelAll(true)">Pilih semua (${total})</button>`:''}
+    <span class="pa-selbar-sp"></span>
+    <button type="button" class="pa-selbar-btn" onclick="paOpenMove([...paSel],'move')">⇄ Pindahkan / Duplikat ${n} kegiatan</button>
+    <button type="button" class="pa-selbar-link" onclick="paSelAll(false)">Batal pilih</button>`;
+}
+let paMoveGroupIds = [];
+function paOpenMove(ids, mode, groupIds){
+  ids = (ids||[]).filter(id=>paRows.some(r=>r.id===id));
+  // grup yang ikut utuh: dari tombol grup, atau semua barisnya tercentang
+  const actGroups = paGroups.filter(g=>String(g.ipalId)===String(activeIpalId));
+  const full = new Set((groupIds||[]).map(Number));
+  actGroups.forEach(g=>{ const gr = paRows.filter(r=>r.groupId===g.id); if(gr.length && gr.every(r=>ids.includes(r.id))) full.add(g.id); });
+  paMoveGroupIds = [...full];
+  if(!ids.length && !paMoveGroupIds.length) return;
+  ids.forEach(id=>paCaptureRow(id));
+  const others = ipals.filter(ip=>String(ip.id)!==String(activeIpalId));
+  paMoveIds = ids;
+  let ov = document.getElementById('paMoveModal');
+  if(!ov){ ov = document.createElement('div'); ov.id='paMoveModal'; ov.className='pa-mv-ov'; document.body.appendChild(ov);
+    ov.addEventListener('mousedown', e=>{ if(e.target===ov) paCloseMove(); });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape' && ov.classList.contains('open')) paCloseMove(); }); }
+  const rows = ids.map(id=>paRows.find(r=>r.id===id));
+  const sumL = rows.reduce((s,r)=>s+paAirLimbah(r),0);
+  const srcName = getActiveIpal()?.name || '';
+  const hasGrp = rows.some(r=>r.groupId) || paMoveGroupIds.length;
+  const grpLine = paMoveGroupIds.length ? `<div class="pa-mv-grps">${paMoveGroupIds.map(gid=>{ const g=paGroups.find(x=>x.id===gid); const c=paRows.filter(r=>r.groupId===gid).length; return g?`<span>📁 ${escH(g.nama)} <small>${c} kegiatan · grup utuh</small></span>`:''; }).join('')}</div>` : '';
+  const list = rows.slice(0,8).map(r=>`<li><span>${escH(r.nama||'(tanpa nama)')}</span><b>${paFmt(paAirLimbah(r))} m³/hari</b></li>`).join('') +
+    (rows.length>8?`<li class="more">… dan ${rows.length-8} lainnya</li>`:'');
+  ov.innerHTML = `<div class="pa-mv" role="dialog" aria-modal="true" aria-labelledby="paMvTitle">
+    <div class="pa-mv-hd"><div id="paMvTitle">Pindahkan / duplikat ke IPAL lain</div><button type="button" class="pa-mv-x" onclick="paCloseMove()" aria-label="Tutup">×</button></div>
+    <div class="pa-mv-bd">
+      <div class="pa-mv-src">Dari <b>${escH(srcName)}</b> · ${rows.length} kegiatan/fasilitas · air limbah ${paFmt(sumL)} m³/hari</div>
+      ${grpLine}
+      ${rows.length?`<ul class="pa-mv-list">${list}</ul>`:'<div class="pa-mv-src"><i>Grup ini belum berisi kegiatan; grupnya saja yang dipindah/diduplikat.</i></div>'}
+      ${others.length ? `
+      <label class="pa-mv-lbl">IPAL tujuan</label>
+      <select id="paMvDest" class="pa-mv-sel">${others.map(ip=>`<option value="${ip.id}">${escH(ip.name)}${ipalOn(ip)?'':' (nonaktif)'}</option>`).join('')}</select>
+      <label class="pa-mv-lbl">Cara</label>
+      <div class="pa-mv-opts">
+        <label class="pa-mv-opt"><input type="radio" name="paMvMode" value="move"${mode!=='copy'?' checked':''}><span><b>Pindahkan</b><small>Hilang dari ${escH(srcName)}, pindah ke IPAL tujuan</small></span></label>
+        <label class="pa-mv-opt"><input type="radio" name="paMvMode" value="copy"${mode==='copy'?' checked':''}><span><b>Duplikat</b><small>Tetap di ${escH(srcName)}, salinannya dibuat di IPAL tujuan</small></span></label>
+      </div>
+      ${hasGrp?`<label class="pa-mv-chk"><input type="checkbox" id="paMvGrp" checked> Ikutkan grupnya (pakai grup bernama sama di IPAL tujuan, atau buat baru${paMoveGroupIds.length?'; grup utuh yang dipindah ikut hilang dari IPAL asal':''})</label>`:''}
+      ` : `<div class="pa-inf-note warn">Belum ada IPAL lain. Tambahkan dulu lewat tombol "+ IPAL" di atas.</div>`}
+    </div>
+    <div class="pa-mv-ft"><button type="button" class="pa-mv-cancel" onclick="paCloseMove()">Batal</button>
+      ${others.length?`<button type="button" class="pa-mv-ok" id="paMvOk" onclick="paDoMove()">Lanjutkan</button>`:''}</div>
+  </div>`;
+  ov.classList.add('open');
+  const upd = ()=>{ const m = ov.querySelector('input[name=paMvMode]:checked'); const b = document.getElementById('paMvOk'); if(b&&m) b.textContent = m.value==='copy' ? 'Duplikat' : 'Pindahkan'; };
+  ov.querySelectorAll('input[name=paMvMode]').forEach(x=>x.addEventListener('change', upd)); upd();
+  setTimeout(()=>{ const s=document.getElementById('paMvDest'); if(s) s.focus(); }, 30);
+}
+function paCloseMove(){ const ov=document.getElementById('paMoveModal'); if(ov) ov.classList.remove('open'); paMoveIds=[]; paMoveGroupIds=[]; }
+function paDoMove(){
+  const destSel = document.getElementById('paMvDest');
+  const dest = destSel ? ipals.find(ip=>String(ip.id)===destSel.value) : null;
+  const fullGroups = paMoveGroupIds.slice();
+  if(!dest || (!paMoveIds.length && !fullGroups.length)){ paCloseMove(); return; }
+  const mode = (document.querySelector('#paMoveModal input[name=paMvMode]:checked')||{}).value || 'move';
+  const keepGrp = document.getElementById('paMvGrp') ? document.getElementById('paMvGrp').checked : true;
+  const src = getActiveIpal();
+  _paMoveUndo = { rows: JSON.stringify(paRows), groups: JSON.stringify(paGroups), rc: paRowCounter, gc: paGroupCounter, src: src && src.id };
+  const grpMap = {};
+  function destGroup(gid){
+    if(!keepGrp || !gid) return null;
+    if(gid in grpMap) return grpMap[gid];
+    const g = paGroups.find(x=>x.id===gid); if(!g) return (grpMap[gid]=null);
+    const key = String(g.nama||'').trim().toLowerCase();
+    let dg = paGroups.find(x=>String(x.ipalId)===String(dest.id) && String(x.nama||'').trim().toLowerCase()===key);
+    if(!dg){ paGroupCounter++; dg = { id: paGroupCounter, ipalId: dest.id, nama: g.nama, collapsed: false }; paGroups.push(dg); }
+    return (grpMap[gid] = dg.id);
+  }
+  // urutan tampil di tujuan: setelah baris yang sudah ada
+  const destRows = paRows.filter(r=>String(r.ipalId)===String(dest.id));
+  let ord = destRows.reduce((m,r)=>Math.max(m, (r.urutTampil==null?0:r.urutTampil)), 0);
+  const hasOrd = destRows.some(r=>r.urutTampil!=null);
+  const rows = paMoveIds.map(id=>paRows.find(r=>r.id===id)).filter(Boolean);
+  rows.forEach(r=>{
+    const gid = destGroup(r.groupId);
+    if(mode==='copy'){
+      paRowCounter++;
+      const c = JSON.parse(JSON.stringify(r));
+      c.id = paRowCounter; c.ipalId = dest.id; c.groupId = gid; c.urutTampil = hasOrd ? ++ord : null;
+      paRows.push(c);
+    } else {
+      r.ipalId = dest.id; r.groupId = gid; r.urutTampil = hasOrd ? ++ord : null;
+      paSel.delete(r.id);
+    }
+  });
+  // grup utuh: grup kosong pun ikut dibuat di tujuan; saat Pindahkan, grup asal yang kini kosong dihapus
+  if(keepGrp) fullGroups.forEach(gid=>destGroup(gid));
+  if(mode!=='copy'){
+    fullGroups.forEach(gid=>{
+      if(!paRows.some(r=>r.groupId===gid)) paGroups = paGroups.filter(g=>g.id!==gid);
+    });
+  }
+  const n = rows.length, sumL = rows.reduce((s,r)=>s+paAirLimbah(r),0);
+  const gTxt = fullGroups.length ? ` (${fullGroups.length} grup utuh)` : '';
+  paCloseMove();
+  if(mode==='copy') paSel.clear();
+  try{ ipalSyncAutoQ(); }catch(e){}
+  renderPenggunaanAirPage();
+  if(typeof renderIpalTabs==='function') renderIpalTabs();
+  scheduleAutosave();
+  paMoveToast(`${n} kegiatan/fasilitas${gTxt} (${paFmt(sumL)} m³/hari) ${mode==='copy'?'diduplikat':'dipindahkan'} ke ${dest.name}.`, dest.id);
+}
+function paUndoMove(){
+  if(!_paMoveUndo) return;
+  paRows = JSON.parse(_paMoveUndo.rows); paGroups = JSON.parse(_paMoveUndo.groups);
+  paRowCounter = Math.max(paRowCounter, _paMoveUndo.rc); paGroupCounter = Math.max(paGroupCounter, _paMoveUndo.gc);
+  _paMoveUndo = null;
+  try{ ipalSyncAutoQ(); }catch(e){}
+  renderPenggunaanAirPage(); scheduleAutosave();
+  paMoveToast('Pemindahan dibatalkan.');
+}
+let _paMvToastT = null;
+function paMoveToast(msg, destId){
+  let t = document.getElementById('paMvToast');
+  if(!t){ t = document.createElement('div'); t.id='paMvToast'; t.className='pa-mv-toast'; document.body.appendChild(t); }
+  t.innerHTML = `<span>${escH(msg)}</span>` +
+    (destId!=null ? `<button type="button" onclick="paMoveToastHide();switchIpal(${destId})">Buka IPAL tujuan</button><button type="button" onclick="paMoveToastHide();paUndoMove()">Urungkan</button>` : '');
+  t.classList.add('show');
+  clearTimeout(_paMvToastT); _paMvToastT = setTimeout(paMoveToastHide, 9000);
+}
+function paMoveToastHide(){ const t=document.getElementById('paMvToast'); if(t) t.classList.remove('show'); }
 
 function setQMode(mode){
   const ipal = getActiveIpal();
@@ -5038,9 +5632,12 @@ function renderQTotalField(){
     if(hintEl){
       const nSrc = (typeof paRows!=='undefined') ? paRows.filter(r=>String(r.ipalId)===String(ipal.id)).length : 0;
       hintEl.style.display = '';
-      hintEl.textContent = nSrc>0
+      const _fo = ipalFlowCalc().by[ipal.id] || {inItems:[],outItems:[]};
+      const _fx = ipalFlowItemsText(_fo);
+      hintEl.textContent = (nSrc>0
         ? `Otomatis dari ${nSrc} kegiatan/fasilitas yang ditugaskan ke unit IPAL ini di menu Penggunaan Air.`
-        : 'Belum ada kegiatan/fasilitas yang ditugaskan ke unit IPAL ini di menu Penggunaan Air.';
+        : (_fo.inItems.length ? 'Tidak ada kegiatan/fasilitas sendiri.' : 'Belum ada kegiatan/fasilitas yang ditugaskan ke unit IPAL ini di menu Penggunaan Air.'))
+        + (_fx ? ` Antar-IPAL (m³/hari): ${_fx}.` : '');
     }
   } else {
     qEl.readOnly = false;
@@ -5410,7 +6007,7 @@ let diagramNodeCounter = 0;
 
 function newIpal(name='IPAL 1'){
   ipalCounter++;
-  return {id: ipalCounter, name, aktif:true, tipe:'buang', peruntukan:'', Q:'', qMode:'manual', BOD:'', COD:'', MLVSS:'', peakFF:'1,5', units:[], uc:0,
+  return {id: ipalCounter, name, aktif:true, tipe:'buang', peruntukan:'', Q:'', qMode:'manual', inflows:[], BOD:'', COD:'', MLVSS:'', peakFF:'1,5', units:[], uc:0,
     // Parameter Influent (Bagian 2) & state Removal Recap — per-IPAL agar TIDAK
     // hilang/tertukar saat pindah tab IPAL atau saat render ulang panel.
     removalInfluent: { TSS:'', NH3:'', Deterjen:'', MinyakLemak:'', FC:'10000', Klorin:'0' },
@@ -5472,6 +6069,9 @@ function deleteIpal(id){
   // to "disappear" after its IPAL was removed and a new one created.
   paRows = paRows.filter(r=>String(r.ipalId)!==String(id));
   paGroups = paGroups.filter(g=>String(g.ipalId)!==String(id));
+  // Sumber antar-IPAL yang berasal dari IPAL terhapus ikut dibuang
+  ipals.forEach(ip=>{ if(Array.isArray(ip.inflows)) ip.inflows = ip.inflows.filter(f=>String(f.from)!==String(id)); });
+  ipalSyncAutoQ();
 
   if(activeIpalId===id) switchIpal(ipals[0].id);
   else renderIpalTabs();
@@ -7221,7 +7821,7 @@ const SNI_PEMAKAIAN_AIR = [
 ];
 
 // Row: { id, nama, sumberMode:'sni'|'manual', sniIdx, jumlahUnit, airBakuManual (lama, total m3/hari), manualNilai (Liter/unit/hari, mode Manual),
-//        limbahMode:'template'|'manual', limbahManual, ipalId }
+//        limbahMode:'template'|'manual', limbahPct (% × air baku, default 80; v17), limbahManual, ipalId }
 let paRows = [];
 let paRowCounter = 0;
 let paCollapsed = {};
@@ -7236,7 +7836,7 @@ function paToggleCollapse(id){
 
 function newPaRow(){
   paRowCounter++;
-  return { id:paRowCounter, nama:'', sumberMode:'sni', sniIdx:0, jumlahUnit:'', airBakuManual:'', manualNilai:'', limbahMode:'template', limbahManual:'', ipalId: (typeof activeIpalId!=='undefined' ? activeIpalId : ''), groupId: null, urutTampil: null };
+  return { id:paRowCounter, nama:'', sumberMode:'sni', sniIdx:0, jumlahUnit:'', airBakuManual:'', manualNilai:'', limbahMode:'template', limbahPct:'80', limbahManual:'', ipalId: (typeof activeIpalId!=='undefined' ? activeIpalId : ''), groupId: null, urutTampil: null };
 }
 
 function addPenggunaanAirRow(){
@@ -7246,6 +7846,7 @@ function addPenggunaanAirRow(){
 }
 
 function deletePenggunaanAirRow(id){
+  if(typeof paSel!=='undefined') paSel.delete(id);
   paRows = paRows.filter(r=>r.id!==id);
   delete paCollapsed[id];
   renderPenggunaanAirPage();
@@ -7297,6 +7898,7 @@ function paCaptureRow(id){
   if(g('airBakuManual')!==undefined) row.airBakuManual = g('airBakuManual');
   if(g('manualNilai')!==undefined) row.manualNilai = g('manualNilai');
   if(g('limbahManual')!==undefined) row.limbahManual = g('limbahManual');
+  if(g('limbahPct')!==undefined) row.limbahPct = g('limbahPct');
   // ipalId is set automatically from activeIpalId — not captured from DOM
 }
 
@@ -7412,9 +8014,36 @@ function paAirBaku(row){
   return (paNum(row.jumlahUnit) * literPerHari) / 1000;
 }
 
+// Persentase air limbah terhadap air baku (mode persen). Default 80%; data lama tanpa
+// limbahPct otomatis dianggap 80%. Dibatasi 0–100%.
+const PA_LIMBAH_PCT_DEFAULT = 80;
+function paLimbahPct(row){
+  const v = row ? row.limbahPct : undefined;
+  if(v===undefined || v===null || String(v).trim()==='') return PA_LIMBAH_PCT_DEFAULT;
+  const n = paNum(v);
+  return Math.max(0, Math.min(100, n));
+}
+function paPctLabel(row){ return fmtID(paLimbahPct(row), 2).replace(/,00$/,'').replace(/(,\d)0$/,'$1'); }
+// Simpan & rapikan isian persen saat kolom ditinggalkan (blur) → label tombol ikut berubah
+function paCommitLimbahPct(id, el){
+  const row = paRows.find(r=>r.id===id); if(!row) return;
+  const raw = String(el.value||'').trim();
+  if(raw===''){ row.limbahPct = String(PA_LIMBAH_PCT_DEFAULT); }
+  else {
+    const n = paNum(raw);
+    row.limbahPct = String(Math.max(0, Math.min(100, n))).replace('.',',');
+  }
+  renderPenggunaanAirPage();
+  scheduleAutosave();
+}
+function paResetLimbahPct(id){
+  const row = paRows.find(r=>r.id===id); if(!row) return;
+  row.limbahPct = String(PA_LIMBAH_PCT_DEFAULT);
+  renderPenggunaanAirPage(); scheduleAutosave();
+}
 function paAirLimbah(row){
   if(row.limbahMode==='manual') return paNum(row.limbahManual);
-  return paAirBaku(row) * 0.8;
+  return paAirBaku(row) * paLimbahPct(row) / 100;
 }
 
 // ── IMPORT EXCEL/CSV ─────────────────────────────────────
@@ -7923,8 +8552,10 @@ function paRecoverOrphanedData(){
 }
 
 function renderPenggunaanAirPage(){
+  try { renderPaInflowPanel(); } catch(e){ console.error('renderPaInflowPanel', e); }
   try {
   renderPenggunaanAirPageInner();
+  try{ renderPaSelBar(); }catch(e){}
   } catch(err) {
     console.error('renderPenggunaanAirPage crashed:', err);
     const wrap = document.getElementById('paCards');
@@ -8045,12 +8676,19 @@ function renderPenggunaanAirPageInner(){  const wrap = document.getElementById('
     const stdCell=`<div class="pr-c pr-bs" id="pa${row.id}_stdCell">${paStdHtml(row)}</div>`;
     const bakuOut=`<div class="pr-c pr-bo"><span id="pa${row.id}_bakuOut" class="pr-out pr-out-baku">${paFmt(airBaku)}</span></div>`;
 
-    const limSeg=`<div class="pr-c pr-lm"><div class="pr-seg lim" title="Sumber timbulan air limbah">
-        <button type="button" class="${isTpl?'on':''}" onclick="paSetLimbahMode(${row.id},'template')">80%</button>
-        <button type="button" class="${isTpl?'':'on'}" onclick="paSetLimbahMode(${row.id},'manual')">Manual</button></div></div>`;
-    const limIn=`<div class="pr-c pr-li">${isTpl
-        ?`<span class="pr-hint" title="Air limbah = 80% × kebutuhan air baku">80% × air baku</span>`
-        :`<input id="pa${row.id}_limbahManual" type="text" inputmode="decimal" placeholder="m³/hari" value="${escH(row.limbahManual)}" oninput="paRecalcRow(${row.id})">`}</div>`;
+    // Satu kontrol gabungan: badge "%"/"m³" kecil untuk ganti mode + satu input angka (tidak ada nilai dobel).
+    const limCustom=paLimbahPct(row)!==PA_LIMBAH_PCT_DEFAULT;
+    const limSeg=`<div class="pr-c pr-lm" title="Timbulan air limbah: persentase × air baku (default ${PA_LIMBAH_PCT_DEFAULT}%), atau Manual (m³/hari langsung)">
+      <div class="pr-lim-wrap">
+        <div class="pr-seg lim pr-seg-sm">
+          <button type="button" class="${isTpl?'on':''}" title="% × air baku" onclick="paSetLimbahMode(${row.id},'template')">%</button>
+          <button type="button" class="${isTpl?'':'on'}" title="Manual (m³/hari)" onclick="paSetLimbahMode(${row.id},'manual')">m³</button>
+        </div>
+        <div class="pr-lim-inp${isTpl&&limCustom?' is-custom':''}">${isTpl
+          ?`<input id="pa${row.id}_limbahPct" class="pr-pct" type="text" inputmode="decimal" maxlength="6" aria-label="Persentase air limbah terhadap air baku" value="${escH(paPctLabel(row))}" oninput="maskID(this);paRecalcRow(${row.id})" onchange="paCommitLimbahPct(${row.id},this)"><span class="pr-pct-u">%</span>${limCustom?`<button type="button" class="pr-pct-reset" title="Kembalikan ke ${PA_LIMBAH_PCT_DEFAULT}%" onclick="paResetLimbahPct(${row.id})">↺</button>`:''}`
+          :`<input id="pa${row.id}_limbahManual" type="text" inputmode="decimal" placeholder="0" aria-label="Air limbah manual, m³/hari" value="${escH(row.limbahManual)}" oninput="paRecalcRow(${row.id})"><span class="pr-pct-u">m³/hr</span>`}</div>
+      </div>
+    </div>`;
     const limOut=`<div class="pr-c pr-lo"><span id="pa${row.id}_limbahOut" class="pr-out pr-out-limbah">${paFmt(airLimbah)}</span></div>`;
 
     let grpCell='';
@@ -8059,11 +8697,12 @@ function renderPenggunaanAirPageInner(){  const wrap = document.getElementById('
       grpCell=`<div class="pr-c pr-g"><select id="pa${row.id}_groupId" title="Grup" onchange="paCaptureRow(${row.id});renderPenggunaanAirPage();">${gopts}</select></div>`;
     }
 
-    return `<div class="pa-card pr" data-rid="${row.id}">
-      <div class="pr-c pr-n"><span class="pr-grip" tabindex="0" role="button" data-rid="${row.id}" title="Tahan & geser untuk memindahkan (atau Alt+↑ / Alt+↓)" aria-label="Pindahkan urutan"><svg width="12" height="18" viewBox="0 0 12 18"><g fill="currentColor"><circle cx="3" cy="3" r="1.7"/><circle cx="9" cy="3" r="1.7"/><circle cx="3" cy="9" r="1.7"/><circle cx="9" cy="9" r="1.7"/><circle cx="3" cy="15" r="1.7"/><circle cx="9" cy="15" r="1.7"/></g></svg></span><span class="pr-num">${idx}</span></div>
+    const _sel = paSel.has(row.id);
+    return `<div class="pa-card pr${_sel?' is-sel':''}" data-rid="${row.id}">
+      <div class="pr-c pr-n"><span class="pr-grip" tabindex="0" role="button" data-rid="${row.id}" title="Tahan & geser untuk memindahkan (atau Alt+↑ / Alt+↓)" aria-label="Pindahkan urutan"><svg width="12" height="18" viewBox="0 0 12 18"><g fill="currentColor"><circle cx="3" cy="3" r="1.7"/><circle cx="9" cy="3" r="1.7"/><circle cx="3" cy="9" r="1.7"/><circle cx="9" cy="9" r="1.7"/><circle cx="3" cy="15" r="1.7"/><circle cx="9" cy="15" r="1.7"/></g></svg></span><input type="checkbox" class="pr-sel" aria-label="Pilih ${escH(row.nama||'baris '+idx)}" title="Pilih untuk dipindahkan / diduplikat ke IPAL lain"${_sel?' checked':''} onchange="paSelToggle(${row.id},this.checked)"><span class="pr-num">${idx}</span></div>
       <div class="pr-c pr-nm"><input id="pa${row.id}_nama" class="pa-card-name-input" type="text" placeholder="Nama kegiatan / fasilitas" title="${escH(row.nama)}" value="${escH(row.nama)}" oninput="this.title=this.value;paCaptureRow(${row.id})"></div>
-      ${bakuSeg}${bakuIn}${stdCell}${bakuOut}${limSeg}${limIn}${limOut}${grpCell}
-      <div class="pr-c pr-x"><button type="button" class="pr-del" title="Hapus" onclick="deletePenggunaanAirRow(${row.id})">✕</button></div>
+      ${bakuSeg}${bakuIn}${stdCell}${bakuOut}${limSeg}${limOut}${grpCell}
+      <div class="pr-c pr-x"><button type="button" class="pr-mv" title="Pindahkan / duplikat ke IPAL lain" aria-label="Pindahkan atau duplikat ke IPAL lain" onclick="paOpenMove([${row.id}],'move')">⇄</button><button type="button" class="pr-del" title="Hapus" onclick="deletePenggunaanAirRow(${row.id})">✕</button></div>
     </div>`;
   }
 
@@ -8087,8 +8726,10 @@ function renderPenggunaanAirPageInner(){  const wrap = document.getElementById('
 
     html += `<div class="pa-group-wrap${g.collapsed?' is-collapsed':''}">
       <div class="pa-group-header" onclick="paToggleGroup(${g.id})">
+        <input type="checkbox" class="pa-grp-sel" title="Pilih semua kegiatan di grup ini" aria-label="Pilih semua kegiatan di grup ${escH(g.nama)}"${gRows.length&&gRows.every(r=>paSel.has(r.id))?' checked':''}${gRows.length?'':' disabled'} onclick="event.stopPropagation()" onchange="paSelGroup(${g.id},this.checked)" data-part="${gRows.some(r=>paSel.has(r.id))&&!gRows.every(r=>paSel.has(r.id))?'1':''}">
         <span class="pa-group-name">📁 ${escH(g.nama)}</span>
         ${g.collapsed?`<span id="paGrpHd_${g.id}" class="pa-group-subtotal">🚰${paFmt(gBaku)} 💧${paFmt(gLimbah)} · ${gRows.length} fasilitas</span>`:''}
+        <button class="pa-group-btn pa-grp-mv" title="Pindahkan / duplikat seluruh grup ini (${gRows.length} kegiatan) ke IPAL lain" onclick="event.stopPropagation();paOpenMoveGroup(${g.id})">⇄ Pindah / Duplikat Grup</button>
         <button class="pa-group-btn" onclick="event.stopPropagation();paOpenAssign(${g.id})">+ Assign</button>
         <button class="pa-group-btn" onclick="event.stopPropagation();paRenameGroup(${g.id})">✏️</button>
         <button class="pa-group-btn" onclick="event.stopPropagation();paDeleteGroup(${g.id})" style="border-color:rgba(255,100,100,0.5);">✕</button>
@@ -8106,7 +8747,8 @@ function renderPenggunaanAirPageInner(){  const wrap = document.getElementById('
     html += ungrouped.map(row=>buildCard(row, ++globalIdx)).join('');
   }
 
-  const prHead=`<div class="pr-head"><div class="pr-n">#</div><div class="pr-nm">Kegiatan / fasilitas</div><div class="pr-bm" title="Dasar perhitungan air baku: acuan standar (SNI, PerMenKes, Ditjen Cipta Karya, dll.) atau angka manual">Sumber air baku</div><div class="pr-bi" title="Mode Standar: pilih acuan lalu isi jumlah pengguna/unit. Mode Manual: isi langsung m³/hari">Acuan standar &amp; jumlah</div><div class="pr-bs" title="Nilai standar kebutuhan air bersih dari acuan yang dipilih">Nilai standar<br>air bersih</div><div class="pr-bo">Air baku<br>m³/hari</div><div class="pr-lm" title="Dasar perhitungan air limbah: 80% × air baku atau angka manual">Sumber air limbah</div><div class="pr-li">Isian air limbah</div><div class="pr-lo">Air limbah<br>m³/hari</div>${visibleGroups.length?'<div class="pr-g">Grup</div>':''}<div class="pr-x"></div></div>`;
+  const _allSel = visibleRows.length>0 && visibleRows.every(r=>paSel.has(r.id));
+  const prHead=`<div class="pr-head"><div class="pr-n"><input type="checkbox" class="pr-sel" title="Pilih semua" aria-label="Pilih semua kegiatan/fasilitas"${_allSel?' checked':''} onchange="paSelAll(this.checked)">#</div><div class="pr-nm">Kegiatan / fasilitas</div><div class="pr-bm" title="Dasar perhitungan air baku: acuan standar (SNI, PerMenKes, Ditjen Cipta Karya, dll.) atau angka manual">Sumber air baku</div><div class="pr-bi" title="Mode Standar: pilih acuan lalu isi jumlah pengguna/unit. Mode Manual: isi langsung m³/hari">Acuan standar &amp; jumlah</div><div class="pr-bs" title="Nilai standar kebutuhan air bersih dari acuan yang dipilih">Nilai standar<br>air bersih</div><div class="pr-bo">Air baku<br>m³/hari</div><div class="pr-lm" title="Timbulan air limbah: persentase × air baku (default 80%, bisa diubah) atau Manual">Air limbah<br><small>% atau m³/hari</small></div><div class="pr-lo">Air limbah<br>m³/hari</div>${visibleGroups.length?'<div class="pr-g">Grup</div>':''}<div class="pr-x"></div></div>`;
   wrap.dataset.grp = visibleGroups.length ? '1' : '0';
   wrap.innerHTML = prHead + html;
 
@@ -8125,6 +8767,9 @@ function renderPenggunaanAirPageInner(){  const wrap = document.getElementById('
       </div>`:''}
       <div class="pa-total-item"><span class="pa-total-label">Total Kebutuhan Air Baku</span><span class="pa-total-val">${paFmt(totalBaku)} m³/hari</span></div>
       <div class="pa-total-item"><span class="pa-total-label">Total Timbulan Air Limbah</span><span class="pa-total-val">${paFmt(totalLimbah)} m³/hari</span></div>
+      ${(()=>{ const o=ipalFlowCalc().by[activeIpalId]; if(!o||(!o.inItems.length&&!o.outItems.length)) return '';
+        return `<div class="pa-total-item"><span class="pa-total-label">Antar-IPAL (+ diterima / − dialihkan)</span><span class="pa-total-val">+${paFmt(o.recv)} / −${paFmt(o.sentAlih)}</span></div>
+        <div class="pa-total-item"><span class="pa-total-label">Debit ke IPAL</span><span class="pa-total-val">${paFmt(Math.max(0,totalLimbah+o.recv-o.sentAlih))} m³/hari</span></div>`; })()}
       <div class="pa-total-item"><span class="pa-total-label">Jumlah Fasilitas</span><span class="pa-total-val">${visibleRows.length}</span></div>
     </div>`;
   }
@@ -8157,8 +8802,10 @@ function renderPaRecap(){
       });
 
       const sumLimbahAll = Object.values(perIpal).reduce((a,b)=>a+b,0) + unassigned;
+      const _flow = ipalFlowCalc().by;
       const cards = ipals.map(ip=>{
-        const total = perIpal[ip.id] || 0;
+        const _fo = _flow[ip.id], _hasX = _fo && (_fo.inItems.length || _fo.outItems.some(x=>x.f.alih!==false));
+        const total = _hasX ? Math.max(0,(perIpal[ip.id]||0) + _fo.recv - _fo.sentAlih) : (perIpal[ip.id] || 0);
         const ipRows = paRows.filter(r=>String(r.ipalId)===String(ip.id));
         const nSrc = ipRows.length;
         const baku = ipRows.reduce((a,r)=>a+paAirBaku(r),0);
@@ -8167,7 +8814,7 @@ function renderPaRecap(){
         return `<div class="pa-recap-card${isActive?' is-active':''}${total>0?'':' is-zero'}" title="${escH(ip.name)}: ${paFmt(total)} m³/hari (${pct}% dari total)">
           <div class="pa-rc-top"><span class="pa-recap-name">${escH(ip.name)}</span><span class="pa-rc-pct">${pct}%</span></div>
           <div class="pa-recap-val">${paFmt(total)}<span class="pa-recap-unit">m³/hari</span></div>
-          <div class="pa-rc-meta">${nSrc} fasilitas · baku ${paFmt(baku)}</div>
+          <div class="pa-rc-meta">${nSrc} fasilitas · baku ${paFmt(baku)}${_hasX?` · antar-IPAL ${_fo.recv-_fo.sentAlih>=0?'+':'−'}${paFmt(Math.abs(_fo.recv-_fo.sentAlih))}`:''}</div>
           <div class="pa-recap-bar"><i style="width:${pct}%"></i></div>
         </div>`;
       }).join('');
@@ -8276,6 +8923,7 @@ function renderPaRecap(){
   // Keep the "Debit Total (Q)" field on the Data IPAL page in sync whenever
   // it's set to "Otomatis (dari Penggunaan Air)", since assignments/values
   // here directly change that computed total.
+  try{ ipalSyncAutoQ(); }catch(e){}
   if(typeof renderQTotalField==='function') renderQTotalField();
 
   renderPaDiagram();
@@ -11268,6 +11916,34 @@ async function _buildPenggunaanAirReportImpl(ipals, paRows, paGroups) {
     rows: [headerRow2, ...dataRows2],
   }));
 
+  // ── Kiriman air limbah antar-IPAL ──
+  try {
+    const _fc = ipalFlowCalc();
+    const _tr = [];
+    ipals.forEach(ip => ipInflows(ip).forEach(f => {
+      const it = _fc.by[ip.id].inItems.find(x=>x.f===f); const src = ipalById(f.from);
+      if (src && it) _tr.push({ src, ip, f, v: it.v });
+    }));
+    if (_tr.length) {
+      bodyChildren.push(gap(80));
+      bodyChildren.push(new Paragraph({ children: [tx('Sumber air limbah dari IPAL lain', { bold: true, size: 19 })], spacing: { before: 40, after: 60 } }));
+      _tr.forEach((t, i) => {
+        bodyChildren.push(new Paragraph({
+          children: [tx(`${i+1}. ${t.src.name} → ${t.ip.name}: ${t.f.mode==='pct' ? (t.f.nilai||'0') + '% air limbah ' + t.src.name + ' = ' : ''}${fmtID(t.v,2)} m³/hari (${t.f.alih!==false ? 'dialihkan; mengurangi debit ' + t.src.name : 'efluen olahan ' + t.src.name + ' diolah lanjut; debit sumber tetap'}).`, { size: 18 })],
+          indent: { left: 360 }, spacing: { after: 40 },
+        }));
+      });
+      ipals.forEach(ip => {
+        const o = _fc.by[ip.id];
+        if (!o.inItems.length && !o.outItems.some(x=>x.f.alih!==false)) return;
+        bodyChildren.push(new Paragraph({
+          children: [tx(`Debit rencana (Q) ${ip.name} = ${fmtID(o.ownFasilitas,2)} (fasilitas) + ${fmtID(o.recv,2)} (diterima) − ${fmtID(o.sentAlih,2)} (dialihkan) = ${fmtID(Math.max(0,o.ownFasilitas+o.recv-o.sentAlih),2)} m³/hari${o.auto ? '' : ' (catatan: Q IPAL ini diisi manual ' + (ip.Q||'0') + ' m³/hari)'}.`, { size: 18, italic: true })],
+          indent: { left: 360 }, spacing: { after: 40 },
+        }));
+      });
+    }
+  } catch (e) { console.warn('laporan antar-IPAL', e); }
+
   // ── Grafik Total Air Limbah per Unit IPAL ──
   const ipalsWithData = ipals.filter(ip => (perIpal[ip.id] || 0) > 0);
   if (ipalsWithData.length && typeof Chart !== 'undefined') {
@@ -11306,7 +11982,7 @@ async function _buildPenggunaanAirReportImpl(ipals, paRows, paGroups) {
   bodyChildren.push(new Paragraph({
     children: [
       tx('Catatan: ', { bold: true, size: 17, color: '555555' }),
-      tx('Kebutuhan air baku dihitung otomatis mengacu standar (SNI 03-7065-2005 atau Ditjen Cipta Karya, 1996) berdasarkan jumlah unit/orang, kecuali diisi secara manual. Timbulan air limbah diasumsikan 80% dari kebutuhan air baku, kecuali diisi secara manual.', { size: 17, color: '555555' }),
+      tx('Kebutuhan air baku dihitung otomatis mengacu standar (SNI 03-7065-2005 atau Ditjen Cipta Karya, 1996) berdasarkan jumlah unit/orang, kecuali diisi secara manual. Timbulan air limbah diasumsikan 80% dari kebutuhan air baku (persentase dapat diubah per kegiatan/fasilitas), kecuali diisi secara manual.', { size: 17, color: '555555' }),
     ],
     spacing: { before: 0, after: 80 },
   }));
@@ -11333,7 +12009,7 @@ async function _buildPenggunaanAirReportImpl(ipals, paRows, paGroups) {
 
     // ── 3.1 Gabungan seluruh IPAL ──
     const unassignedSrc = (typeof buildUnassignedSrcData==='function') ? buildUnassignedSrcData() : [];
-    const allSrc = ipals.flatMap(ip => buildSrcData(ip)).concat(unassignedSrc);
+    const allSrc = ipals.flatMap(ip => buildSrcData(ip).filter(d=>!d.efluen)).concat(unassignedSrc);
 
     if (allSrc.length) {
       const { hourlyQ, hourlyPct, totalQ } = calcWeightedHourly(allSrc);
@@ -11569,11 +12245,15 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Waste Water Tracking System';
   wb.created = new Date();
-  // Create summary sheet first so it appears at front
+  wb.calcProperties.fullCalcOnLoad = true;
+  // Sheet SAMPUL dibuat lebih dulu supaya jadi sheet pertama (urutan sheet = urutan addWorksheet),
+  // tapi isinya ditulis di akhir fungsi (butuh rekap total semua IPAL yang baru selesai dihitung nanti).
+  const wsCover=wb.addWorksheet('SAMPUL');
+  // Create summary sheet first so it appears right after the cover
   const ws2=wb.addWorksheet('REKAP SEMUA IPAL');
 
   const NC=10;
-  const CW=[6,30,10,46,12,16,12,18,18,16];
+  const CW=[6,30,10,46,12,16,12,18,18,26];
   const CH=["No.","Nama Kegiatan / Fasilitas","Sumber","Nama Standar & Referensi",
     "Nilai\nStandar","Satuan","Jumlah\nUnit",
     "Kebutuhan Air Baku\n(m\xB3/hari)","Timbulan Air Limbah\n(m\xB3/hari)","Grup"];
@@ -11628,7 +12308,7 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
     // ── Row 3: Note ──
     ws.mergeCells(R,1,R,NC);
     const noteCell=ws.getCell(R,1);
-    noteCell.value='Kebutuhan Air Baku (SNI) = Nilai Standar \xD7 Jumlah Unit / 1000. Air Limbah otomatis = 80% \xD7 Air Baku (rumus Excel aktif). Kolom "Nama Standar & Referensi" mencantumkan nomor SNI / dasar acuan tiap fasilitas. Nilai biru = input manual pengguna.';
+    noteCell.value='Kebutuhan Air Baku (SNI) = Nilai Standar \xD7 Jumlah Unit / 1000. Air Limbah otomatis = persentase (default 80%, dapat diubah per fasilitas) \xD7 Air Baku (rumus Excel aktif). Kolom "Nama Standar & Referensi" mencantumkan nomor SNI / dasar acuan tiap fasilitas. Nilai biru = input manual pengguna.';
     styleCell(noteCell,'FAFAFA',font(8,false,MUTED,true),noteBdr(true,true),aln('left','middle',true));
     for(let c=2;c<=NC;c++){
       const cc=ws.getCell(R,c);
@@ -11738,7 +12418,7 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
         // I Air Limbah
         const c9=ws.getCell(er,9);
         if(row.limbahMode==='template'){
-          c9.value={formula:'H'+er+'*0.8', result:paAirLimbah(row)};
+          c9.value={formula:'H'+er+'*'+(paLimbahPct(row)/100), result:paAirLimbah(row)};
           styleCell(c9,bg,font(9,false,GH),dataBdr(false,false,isLast),aln('center','middle'));
         } else {
           c9.value=paAirLimbah(row);
@@ -11760,13 +12440,15 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
       c.alignment=aln('right','middle');
       c.border=subBdr(true,false);}
       // Subtotal H
+      const secBakuSum=sec.rows.reduce((s,r)=>s+paAirBaku(r),0);
+      const secLimbahSum=sec.rows.reduce((s,r)=>s+paAirLimbah(r),0);
       const s8=ws.getCell(R,8);
-      s8.value={formula:'SUM(H'+fR+':H'+lR+')', result:0};
+      s8.value={formula:'SUM(H'+fR+':H'+lR+')', result:secBakuSum};
       styleCell(s8,GXL,font(10,true,BH),subBdr(false,false),aln('center','middle'));
       s8.numFmt='#,##0.00';
       // Subtotal I
       const s9=ws.getCell(R,9);
-      s9.value={formula:'SUM(I'+fR+':I'+lR+')', result:0};
+      s9.value={formula:'SUM(I'+fR+':I'+lR+')', result:secLimbahSum};
       styleCell(s9,GXL,font(10,true,GH),subBdr(false,false),aln('center','middle'));
       s9.numFmt='#,##0.00';
       // Count
@@ -11788,12 +12470,14 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
     c.border=gtBdr(true,false);}
     const gt8=ws.getCell(R,8);
     const gtHf=subHRows.map(r=>'H'+r).join('+');
-    gt8.value={formula:gtHf, result:0};
+    const gtBakuSum=iR.reduce((s,r)=>s+paAirBaku(r),0);
+    const gtLimbahSum=iR.reduce((s,r)=>s+paAirLimbah(r),0);
+    gt8.value={formula:gtHf, result:gtBakuSum};
     styleCell(gt8,GOLD,font(11,true,BH),gtBdr(false,false),aln('center','middle'));
     gt8.numFmt='#,##0.00';
     const gt9=ws.getCell(R,9);
     const gtIf=subIRows.map(r=>'I'+r).join('+');
-    gt9.value={formula:gtIf, result:0};
+    gt9.value={formula:gtIf, result:gtLimbahSum};
     styleCell(gt9,GOLD,font(11,true,GH),gtBdr(false,false),aln('center','middle'));
     gt9.numFmt='#,##0.00';
     const gt10=ws.getCell(R,10);
@@ -12034,6 +12718,33 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
     ipalTotalRowsInSummary.push(SR);
     ws2.getRow(SR).height=22; SR++;
 
+    // Kiriman antar-IPAL (informasi; tidak ikut grand total fasilitas)
+    try{
+      const _o=ipalFlowCalc().by[ip.id];
+      const _out=_o?_o.outItems.filter(x=>x.f.alih!==false):[];
+      if(_o&&(_o.inItems.length||_out.length)){
+        const PURP='FFF3EEFF', totRow=SR-1;
+        const lines=_o.inItems.map(it=>({t:'+ Diterima dari '+(it.src?it.src.name:'?')+(it.f.mode==='pct'?' ('+(it.f.nilai||0)+'% air limbahnya)':'')+(it.f.alih===false?' \u2014 efluen olahan':''),v:it.v}))
+          .concat(_out.map(it=>({t:'\u2212 Dialihkan ke '+it.rcv.name+(it.f.mode==='pct'?' ('+(it.f.nilai||0)+'%)':''),v:-it.v})));
+        const first=SR;
+        lines.forEach(L=>{
+          prefill2(SR); ws2.mergeCells(SR,1,SR,5);
+          setCell(SR,1,L.t,PURP,font(9,false,'FF5B21B6',true),{left:B_THICK,right:B_GRAY,top:B_GRAY,bottom:B_GRAY},aln('right','middle'));
+          setCell(SR,6,L.v,PURP,font(10,true,'FF5B21B6'),{left:B_GRAY,right:B_GRAY,top:B_GRAY,bottom:B_GRAY},aln('center','middle'),'+#,##0.00;\u2212#,##0.00');
+          setCell(SR,7,'',PURP,font(9),{left:B_GRAY,right:B_GRAY,top:B_GRAY,bottom:B_GRAY});
+          setCell(SR,8,'antar-IPAL',PURP,font(8,false,MUTED,true),{left:B_GRAY,right:B_THICK,top:B_GRAY,bottom:B_GRAY},aln('center','middle'));
+          ws2.getRow(SR).height=17; SR++;
+        });
+        const qv=Math.max(0,iTotL+_o.recv-_o.sentAlih);
+        prefill2(SR); ws2.mergeCells(SR,1,SR,5);
+        setCell(SR,1,'DEBIT RENCANA (Q) \u2014 '+ip.name,PURP,font(10,true,'FF5B21B6'),{left:B_THICK,right:B_GRAY,top:B_MED,bottom:B_MED},aln('right','middle'));
+        setCell(SR,6,qv,PURP,font(11,true,'FF5B21B6'),{left:B_GRAY,right:B_GRAY,top:B_MED,bottom:B_MED},aln('center','middle'),'#,##0.00','MAX(0,F'+totRow+'+SUM(F'+first+':F'+(SR-1)+'))');
+        setCell(SR,7,'',PURP,font(9),{left:B_GRAY,right:B_GRAY,top:B_MED,bottom:B_MED});
+        setCell(SR,8,'fasilitas + diterima \u2212 dialihkan',PURP,font(8,false,MUTED,true),{left:B_GRAY,right:B_THICK,top:B_MED,bottom:B_MED},aln('center','middle'));
+        ws2.getRow(SR).height=20; SR++;
+      }
+    }catch(e){ console.warn('excel antar-IPAL',e); }
+
     // Spacer
     if(ipalIdx<ipals.length-1 && ipalRowIndex[ipals[ipalIdx+1] && ipals[ipalIdx+1].id]){
       prefill2(SR);
@@ -12152,6 +12863,139 @@ function _exportPenggunaanAirExcelImpl(ipals, paRows, paGroups){
         itemRows(g.rows);
       });
     });
+  })();
+
+  // ────────────────────────────────────────────────────────
+  // Sheet "SAMPUL" (cover): judul, info laporan, ringkasan total,
+  // daftar isi (hyperlink ke tiap sheet), dasar hukum & catatan asumsi.
+  // Ditulis terakhir (butuh total & daftar sheet), tapi posisinya sudah
+  // di urutan pertama karena wsCover dibuat paling awal.
+  // ────────────────────────────────────────────────────────
+  (function buildCoverSheet(){
+    const ws=wsCover;
+    ws.pageSetup={orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0};
+    ws.views=[{showGridLines:false}];
+    const NCC=8;
+    ws.getColumn(1).width=4;
+    [20,16,16,16,16,16,16].forEach((w,i)=>{ ws.getColumn(i+2).width=w; });
+
+    let R=1;
+    function spacer(h){ ws.getRow(R).height=h||8; R++; }
+    function mergedCell(r1,c1,c2,val,fillArgb,fontObj,alnObj,borderObj){
+      ws.mergeCells(r1,c1,r1,c2);
+      const cell=ws.getCell(r1,c1);
+      cell.value=val;
+      if(fillArgb) for(let c=c1;c<=c2;c++) ws.getCell(r1,c).fill=fill(fillArgb);
+      cell.font=fontObj||font(10);
+      cell.alignment=alnObj||aln('left','middle');
+      if(borderObj) for(let c=c1;c<=c2;c++) ws.getCell(r1,c).border=borderObj(c===c1,c===c2);
+    }
+
+    // ── Judul ──
+    ws.getRow(R).height=10; R++; // top margin
+    mergedCell(R,2,NCC,'WASTE WATER TRACKING SYSTEM',null,font(11,true,MUTED),aln('center','middle')); R++;
+    spacer(4);
+    mergedCell(R,2,NCC,'LAPORAN PENGGUNAAN AIR',BH,font(20,true,WHITE),aln('center','middle'));
+    ws.getRow(R).height=36; R++;
+    mergedCell(R,2,NCC,'& TIMBULAN AIR LIMBAH',BH,font(20,true,WHITE),aln('center','middle'));
+    ws.getRow(R).height=36; R++;
+    mergedCell(R,2,NCC,'Rekapitulasi kebutuhan air baku dan estimasi timbulan air limbah tiap unit IPAL',BXL,font(10,false,BH,true),aln('center','middle'));
+    ws.getRow(R).height=20; R++;
+    spacer(14);
+
+    // ── Info laporan (kiri) & Ringkasan (kanan) ──
+    const dateStrCover=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+    const infoRows=[
+      ['Tanggal Laporan',dateStrCover],
+      ['Jumlah Unit IPAL',String(ipals.length)],
+      ['Jumlah Fasilitas',String(paRows.length)+' kegiatan/fasilitas'],
+      ['Disusun oleh','Waste Water Tracking System (IPAL Checker)'],
+    ];
+    infoRows.forEach(([k,v])=>{
+      const c1=ws.getCell(R,2); c1.value=k; c1.font=font(9,true,MUTED); c1.alignment=aln('left','middle');
+      ws.mergeCells(R,3,R,NCC);
+      const c2=ws.getCell(R,3); c2.value=v; c2.font=font(9,false,BLACK); c2.alignment=aln('left','middle');
+      ws.getRow(R).height=16; R++;
+    });
+    spacer(14);
+
+    // ── Ringkasan total (3 kotak statistik) ──
+    mergedCell(R,2,NCC,'RINGKASAN',null,font(10,true,BH),aln('left','middle')); R++;
+    spacer(3);
+    const statRow=R;
+    function statBox(c1,c2,label,val,fillArgb,fontArgb){
+      ws.mergeCells(statRow,c1,statRow,c2);
+      ws.mergeCells(statRow+1,c1,statRow+1,c2);
+      const lc=ws.getCell(statRow,c1); lc.value=label; lc.font=font(9,true,fontArgb); lc.fill=fill(fillArgb);
+      lc.alignment=aln('center','middle');
+      for(let c=c1;c<=c2;c++) ws.getCell(statRow,c).fill=fill(fillArgb);
+      const vc=ws.getCell(statRow+1,c1); vc.value=val; vc.font=font(16,true,fontArgb); vc.fill=fill(fillArgb);
+      vc.alignment=aln('center','middle');
+      for(let c=c1;c<=c2;c++) ws.getCell(statRow+1,c).fill=fill(fillArgb);
+    }
+    statBox(2,3,'TOTAL AIR BAKU (m\xB3/hari)',Math.round(gGrandBaku*100)/100,BXL,BH);
+    statBox(4,5,'TOTAL AIR LIMBAH (m\xB3/hari)',Math.round(gGrandLimbah*100)/100,GXL,GH);
+    statBox(6,NCC,'JUMLAH FASILITAS',paRows.length,GOLD,BH);
+    ws.getRow(statRow).height=16; ws.getRow(statRow+1).height=26;
+    R=statRow+2;
+    spacer(16);
+
+    // ── Daftar Isi ──
+    mergedCell(R,2,NCC,'DAFTAR ISI',BM,font(10,true,WHITE),aln('left','middle'));
+    ws.getRow(R).height=18; R++;
+    function tocRow(sheetName,desc){
+      ws.mergeCells(R,2,R,3);
+      const lc=ws.getCell(R,2);
+      lc.value={text:sheetName, hyperlink:"#"+qSheet(sheetName)+"!A1"};
+      lc.font={name:'Arial',size:9.5,bold:true,color:{argb:'FF0563C1'},underline:true};
+      lc.alignment=aln('left','middle');
+      lc.border={bottom:THIN_B};
+      ws.mergeCells(R,4,R,NCC);
+      const dc=ws.getCell(R,4);
+      dc.value=desc; dc.font=font(9,false,MUTED,true); dc.alignment=aln('left','middle');
+      dc.border={bottom:THIN_B};
+      ws.getRow(R).height=16; R++;
+    }
+    tocRow('REKAP SEMUA IPAL','Rekapitulasi seluruh unit IPAL, grup kegiatan, dan sumber antar-IPAL');
+    sumRefs.forEach(sr=>{ tocRow(sr.sheet,'Rincian '+sr.count+' kegiatan/fasilitas pada unit '+sr.name); });
+    tocRow('Kapasitas','Tabel kapasitas kegiatan penunjang (untuk acuan desain unit)');
+    spacer(16);
+
+    // ── Dasar Hukum & Acuan Standar ──
+    mergedCell(R,2,NCC,'DASAR HUKUM & ACUAN STANDAR',BM,font(10,true,WHITE),aln('left','middle'));
+    ws.getRow(R).height=18; R++;
+    const dasarHukum=[
+      'Peraturan Menteri Lingkungan Hidup/Kepala BPLH No. 11 Tahun 2025 tentang Baku Mutu Air Limbah Domestik.',
+      'SNI 03-7065-2005 — Tata Cara Perencanaan Sistem Plambing (acuan kebutuhan air bersih per jenis bangunan).',
+      'SNI 03-2398-2002 dan referensi Ditjen Cipta Karya — acuan tambahan untuk fasilitas tanpa SNI spesifik.',
+    ];
+    dasarHukum.forEach(t=>{
+      ws.mergeCells(R,2,R,NCC);
+      const c=ws.getCell(R,2); c.value='•  '+t; c.font=font(9,false,BLACK); c.alignment=aln('left','middle',true);
+      ws.getRow(R).height=16; R++;
+    });
+    spacer(14);
+
+    // ── Catatan & Asumsi ──
+    mergedCell(R,2,NCC,'CATATAN & ASUMSI PERHITUNGAN',BM,font(10,true,WHITE),aln('left','middle'));
+    ws.getRow(R).height=18; R++;
+    const catatan=[
+      'Kebutuhan Air Baku (SNI) = Nilai Standar \xD7 Jumlah Unit / 1000.',
+      'Timbulan Air Limbah = persentase air limbah (default 80%, dapat diubah per fasilitas) \xD7 Air Baku.',
+      'Nilai berwarna biru pada sheet rincian = input manual oleh pengguna (bukan dari acuan standar).',
+      'Rumus pada tiap sel masih aktif (live) — dapat diverifikasi atau disesuaikan langsung di Excel.',
+      'Sheet "REKAP SEMUA IPAL" memuat sumber air limbah antar-IPAL (bila ada) dan debit rencana (Q) tiap unit.',
+    ];
+    catatan.forEach(t=>{
+      ws.mergeCells(R,2,R,NCC);
+      const c=ws.getCell(R,2); c.value='•  '+t; c.font=font(9,false,MUTED,true); c.alignment=aln('left','middle',true);
+      ws.getRow(R).height=16; R++;
+    });
+    spacer(16);
+
+    // ── Footer ──
+    mergedCell(R,2,NCC,'Dokumen ini dibuat otomatis oleh Waste Water Tracking System pada '+dateStrCover+'.',null,font(8,false,MUTED,true),aln('center','middle'));
+    R++;
   })();
 
   // ── Write & download ──
@@ -12821,7 +13665,7 @@ function fxPeakBandPlugin(s) {
 }
 
 
-function buildSrcData(ipal) {
+function buildSrcDataOwn(ipal) {
   if (!ipal || !ipalOn(ipal) || typeof paRows==='undefined') return [];
   return paRows
     .filter(r => String(r.ipalId)===String(ipal.id))
@@ -12830,6 +13674,38 @@ function buildSrcData(ipal) {
       const profileKey = matchFluktProfile(row.nama);
       return { nama: row.nama||'(tanpa nama)', q, profileKey, profile: FLUKT_PROFILES[profileKey] };
     }).filter(d => d.q > 0);
+}
+// Sumber bruto IPAL = fasilitas sendiri + kiriman dari IPAL lain (pola jam kiriman
+// mengikuti pola gabungan IPAL sumbernya). Hanya untuk IPAL dengan Q mode Otomatis.
+function buildSrcDataGross(ipal, calc, depth) {
+  const own = buildSrcDataOwn(ipal);
+  if (!ipal || !ipalIsAuto(ipal) || (depth||0) > 10) return own;
+  const o = calc.by[ipal.id]; if (!o) return own;
+  const extra = [];
+  o.inItems.forEach(it => {
+    if (!(it.v > 0) || !it.src) return;
+    const sg = buildSrcDataGross(it.src, calc, (depth||0)+1);
+    const tq = sg.reduce((a,d)=>a+d.q,0);
+    const pct = tq > 0 ? Array.from({length:24},(_,h)=>sg.reduce((a,d)=>a+d.q*d.profile.pct[h],0)/tq) : FLUKT_PROFILES.umum.pct.slice();
+    const key = 'ipal_src_' + it.src.id;
+    FLUKT_PROFILES[key] = { label: 'Pola ' + it.src.name, color: '#7c3aed', keywords: [],
+      desc: 'Pola jam gabungan air limbah ' + it.src.name + ' (dikirim antar-IPAL).', pct };
+    extra.push({ nama: 'Dari ' + it.src.name + (it.f.mode==='pct' ? ` (${it.f.nilai||0}%)` : ''), q: it.v, profileKey: key,
+      profile: FLUKT_PROFILES[key], antarIpal: true, efluen: it.f.alih===false });
+  });
+  return own.concat(extra);
+}
+function buildSrcData(ipal) {
+  if (!ipal || !ipalOn(ipal) || typeof paRows==='undefined') return [];
+  const calc = ipalFlowCalc();
+  const items = buildSrcDataGross(ipal, calc, 0);
+  const o = calc.by[ipal.id];
+  if (o && o.auto && o.sentAlih > 0) {
+    const g = items.reduce((a,d)=>a+d.q,0);
+    const k = g > 0 ? Math.max(0, (g - o.sentAlih) / g) : 0;   // sebagian dialihkan ke IPAL lain
+    return items.map(d => Object.assign({}, d, { q: d.q * k })).filter(d => d.q > 1e-9);
+  }
+  return items;
 }
 
 // Sumber yang belum ditugaskan ke unit IPAL manapun (ipalId kosong).
@@ -13029,7 +13905,7 @@ function renderFluktuasiContent() {
   // ── MODE SEMUA ──────────────────────────────────────────────
   if (fluktActiveIpalId === 'all') {
     const unassignedSrc = buildUnassignedSrcData();
-    const allSrc = ipals.flatMap(ip => buildSrcData(ip)).concat(unassignedSrc);
+    const allSrc = ipals.flatMap(ip => buildSrcData(ip).filter(d=>!d.efluen)).concat(unassignedSrc);
     if (!allSrc.length) {
       wrap.innerHTML=`<div class="es"><div class="ei">📋</div><p>Belum ada data debit pada menu Penggunaan Air.</p></div>`;
       return;
@@ -13366,7 +14242,9 @@ function renderFluktuasiContent() {
       var b=0,l=0; rows.forEach(function(r){b+=paAirBaku(r);l+=paAirLimbah(r);});
       var ip=(ipals.find(function(x){return x.id===activeIpalId})||{}).name||'—';
       function t(k,v,u,c){return '<div class="pa-stat"><div class="pa-stat-k">'+(c?'<i style="background:'+c+'"></i>':'')+k+'</div><div class="pa-stat-v">'+v+(u?'<small>'+u+'</small>':'')+'</div></div>';}
-      el.innerHTML=t('Unit IPAL',escH(ip))+t('Air baku',paFmt(b),'m³/hari','#0077cc')+t('Air limbah',paFmt(l),'m³/hari','#14b8a6')+t('Fasilitas',rows.length)+t('Grup',gr.length);
+      var fo=null; try{ fo=ipalFlowCalc().by[activeIpalId]; }catch(e){}
+      var xs=''; if(fo&&(fo.inItems.length||fo.outItems.length)){ var d=fo.recv-fo.sentAlih; xs=t('Debit IPAL',paFmt(Math.max(0,l+d)),'m³/hari','#7c3aed').replace('class="pa-stat"','class="pa-stat" title="Air limbah fasilitas '+paFmt(l)+' '+(d>=0?'+ diterima ':'− dialihkan ')+paFmt(Math.abs(d))+' m³/hari dari/ke IPAL lain"'); }
+      el.innerHTML=t('Unit IPAL',escH(ip))+t('Air baku',paFmt(b),'m³/hari','#0077cc')+t('Air limbah',paFmt(l),'m³/hari','#14b8a6')+xs+t('Fasilitas',rows.length)+t('Grup',gr.length);
     }catch(e){}
   };
   ['renderPenggunaanAirPageInner','paUpdateComputedCells'].forEach(function(n){
@@ -14134,7 +15012,7 @@ function renderFluktuasiContent() {
     L.push('Anda adalah insinyur teknik lingkungan senior yang membaca dokumen neraca air / daftar kegiatan-fasilitas pengguna air (tabel Excel, PDF, foto/screenshot tabel, denah, brosur, data hunian dan karyawan) untuk aplikasi perhitungan kebutuhan air baku dan timbulan air limbah (dasar perencanaan IPAL). Tugas Anda BUKAN sekadar menyalin angka: Anda harus MEMAHAMI proyeknya lebih dulu, lalu mencocokkan setiap baris dengan standar/regulasi yang tersimpan di aplikasi.');
     L.push('');
     L.push('Balas HANYA dengan satu objek JSON valid (tanpa teks lain, tanpa markdown) dengan skema:');
-    L.push('{"proyek":{"jenis":"<mis. Rumah Sakit | Hotel | Perkantoran | Camp/Tambang | Sekolah | Kawasan Industri | Pengungsian | lainnya>","kelas_kategori":"<mis. RS kelas B | hotel bintang 4 | kota kategori II | kosong bila tidak tertulis>","regulasi_utama":"<regulasi/acuan yang paling relevan pada daftar untuk proyek ini>","ringkasan":"<1-2 kalimat: apa proyeknya dan bagaimana Anda menentukannya (kop, judul, nama file, isi tabel)>"},"items":[{"group":"<kelompok/zona/area di dokumen, atau kosong>","nama":"<nama kegiatan/fasilitas persis seperti di dokumen>","sumber":"sni|manual","sni_idx":<nomor acuan dari daftar | null>,"sni_label":"<label acuan persis dari daftar | kosong>","alasan_acuan":"<mengapa acuan ini dipilih / mengapa manual: fungsi, nilai dokumen vs nilai acuan, acuan terdekat>","jumlah":<jumlah satuan | null>,"jumlah_satuan":"<satuan jumlah di dokumen, mis. orang, pasien, pegawai, bed, tempat tidur, kursi, m2, kg, unit>","nilai_dokumen":<angka liter per satuan per hari yang tertulis/diturunkan dari dokumen | null>,"nilai_dokumen_asal":"tertulis|diturunkan|tidak ada","air_baku_m3_hari":<total air baku yang TERTULIS di dokumen untuk baris ini, m³/hari | null>,"air_limbah_m3_hari":<angka m³/hari | null>,"confidence":"high|medium|low","note":"<sheet/halaman/baris sumber, asumsi, konversi, atau keraguan>"}],"diabaikan":[{"nama":"<baris yang sengaja tidak dimasukkan>","alasan":"<mis. baris total, judul kolom, catatan>"}],"catatan":"<ringkasan masalah umum: satuan, sheet/halaman tak terbaca, potensi hitung ganda, dll.>"}');
+    L.push('{"proyek":{"jenis":"<mis. Rumah Sakit | Hotel | Perkantoran | Camp/Tambang | Sekolah | Kawasan Industri | Pengungsian | lainnya>","kelas_kategori":"<mis. RS kelas B | hotel bintang 4 | kota kategori II | kosong bila tidak tertulis>","regulasi_utama":"<regulasi/acuan yang paling relevan pada daftar untuk proyek ini>","ringkasan":"<1-2 kalimat: apa proyeknya dan bagaimana Anda menentukannya (kop, judul, nama file, isi tabel)>"},"items":[{"group":"<kelompok/zona/area di dokumen, atau kosong>","nama":"<nama kegiatan/fasilitas persis seperti di dokumen>","sumber":"sni|manual","sni_idx":<nomor acuan dari daftar | null>,"sni_label":"<label acuan persis dari daftar | kosong>","alasan_acuan":"<mengapa acuan ini dipilih / mengapa manual: fungsi, nilai dokumen vs nilai acuan, acuan terdekat>","jumlah":<jumlah satuan | null>,"jumlah_satuan":"<satuan jumlah di dokumen, mis. orang, pasien, pegawai, bed, tempat tidur, kursi, m2, kg, unit>","nilai_dokumen":<angka liter per satuan per hari yang tertulis/diturunkan dari dokumen | null>,"nilai_dokumen_asal":"tertulis|diturunkan|tidak ada","air_baku_m3_hari":<total air baku yang TERTULIS di dokumen untuk baris ini, m³/hari | null>,"air_limbah_m3_hari":<angka m³/hari | null>,"air_limbah_persen":<persentase air limbah terhadap air baku, TERTULIS EKSPLISIT di dokumen (mis. kolom "% air limbah" berisi "90%" → 90) | null bila dokumen tidak menyebutnya secara eksplisit — JANGAN diisi dengan asumsi 80 Anda sendiri, biarkan null dan aplikasi yang menghitung/mendeteksi>,"confidence":"high|medium|low","note":"<sheet/halaman/baris sumber, asumsi, konversi, atau keraguan>"}],"diabaikan":[{"nama":"<baris yang sengaja tidak dimasukkan>","alasan":"<mis. baris total, judul kolom, catatan>"}],"catatan":"<ringkasan masalah umum: satuan, sheet/halaman tak terbaca, potensi hitung ganda, dll.>"}');
     L.push('CATATAN ISTILAH: sumber="sni" berarti air baku dihitung dari acuan standar MANA PUN pada daftar acuan di bawah (SNI, PerMenKes, Ditjen Cipta Karya, dll.); aplikasi yang menghitung jumlah × nilai acuan. sumber="manual" berarti memakai angka dokumen: aplikasi menghitung nilai_dokumen × jumlah.');
     L.push('');
     L.push('DEFINISI ITEM: satu item = satu sumber pemakaian air yang punya kuantitas, mis. kantor, mess/asrama, kantin, masjid, klinik, rawat inap, laundry, bengkel, wash bay, toilet umum, penyiraman, atau satu gedung/ruang/kegiatan pada tabel.');
@@ -14184,7 +15062,8 @@ function renderFluktuasiContent() {
     L.push('1. Di JSON tulis angka murni (bukan string), titik sebagai desimal, tanpa pemisah ribuan. Pada dokumen berbahasa Indonesia titik = pemisah ribuan ("1.500" = 1500) dan koma = desimal ("12,5" = 12.5). Pada dokumen berbahasa Inggris atau tabel hasil PDF, "156.15" bisa berarti 156,15 — nilai yang masuk akal secara teknis menang (156,15 m³/hari untuk 347 bed × 450 L).');
     L.push('2. nilai_dokumen selalu dalam LITER per satuan per hari. air_baku_m3_hari selalu dalam m³/hari: L/hari ÷ 1.000; L/detik × 86,4; L/menit × 1,44; m³/jam × jam operasi per hari (hanya bila jam operasi tertulis); m³/bulan ÷ jumlah hari tertulis (bila tak tertulis pakai 30, catat asumsi, confidence "medium"). Tulis rumus konversi singkat di note.');
     L.push('3. air_baku_m3_hari = total yang TERTULIS di dokumen; bila tidak tertulis isi null (jangan menghitung sendiri). Untuk sumber="sni" ia hanya informasi pembanding.');
-    L.push('4. air_limbah_m3_hari diisi HANYA bila dokumen menyebut eksplisit debit air limbah/timbulan limbah untuk baris itu; bila tidak → null (aplikasi menghitung 80% × air baku).');
+    L.push('4. air_limbah_m3_hari diisi HANYA bila dokumen menyebut eksplisit debit air limbah/timbulan limbah (angka m³/hari) untuk baris itu; bila tidak → null.');
+    L.push('4b. air_limbah_persen diisi HANYA bila dokumen secara eksplisit menuliskan rasio/persentase air limbah terhadap air baku untuk baris itu (mis. kolom "% Air Limbah" = "90%", atau catatan "limbah = 90% air bersih"). JANGAN menghitung sendiri persentase dari air_baku_m3_hari dan air_limbah_m3_hari — cukup isi KEDUA angka itu bila tertulis, aplikasi yang akan menghitung rasionya sendiri dan mendeteksi polanya. JANGAN mengisi 80 sebagai tebakan/default.');
     L.push('5. JANGAN MENEBAK jumlah atau debit yang tidak tertulis: isi null dan jelaskan di note. Bila baris hanya punya total air dan TIDAK ADA kolom jumlah sama sekali (sudah dicek ulang): jumlah=1, jumlah_satuan="unit", nilai_dokumen = total dalam liter per hari, confidence "low", dan tulis di note "tanpa kolom jumlah". Bila ada kolom jumlah, WAJIB dipakai (lihat Langkah 2).');
     L.push('');
     L.push('ATURAN BARIS:');
@@ -14275,6 +15154,14 @@ function renderFluktuasiContent() {
   var TOTAL_RE=/^\s*((sub\s*-?\s*)?total|jumlah|grand\s*total|jumlah\s+total)\b/i;
   function isBedUnit(t){return /(tempat\s*tidur|\bbed\b|\btt\b)/i.test(String(t||''));}
   function sameVal(a,b){return Math.abs(a-b)<=Math.max(0.005,Math.abs(b)*0.01);}
+  /* Bulatkan rasio air limbah/air baku ke nilai yang rapi (dekat ke kelipatan 5% dibulatkan, sisanya 1 desimal) agar pola antar baris mudah terdeteksi sama. */
+  function roundLimPct(p){
+    p=Math.max(0,Math.min(100,p));
+    var r5=Math.round(p/5)*5;
+    if(Math.abs(p-r5)<=0.6)return r5;
+    var r1=Math.round(p*10)/10;
+    return Math.abs(r1-Math.round(r1))<0.05?Math.round(r1):r1;
+  }
   /* ── Mesin pencocokan standar: jaring pengaman deterministik di atas jawaban AI ──
      1) deteksi jenis proyek dari seluruh baris, 2) klasifikasi fungsi tiap baris,
      3) bila nilai dokumen SAMA dengan acuan sah untuk fungsi itu → pakai acuan (regulasi proyek didahulukan),
@@ -14383,10 +15270,17 @@ function renderFluktuasiContent() {
       }
       if(jmlFix!==null)jumlahStr=numStr(jmlFix);
       var lim=jsonNum(x.air_limbah_m3_hari),hasLim=!isNaN(lim)&&lim>=0;
+      var pctExplicit=jsonNum(x.air_limbah_persen);
+      var hasPctExplicit=!isNaN(pctExplicit)&&pctExplicit>=0&&pctExplicit<=100;
+      /* rasio air limbah/air baku per baris: persen eksplisit tertulis (diutamakan), atau dihitung dari kedua angka bila tersedia */
+      var rowPct=null,rowPctSrc='';
+      if(hasPctExplicit){rowPct=roundLimPct(pctExplicit);rowPctSrc='doc';}
+      else if(hasLim&&hasBaku&&baku>0){rowPct=roundLimPct(lim/baku*100);rowPctSrc='calc';}
       var u={_k:++keySeq,on:true,group:String(x.group||'').trim().slice(0,80),nama:String(x.nama||'').trim().slice(0,160),
         sumber:sumber,sniIdx:idx>=0?idx:'',jumlah:jumlahStr,nilai:nilai,airBaku:numStr(x.air_baku_m3_hari),
         docNilai:docNilai,derived:derived,upgraded:upgraded,recovered:recovered,retarget:retarget,fnk:fn?fn.k:'',_noQty:noQty,alasan:String(x.alasan_acuan||'').slice(0,260),
-        limMode:hasLim?'manual':'template',limbah:hasLim?numStr(lim):'',
+        limMode:(hasLim&&rowPct===null)?'manual':'template',limbah:(hasLim&&rowPct===null)?numStr(lim):'',
+        limPct:rowPct!==null?numStr(rowPct):'',_pctSrc:rowPct!==null?rowPctSrc:'',_rowPct:rowPct,
         confidence:/^(high|medium|low)$/.test(x.confidence)?x.confidence:'medium',note:String(x.note||''),satuan:String(x.jumlah_satuan||'')};
       if(upgraded||retarget||recovered){
         var rf=SNI_PEMAKAIAN_AIR[idx];
@@ -14396,6 +15290,19 @@ function renderFluktuasiContent() {
       else if(!u.nama&&isNaN(jsonNum(u.jumlah))&&isNaN(jsonNum(u.airBaku))&&!hasDoc){u.on=false;u._susp='Tanpa nama dan tanpa angka — kemungkinan bukan kegiatan.';}
       return u;
     });
+    /* Pola persentase air limbah: bila beberapa baris punya rasio sendiri (dari dokumen) yang sama,
+       terapkan rasio itu ke baris lain yang TIDAK punya info air limbah sama sekali (bukan Manual). */
+    var pctCounts={};
+    items.forEach(function(u){if(u._rowPct!==null&&u._rowPct!==undefined){var k=String(u._rowPct);pctCounts[k]=(pctCounts[k]||0)+1;}});
+    var domKey=null,domN=0;
+    Object.keys(pctCounts).forEach(function(k){if(pctCounts[k]>domN){domN=pctCounts[k];domKey=k;}});
+    var patternPct=(domKey!==null&&domN>=2)?parseFloat(domKey):null;
+    if(patternPct!==null){
+      items.forEach(function(u){
+        if(u._rowPct===null&&u.limMode==='template'&&!u.limbah){u.limPct=numStr(patternPct);u._pctSrc='pattern';}
+      });
+    }
+    r.limPctPattern=patternPct;r.limPctPatternCount=domN;
     r.items=items;
     var autoN=items.filter(function(u){return u.upgraded||u.retarget||u.recovered;}).length;
     r.proyekApp=proj.k?{label:proj.label,reg:proj.regName,auto:autoN}:(autoN?{label:'',reg:'',auto:autoN}:null);
@@ -14415,9 +15322,9 @@ function renderFluktuasiContent() {
 
   /* ── Perhitungan (memakai fungsi inti aplikasi) ── */
   function calc(u){
-    var row={sumberMode:u.sumber,sniIdx:u.sniIdx===''?0:u.sniIdx,jumlahUnit:u.jumlah,manualNilai:u.nilai,airBakuManual:'',limbahMode:u.limMode,limbahManual:u.limbah};
+    var row={sumberMode:u.sumber,sniIdx:u.sniIdx===''?0:u.sniIdx,jumlahUnit:u.jumlah,manualNilai:u.nilai,airBakuManual:'',limbahMode:u.limMode,limbahManual:u.limbah,limbahPct:u.limPct};
     var baku=(u.sumber==='sni'&&u.sniIdx==='')?0:paAirBaku(row);
-    return {baku:baku,limbah:u.limMode==='manual'?paNum(u.limbah):baku*0.8};
+    return {baku:baku,limbah:u.limMode==='manual'?paNum(u.limbah):baku*paLimbahPct(row)/100};
   }
   function existingNames(){
     var s={};
@@ -14464,7 +15371,8 @@ function renderFluktuasiContent() {
         '<div class="fg pax-wide pax-sni"><label>Acuan</label><select class="ai-in" data-f="sniIdx" data-i="'+i+'">'+sniOpts(u.sniIdx)+'</select></div>'+
         '<div class="fg"><label>Jumlah</label><input type="text" class="ai-in" inputmode="decimal" data-f="jumlah" data-i="'+i+'" placeholder="0" value="'+esc(u.jumlah)+'"></div>'+
         '<div class="fg pax-man"><label>Nilai standar (L/satuan/hari)</label><input type="text" class="ai-in" inputmode="decimal" data-f="nilai" data-i="'+i+'" placeholder="0" value="'+esc(u.nilai)+'"></div>'+
-        '<div class="fg"><label>Air limbah</label><select class="ai-in" data-f="limMode" data-i="'+i+'"><option value="template"'+(u.limMode==='template'?' selected':'')+'>80% × air baku</option><option value="manual"'+(u.limMode==='manual'?' selected':'')+'>Manual</option></select></div>'+
+        '<div class="fg"><label>Air limbah</label><select class="ai-in" data-f="limMode" data-i="'+i+'"><option value="template"'+(u.limMode==='template'?' selected':'')+'>% × air baku</option><option value="manual"'+(u.limMode==='manual'?' selected':'')+'>Manual (m³/hari)</option></select></div>'+
+        '<div class="fg pax-pct"><label>Persentase air limbah</label><div class="ai-pct-wrap"><input type="text" class="ai-in" inputmode="decimal" data-f="limPct" data-i="'+i+'" placeholder="80" value="'+esc(u.limPct)+'" style="width:64px"><span>% × air baku</span></div></div>'+
         '<div class="fg pax-lim"><label>Air limbah (m³/hari)</label><input type="text" class="ai-in" inputmode="decimal" data-f="limbah" data-i="'+i+'" placeholder="0" value="'+esc(u.limbah)+'"></div>'+
       '</div>'+
       '<div class="pax-out" id="paAiOut'+i+'"></div>'+
@@ -14487,6 +15395,7 @@ function renderFluktuasiContent() {
       '<div class="ai-banner">Claude menemukan <b>'+total+' kegiatan/fasilitas</b>. <b>Periksa setiap nilai dengan dokumen asli</b> sebelum menerapkan — pembacaan dapat keliru (satuan, jumlah vs kapasitas, acuan yang dipilih). Pada kolom angka, <b>titik = ribuan dan koma = desimal</b> (sama seperti di daftar Penggunaan Air). Akan ditambahkan ke <b>'+esc(activeIpalName())+'</b>.</div>'+
       (result.proyek&&(result.proyek.jenis||result.proyek.ringkasan)?'<div class="ai-cat">🏷 Proyek terdeteksi: <b>'+esc(result.proyek.jenis||'—')+'</b>'+(result.proyek.kelas?' · '+esc(result.proyek.kelas):'')+(result.proyek.regulasi?' · acuan utama: '+esc(result.proyek.regulasi):'')+(result.proyek.ringkasan?'<br>'+esc(result.proyek.ringkasan):'')+'</div>':'')+
       (result.proyekApp?'<div class="ai-cat">🧭 Deteksi aplikasi: '+(result.proyekApp.label?'proyek <b>'+esc(result.proyekApp.label)+'</b> → acuan utama <b>'+esc(result.proyekApp.reg)+'</b>. ':'')+(result.proyekApp.auto?'<b>'+result.proyekApp.auto+' baris</b> dicocokkan/dikoreksi otomatis ke standar karena nilai dokumen sama dengan acuan.':'Tidak ada baris yang perlu dikoreksi otomatis.')+'</div>':'')+
+      (result.limPctPattern!=null?'<div class="ai-cat">💧 Pola air limbah terdeteksi: <b>'+result.limPctPattern+'%</b> dari air baku, ditemukan pada '+result.limPctPatternCount+' baris — diterapkan ke baris lain yang tidak menyebutkan air limbah sendiri (bisa diubah per baris di bawah).</div>':'')+
       (result.catatan?'<div class="ai-cat">📝 '+esc(result.catatan)+'</div>':'')+
       '<datalist id="paAiGrpList">'+Object.keys(gnames).map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist>'+
       (total?rows:'<div class="ai-empty">Tidak ada kegiatan/fasilitas yang terbaca. Coba file yang lebih jelas atau tambahkan konteks.</div>')+
@@ -14504,6 +15413,7 @@ function renderFluktuasiContent() {
     Array.prototype.forEach.call(el.querySelectorAll('.pax-sni'),function(n){n.style.display=sni?'':'none';});
     Array.prototype.forEach.call(el.querySelectorAll('.pax-man'),function(n){n.style.display=sni?'none':'';});
     Array.prototype.forEach.call(el.querySelectorAll('.pax-lim'),function(n){n.style.display=lm?'':'none';});
+    Array.prototype.forEach.call(el.querySelectorAll('.pax-pct'),function(n){n.style.display=lm?'none':'';});
     el.style.opacity=u.on?'':'.55';
     var c=calc(u),ref=(sni&&u.sniIdx!=='')?SNI_PEMAKAIAN_AIR[u.sniIdx]:null;
     $('paAiOut'+i).innerHTML='<span>🚰 Air baku: <b>'+fmt(c.baku)+'</b> m³/hari</span><span>💧 Air limbah: <b>'+fmt(c.limbah)+'</b> m³/hari</span>'+
@@ -14519,6 +15429,9 @@ function renderFluktuasiContent() {
     if(u.upgraded)nt+='<span class="ai-warn" style="color:var(--pass,#0d9373);background:transparent">🔁 Dicocokkan otomatis ke standar: nilai dokumen '+fmt(u.docNilai)+' = acuan.</span> ';
     if(u.recovered)nt+='<span class="ai-warn" style="color:var(--pass,#0d9373);background:transparent">🔁 Jumlah dihitung ulang dari total air ÷ acuan = '+esc(u.jumlah)+' — cocokkan dengan kolom jumlah di dokumen.</span> ';
     if(u.retarget)nt+='<span class="ai-warn" style="color:var(--pass,#0d9373);background:transparent">🔁 Acuan dikoreksi otomatis ke entri yang nilainya sama dengan dokumen ('+fmt(u.docNilai)+').</span> ';
+    if(u._pctSrc==='doc')nt+='<span class="ai-warn" style="color:var(--pass,#0d9373);background:transparent">💧 Persentase air limbah '+esc(u.limPct)+'% tertulis eksplisit di dokumen.</span> ';
+    else if(u._pctSrc==='calc')nt+='<span class="ai-warn" style="color:var(--pass,#0d9373);background:transparent">💧 Persentase air limbah '+esc(u.limPct)+'% dihitung dari air limbah ÷ air baku tertulis di dokumen.</span> ';
+    else if(u._pctSrc==='pattern')nt+='<span class="ai-warn" style="color:var(--pass,#0d9373);background:transparent">💧 Baris ini tidak punya info air limbah sendiri — disamakan dengan pola '+esc(u.limPct)+'% yang ditemukan pada baris lain di dokumen ini.</span> ';
     if(u.alasan)nt+='<i>'+esc(u.alasan)+'</i> ';
     if(u.note)nt+=esc(u.note);
     $('paAiNt'+i).innerHTML=nt;$('paAiNt'+i).style.display=nt?'':'none';
@@ -14538,6 +15451,7 @@ function renderFluktuasiContent() {
     else u[f]=t.value;
     if(f==='on'&&t.checked)u._susp='';
     if(f==='jumlah'||f==='nilai')u._noQty=false;
+    if(f==='limPct')u._pctSrc='';
     refreshRow(i);
   }
   function moveRow(i,d){
@@ -14568,6 +15482,7 @@ function renderFluktuasiContent() {
       else{row.manualNilai=String(u.nilai||'').trim();row.jumlahUnit=String(u.jumlah||'').trim();}
       row.limbahMode=u.limMode;
       if(u.limMode==='manual')row.limbahManual=String(u.limbah||'').trim();
+      else if(String(u.limPct||'').trim())row.limbahPct=String(u.limPct).trim();
       row.ipalId=activeIpalId||'';
       var g=(u.group||'').trim();
       if(g){
@@ -15539,7 +16454,8 @@ badge();
     var id=String(activeIpalId);
     return JSON.stringify({
       rows:paRows.filter(function(r){return String(r.ipalId)===id;}),
-      groups:paGroups.filter(function(g){return String(g.ipalId)===id;})
+      groups:paGroups.filter(function(g){return String(g.ipalId)===id;}),
+      inflows:((ipals.find(function(x){return String(x.id)===id;})||{}).inflows)||[]
     });
   }
   function H(){
@@ -15557,8 +16473,11 @@ badge();
   }
   function apply(json){
     var id=String(activeIpalId), d=JSON.parse(json);
-    paRows=paRows.filter(function(r){return String(r.ipalId)!==id;}).concat(d.rows);
-    paGroups=paGroups.filter(function(g){return String(g.ipalId)!==id;}).concat(d.groups);
+    var _rid={},_gid={}; d.rows.forEach(function(r){_rid[r.id]=1;}); d.groups.forEach(function(g){_gid[g.id]=1;});
+    paRows=paRows.filter(function(r){return String(r.ipalId)!==id&&!_rid[r.id];}).concat(d.rows);
+    paGroups=paGroups.filter(function(g){return String(g.ipalId)!==id&&!_gid[g.id];}).concat(d.groups);
+    var _ip=ipals.find(function(x){return String(x.id)===id;});
+    if(_ip&&d.inflows){ _ip.inflows=d.inflows; try{ ipalInflowSanitize(); ipalSyncAutoQ(); }catch(e){} }
     H().cur=json;
     renderPenggunaanAirPage();
     if(typeof scheduleAutosave==='function') scheduleAutosave();
@@ -17070,6 +17989,50 @@ function init(){
 }
 window.simSync=simSync;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script id="pa-sticky-sync-js">
+(function(){
+  'use strict';
+  function h(el){ return el ? el.getBoundingClientRect().height : 0; }
+  function zoomFactor(){ var z=parseFloat(document.body.style.zoom); return (z&&isFinite(z)&&z>0)?z:1; }
+  var raf=null;
+  function sync(){
+    if(raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){
+      raf=null;
+      var root=document.documentElement;
+      var tb=document.querySelector('.topbar');
+      var ph=document.getElementById('paHead');
+      var sb=document.getElementById('paSelBar');
+      var z=zoomFactor();
+      var t1=h(tb)/z;
+      var t2=t1+h(ph)/z;
+      var sbSticky=sb&&sb.className&&sb.className.indexOf('pa-selbar')>-1&&sb.className.indexOf('is-idle')<0;
+      var t3=t2+(sbSticky?h(sb)/z:0);
+      root.style.setProperty('--pa-top-1', t1+'px');
+      root.style.setProperty('--pa-top-2', t2+'px');
+      root.style.setProperty('--pa-top-3', t3+'px');
+    });
+  }
+  var ro=(typeof ResizeObserver!=='undefined')?new ResizeObserver(sync):null;
+  function watch(el){ if(el&&ro) ro.observe(el); }
+  function waitSelBar(tries){
+    var sb=document.getElementById('paSelBar');
+    if(sb){ watch(sb); sync(); return; }
+    if((tries||0)>400) return;
+    setTimeout(function(){ waitSelBar((tries||0)+1); }, 150);
+  }
+  function boot(){
+    sync();
+    watch(document.querySelector('.topbar'));
+    watch(document.getElementById('paHead'));
+    waitSelBar(0);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.addEventListener('resize', sync);
+  window.addEventListener('orientationchange', sync);
+  window.paSyncStickyOffsets=sync;
 })();
 </script>
 </body>
