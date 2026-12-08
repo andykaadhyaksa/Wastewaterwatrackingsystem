@@ -5214,7 +5214,12 @@ function ipalFlowCalc(){
   const memoG = {}, busy = {}, val = {}; let loop = false;
   function base(ip){
     if(ipalIsAuto(ip)) return paOwnLimbahForIpal(ip.id);
-    const q = parseID(ip.Q); return isNaN(q) ? 0 : q;
+    // Mode Manual tapi Q belum diisi (kosong) → jangan anggap 0, pakai air limbah fasilitas
+    // sendiri sebagai dasar, supaya IPAL ini tetap bisa jadi sumber bagi IPAL lain walau
+    // Q desainnya belum ditentukan. Bila Q memang diisi (termasuk "0" eksplisit), hormati itu.
+    const raw = String(ip.Q||'').trim();
+    if(raw==='') return paOwnLimbahForIpal(ip.id);
+    const q = parseID(ip.Q); return isNaN(q) ? paOwnLimbahForIpal(ip.id) : q;
   }
   function G(id){
     const k = String(id);
