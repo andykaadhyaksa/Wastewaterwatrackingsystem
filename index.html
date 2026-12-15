@@ -130,14 +130,14 @@ main{max-width:900px;margin:0 auto;padding:32px 20px 80px;}
 .mb{display:inline-flex;align-items:center;font-size:0.58rem;font-weight:700;background:#fdf6e4;color:#8a6412;border-radius:5px;padding:2px 6px;letter-spacing:0.03em;}
 
 /* ── TIPE ───────────────────────────────────────── */
-.tipe-row{display:flex;gap:10px;margin-bottom:24px;}
-.tipe-btn{flex:1;padding:16px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--card);cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--muted);text-align:left;transition:all .15s;line-height:1.5;}
+.tipe-row{display:flex;gap:16px;margin-bottom:24px;}
+.tipe-btn{flex:1;padding:0 0 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--muted);text-align:left;transition:all .15s;line-height:1.5;display:flex;flex-direction:column;}
 .tipe-btn:hover{border-color:var(--faint);}
 .tipe-btn.active{border-color:var(--active);background:var(--active);color:white;}
-.tipe-btn.active .tipe-sub{color:rgba(255,255,255,0.6);}
+.tipe-btn.active .tipe-sub{color:rgba(255,255,255,0.68);}
 .tipe-icon{font-size:1.3rem;display:block;margin-bottom:6px;}
-.tipe-lbl{font-size:0.76rem;font-weight:700;letter-spacing:0.01em;display:block;}
-.tipe-sub{font-size:0.68rem;color:var(--faint);margin-top:2px;display:block;font-weight:500;}
+.tipe-lbl{font-size:1rem;font-weight:800;letter-spacing:0.01em;display:block;padding:0 18px;margin-top:14px;}
+.tipe-sub{font-size:0.78rem;color:var(--faint);margin-top:4px;display:block;font-weight:500;padding:0 18px;}
 
 /* ── UNIT CARDS ─────────────────────────────────── */
 .units-list{display:flex;flex-direction:column;gap:14px;}
@@ -1768,6 +1768,210 @@ html[data-theme="dark"] .pr-std b,html[data-theme="dark"] .pr-head .pr-bs{color:
 #page_dashboard .sub-lbl.d1-after{margin-top:20px}
 #qTotalFg{grid-column:span 2}
 .d1-lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+
+/* ── Animated tipe cards (Tujuan Pelepasan) ───────────────────────── */
+.tipe-btn{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .22s cubic-bezier(.34,1.56,.64,1),border-color .22s,background .22s,box-shadow .22s;}
+.tipe-btn::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(0,119,204,.10),transparent 70%);opacity:0;transition:opacity .25s;}
+.tipe-btn:hover{transform:translateY(-2px);}
+.tipe-btn:hover::before{opacity:1;}
+.tipe-btn .tipe-icon{transition:transform .28s cubic-bezier(.34,1.56,.64,1);}
+.tipe-btn:hover .tipe-icon,.tipe-btn.active .tipe-icon{transform:scale(1.12) rotate(-3deg);}
+.tipe-btn.active{animation:tipePop .32s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 14px rgba(0,119,204,.22);}
+.tipe-btn .tipe-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--active);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.34,1.56,.64,1);}
+.tipe-btn.active .tipe-check{opacity:1;transform:scale(1);}
+@keyframes tipePop{0%{transform:scale(.96);}55%{transform:scale(1.035);}100%{transform:scale(1);}}
+
+/* ── Scene visualisasi besar di atas tiap kartu ───────────────────── */
+.tipe-anim{display:block;width:100%;height:190px;overflow:hidden;border-radius:calc(var(--r) - 1.5px) calc(var(--r) - 1.5px) 0 0;position:relative;border-bottom:1.5px solid var(--line);}
+.tipe-btn.active .tipe-anim{border-bottom-color:rgba(255,255,255,.25);}
+.tipe-anim svg{width:100%;height:100%;display:block;overflow:visible;}
+@media(max-width:700px){.tipe-anim{height:150px;}}
+
+/* ====================== PEMBUANGAN ====================== */
+.tipe-anim-buang .sky-bg{fill:#dcf0ff;}
+.tipe-btn.active .tipe-anim-buang .sky-bg{fill:rgba(255,255,255,.18);}
+
+.tipe-anim-buang .sky-sun{fill:#ffe9a8;opacity:.9;animation:sunPulse 4s ease-in-out infinite;}
+.tipe-btn.active .tipe-anim-buang .sky-sun{fill:rgba(255,255,255,.5);}
+@keyframes sunPulse{0%,100%{opacity:.75;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
+
+.tipe-anim-buang .cloud{fill:#fff;opacity:.9;animation:cloudDrift 11s linear infinite;}
+.tipe-btn.active .tipe-anim-buang .cloud{fill:rgba(255,255,255,.6);}
+.tipe-anim-buang .c2{animation-duration:15s;animation-delay:-5s;opacity:.65;}
+@keyframes cloudDrift{0%{transform:translateX(-20px);}100%{transform:translateX(260px);}}
+
+.tipe-anim-buang .bird{stroke:var(--ink-soft);stroke-width:2.2;fill:none;stroke-linecap:round;opacity:.5;animation:birdFly 7s linear infinite;}
+.tipe-btn.active .tipe-anim-buang .bird{stroke:rgba(255,255,255,.7);}
+.tipe-anim-buang .bird2{animation-delay:-3.8s;opacity:.35;}
+@keyframes birdFly{0%{transform:translate(-20px,4px);}50%{transform:translate(120px,-8px);}100%{transform:translate(260px,4px);}}
+.tipe-anim-buang .bird path{animation:wingFlap .45s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box;}
+@keyframes wingFlap{0%{transform:scaleY(.6);}100%{transform:scaleY(1.3);}}
+
+/* source building discharging waste water */
+.tipe-anim-buang .bld-body{fill:#aab6c4;}
+.tipe-anim-buang .bld-roof{fill:#7e8b9a;}
+.tipe-anim-buang .bld-win{fill:#eaf4fb;stroke:#7e8b9a;stroke-width:1.4;}
+.tipe-anim-buang .bld-door{fill:#5f6b79;}
+.tipe-anim-buang .bld-chim{fill:#90a0af;}
+.tipe-btn.active .tipe-anim-buang .bld-body{fill:rgba(255,255,255,.4);}
+.tipe-btn.active .tipe-anim-buang .bld-roof{fill:rgba(255,255,255,.55);}
+.tipe-btn.active .tipe-anim-buang .bld-win{fill:rgba(255,255,255,.2);stroke:rgba(255,255,255,.6);}
+.tipe-btn.active .tipe-anim-buang .bld-door{fill:rgba(255,255,255,.3);}
+.tipe-btn.active .tipe-anim-buang .bld-chim{fill:rgba(255,255,255,.5);}
+
+.tipe-anim-buang .smoke{fill:#cfd8e0;opacity:0;animation:smokeRise 3.2s ease-out infinite;}
+.tipe-btn.active .tipe-anim-buang .smoke{fill:rgba(255,255,255,.5);}
+.tipe-anim-buang .sm2{animation-delay:1.1s;}
+@keyframes smokeRise{0%{opacity:0;transform:translateY(0) scale(.7);}25%{opacity:.75;}100%{opacity:0;transform:translateY(-22px) scale(1.5);}}
+
+.tipe-anim-buang .pipe-shadow{fill:rgba(10,37,64,.1);}
+.tipe-anim-buang .pipe-body{fill:#c3ccd6;}
+.tipe-anim-buang .pipe-band{fill:#a9b4c2;}
+.tipe-anim-buang .pipe-mouth{fill:#8b97a6;}
+.tipe-btn.active .tipe-anim-buang .pipe-body{fill:rgba(255,255,255,.65);}
+.tipe-btn.active .tipe-anim-buang .pipe-band{fill:rgba(255,255,255,.4);}
+.tipe-btn.active .tipe-anim-buang .pipe-mouth{fill:rgba(255,255,255,.85);}
+
+/* continuous poured stream instead of single drops */
+.tipe-anim-buang .stream{fill:none;stroke:#3aa6ef;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 6;animation:streamPour .4s linear infinite;}
+.tipe-anim-buang .stream2{stroke-width:3.5;opacity:.7;animation-duration:.5s;}
+.tipe-btn.active .tipe-anim-buang .stream{stroke:#fff;}
+@keyframes streamPour{0%{stroke-dashoffset:20;}100%{stroke-dashoffset:0;}}
+
+.tipe-anim-buang .drop{fill:#2d9ae8;opacity:0;animation:dropFall 1.4s cubic-bezier(.55,0,.85,.35) infinite;}
+.tipe-btn.active .tipe-anim-buang .drop{fill:#fff;}
+.tipe-anim-buang .d1{animation-delay:0s;}
+.tipe-anim-buang .d2{animation-delay:.3s;}
+.tipe-anim-buang .d3{animation-delay:.6s;}
+.tipe-anim-buang .d4{animation-delay:.9s;}
+@keyframes dropFall{0%{opacity:0;transform:translateY(0) scaleY(.8);}10%{opacity:1;}75%{opacity:1;transform:translateY(22px) scaleY(1.6);}83%{opacity:0;transform:translateY(24px) scaleY(.5);}100%{opacity:0;}}
+
+.tipe-anim-buang .river-bed{fill:#bfe2fb;}
+.tipe-btn.active .tipe-anim-buang .river-bed{fill:rgba(255,255,255,.14);}
+.tipe-anim-buang .wave{fill:none;stroke-linecap:round;}
+.tipe-anim-buang .wave1{stroke:#8ec9f2;stroke-width:4;opacity:.9;animation:waveDrift 3.4s linear infinite;}
+.tipe-anim-buang .wave2{stroke:#a9d6f5;stroke-width:3;opacity:.75;animation:waveDrift 4.6s linear infinite reverse;}
+.tipe-anim-buang .wave3{stroke:#cfe9fb;stroke-width:2.6;opacity:.65;animation:waveDrift 5.8s linear infinite;}
+.tipe-btn.active .tipe-anim-buang .wave{stroke:rgba(255,255,255,.4);}
+@keyframes waveDrift{0%{transform:translateX(0);}100%{transform:translateX(-48px);}}
+
+.tipe-anim-buang .flow-arrow{fill:none;stroke:#5fb3ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:arrowSlide 2.4s linear infinite;}
+.tipe-btn.active .tipe-anim-buang .flow-arrow{stroke:rgba(255,255,255,.75);}
+.tipe-anim-buang .fa2{animation-delay:.8s;}
+.tipe-anim-buang .fa3{animation-delay:1.6s;}
+@keyframes arrowSlide{0%{opacity:0;transform:translateX(0);}15%{opacity:.9;}85%{opacity:.9;}100%{opacity:0;transform:translateX(14px);}}
+
+.tipe-anim-buang .sparkle{fill:#fff;opacity:0;animation:sparkleTwinkle 2.8s ease-in-out infinite;}
+.tipe-anim-buang .sp2{animation-delay:.7s;}
+.tipe-anim-buang .sp3{animation-delay:1.4s;}
+.tipe-anim-buang .sp4{animation-delay:2.1s;}
+@keyframes sparkleTwinkle{0%,100%{opacity:0;}50%{opacity:.95;}}
+
+.tipe-anim-buang .ripple{fill:none;stroke:#3aa6ef;stroke-width:1.6;opacity:0;animation:rippleGrow 1.5s ease-out infinite;}
+.tipe-btn.active .tipe-anim-buang .ripple{stroke:#fff;}
+.tipe-anim-buang .r1{animation-delay:.1s;}
+.tipe-anim-buang .r2{animation-delay:.6s;}
+.tipe-anim-buang .r3{animation-delay:1.1s;}
+@keyframes rippleGrow{0%{r:1.5;opacity:.9;stroke-width:2;}100%{r:16;opacity:0;stroke-width:.3;}}
+
+.tipe-anim-buang .reed{fill:none;stroke:#4f9e63;stroke-width:2.2;stroke-linecap:round;opacity:.8;transform-origin:bottom center;animation:reedSway 3s ease-in-out infinite;}
+.tipe-anim-buang .reed2{animation-delay:.4s;stroke:#3f8a53;}
+.tipe-btn.active .tipe-anim-buang .reed{stroke:rgba(255,255,255,.55);}
+@keyframes reedSway{0%,100%{transform:rotate(0deg);}50%{transform:rotate(3deg);}}
+
+/* ====================== PEMANFAATAN ====================== */
+.tipe-anim-manfaat .sky-bg2{fill:#fff2d6;}
+.tipe-btn.active .tipe-anim-manfaat .sky-bg2{fill:rgba(255,255,255,.18);}
+
+.tipe-anim-manfaat .cloud{fill:#fff;opacity:.85;animation:cloudDrift 12s linear infinite;}
+.tipe-btn.active .tipe-anim-manfaat .cloud{fill:rgba(255,255,255,.55);}
+
+.tipe-anim-manfaat .sun{animation:sunSpin 8s linear infinite;transform-origin:268px 30px;}
+.tipe-btn.active .tipe-anim-manfaat .sun line{stroke:rgba(255,255,255,.6)!important;}
+.tipe-anim-manfaat .sun-core{fill:#ffcf4d;}
+.tipe-btn.active .tipe-anim-manfaat .sun-core{fill:rgba(255,255,255,.7);}
+@keyframes sunSpin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+
+/* IPAL tank as the clean-water source */
+.tipe-anim-manfaat .tank-body{fill:#5fb3d9;}
+.tipe-anim-manfaat .tank-top{fill:#3f93bd;}
+.tipe-anim-manfaat .tank-band{fill:#3f93bd;opacity:.6;}
+.tipe-anim-manfaat .tank-pipe-out{fill:#3f93bd;}
+.tipe-anim-manfaat .tank-label{fill:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;font-family:inherit;}
+.tipe-btn.active .tipe-anim-manfaat .tank-body{fill:rgba(255,255,255,.4);}
+.tipe-btn.active .tipe-anim-manfaat .tank-top{fill:rgba(255,255,255,.6);}
+.tipe-btn.active .tipe-anim-manfaat .tank-band{fill:rgba(255,255,255,.3);}
+.tipe-btn.active .tipe-anim-manfaat .tank-pipe-out{fill:rgba(255,255,255,.6);}
+.tipe-btn.active .tipe-anim-manfaat .tank-label{fill:rgba(255,255,255,.9);}
+
+.tipe-anim-manfaat .hose{fill:none;stroke:#3f93bd;stroke-width:6;stroke-linecap:round;opacity:.5;}
+.tipe-btn.active .tipe-anim-manfaat .hose{stroke:rgba(255,255,255,.35);}
+.tipe-anim-manfaat .hose-flow{fill:none;stroke:#7fd4f5;stroke-width:3;stroke-linecap:round;stroke-dasharray:6 7;animation:hoseFlow .6s linear infinite;}
+.tipe-btn.active .tipe-anim-manfaat .hose-flow{stroke:#fff;}
+@keyframes hoseFlow{0%{stroke-dashoffset:26;}100%{stroke-dashoffset:0;}}
+
+.tipe-anim-manfaat .post{fill:#9aa5b1;}
+.tipe-anim-manfaat .post-base{fill:#8a96a3;opacity:.6;}
+.tipe-btn.active .tipe-anim-manfaat .post{fill:rgba(255,255,255,.55);}
+.tipe-btn.active .tipe-anim-manfaat .post-base{fill:rgba(255,255,255,.4);}
+.tipe-anim-manfaat .spr-body{fill:#7b8794;}
+.tipe-anim-manfaat .spr-head{fill:#5c6773;}
+.tipe-btn.active .tipe-anim-manfaat .spr-body{fill:rgba(255,255,255,.6);}
+.tipe-btn.active .tipe-anim-manfaat .spr-head{fill:rgba(255,255,255,.85);}
+.tipe-anim-manfaat .spr-rotor{transform-origin:150px 56px;animation:rotorSpin 1.6s linear infinite;}
+@keyframes rotorSpin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+
+.tipe-anim-manfaat .spray{fill:none;stroke:#36b6e0;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:4 5;opacity:.85;animation:sprayFlow .8s linear infinite;}
+.tipe-btn.active .tipe-anim-manfaat .spray{stroke:#fff;}
+.tipe-anim-manfaat .s2{animation-delay:.1s;}
+.tipe-anim-manfaat .s3{animation-delay:.2s;}
+.tipe-anim-manfaat .s4{animation-delay:.3s;}
+.tipe-anim-manfaat .s5{animation-delay:.4s;}
+@keyframes sprayFlow{0%{stroke-dashoffset:18;}100%{stroke-dashoffset:0;}}
+
+.tipe-anim-manfaat .mist{fill:#bfe9f5;opacity:0;animation:mistFloat 1.8s ease-out infinite;}
+.tipe-btn.active .tipe-anim-manfaat .mist{fill:rgba(255,255,255,.8);}
+.tipe-anim-manfaat .m2{animation-delay:.35s;}
+.tipe-anim-manfaat .m3{animation-delay:.7s;}
+.tipe-anim-manfaat .m4{animation-delay:1.05s;}
+@keyframes mistFloat{0%{opacity:0;transform:translateY(0) scale(.6);}25%{opacity:.9;}100%{opacity:0;transform:translateY(14px) scale(1.4);}}
+
+.tipe-anim-manfaat .sd{fill:#2fa8d8;opacity:0;animation:sprayDrop 1.1s ease-in infinite;}
+.tipe-btn.active .tipe-anim-manfaat .sd{fill:#fff;}
+.tipe-anim-manfaat .sd1{animation-delay:.05s;}
+.tipe-anim-manfaat .sd2{animation-delay:.3s;}
+.tipe-anim-manfaat .sd3{animation-delay:.55s;}
+.tipe-anim-manfaat .sd4{animation-delay:.8s;}
+@keyframes sprayDrop{0%{opacity:0;transform:translateY(-6px);}12%{opacity:1;}80%{opacity:1;transform:translateY(30px);}100%{opacity:0;transform:translateY(34px);}}
+
+.tipe-anim-manfaat .ground{fill:#bfe6b0;}
+.tipe-btn.active .tipe-anim-manfaat .ground{fill:rgba(255,255,255,.14);}
+.tipe-anim-manfaat .grass-tuft{fill:none;stroke:#5bab57;stroke-width:2;stroke-linecap:round;opacity:.8;}
+.tipe-btn.active .tipe-anim-manfaat .grass-tuft{stroke:rgba(255,255,255,.5);}
+.tipe-anim-manfaat .leaf,.tipe-anim-manfaat [class*="leaf"]{fill:#3fb87a;opacity:.95;transform-origin:bottom center;animation:leafSway 2.4s ease-in-out infinite,leafGrow 2.8s ease-out 1;}
+.tipe-btn.active .tipe-anim-manfaat .leaf,.tipe-btn.active .tipe-anim-manfaat [class*="leaf"]{fill:rgba(255,255,255,.8);}
+.tipe-anim-manfaat .l1b{animation-delay:.1s,.05s;}
+.tipe-anim-manfaat .l2{animation-delay:.25s,.15s;}
+.tipe-anim-manfaat .l2b{animation-delay:.35s,.2s;}
+.tipe-anim-manfaat .l3{animation-delay:.5s,.3s;}
+.tipe-anim-manfaat .l3b{animation-delay:.6s,.35s;}
+.tipe-anim-manfaat .l4{animation-delay:.75s,.45s;}
+@keyframes leafSway{0%,100%{transform:rotate(0deg);}50%{transform:rotate(5deg);}}
+@keyframes leafGrow{0%{transform:scale(0) rotate(0deg);}100%{transform:scale(1) rotate(0deg);}}
+
+@media (prefers-reduced-motion:reduce){.tipe-anim *{animation:none!important;}}
+
+/* ── Pengaturan Lanjutan (MLVSS / Peak Flow Factor) ───────────────── */
+.d1-adv{margin-top:16px;border:1px dashed var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--line-soft);}
+.d1-adv-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;}
+.d1-adv-hd:hover{background:var(--line);}
+.d1-adv-hd .lbl{font-size:.78rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.d1-adv-hd .chev{transition:transform .22s;color:var(--faint);}
+.d1-adv.open .d1-adv-hd .chev{transform:rotate(180deg);}
+.d1-adv-body{max-height:0;opacity:0;transition:max-height .28s ease,opacity .22s ease,padding .22s ease;padding:0 14px;}
+.d1-adv.open .d1-adv-body{max-height:220px;opacity:1;padding:4px 14px 16px;}
+.d1-adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:600px){.d1-adv-grid{grid-template-columns:1fr;}}
 #qTotalFg~.fg>label{min-height:24px}
 .d1-lblrow label{min-height:0!important}
 #qTotalFg .pa-mode-toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0;background:#fff}
@@ -2244,10 +2448,38 @@ html[data-theme="dark"] .pa-selbar-ico,html[data-theme="dark"] .pa-selbar-btn2,h
               <div class="sub-lbl">Tujuan Pelepasan Air Limbah</div>
               <div class="tipe-row">
                 <button class="tipe-btn active" id="btn_buang" onclick="setTipe('buang')">
-                  <span class="tipe-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M3 10c0 4 2 5 2 8"/><path d="M21 10c0 4-2 5-2 8"/><path d="M8 10v2a4 4 0 0 0 8 0v-2"/><path d="M5 18h14"/></svg></span><span class="tipe-lbl">PEMBUANGAN</span><span class="tipe-sub">ke Media Air / Drainase</span>
+                  <span class="tipe-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="tipe-anim tx-scene tx-buang" aria-hidden="true">
+<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice">
+<rect class="s-bg" width="480" height="260"/>
+<rect class="s-ground" x="0" y="168" width="480" height="92"/>
+<g class="s-unit"><rect x="52" y="96" width="132" height="72" rx="8"/><rect class="s-unit2" x="64" y="108" width="48" height="48" rx="4"/><rect class="s-unit2" x="124" y="108" width="48" height="48" rx="4"/><path class="s-lvl" d="M64 128h48M124 128h48"/><text x="118" y="86" text-anchor="middle" class="s-tag">IPAL</text></g>
+<path class="s-pipe" d="M184 150H292"/>
+<path class="s-flow" d="M184 150H292"/>
+<path class="s-pipe" d="M292 150V186"/>
+<path class="s-flow" d="M292 150V186"/>
+<rect class="s-water" x="0" y="186" width="480" height="74"/>
+<g class="s-waves"><path d="M0 204q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/><path d="M0 228q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/></g>
+<text x="388" y="168" text-anchor="middle" class="s-cap">Badan air</text>
+</svg></span>
+<span class="tx-body"><span class="tx-top"><span class="tipe-lbl">PEMBUANGAN</span><span class="tx-pill">Terpilih</span></span><span class="tipe-sub">ke Media Air / Drainase</span><span class="tx-chips"><i>Sungai</i><i>Saluran drainase</i><i>Badan air</i></span></span>
                 </button>
                 <button class="tipe-btn" id="btn_manfaat" onclick="setTipe('manfaat')">
-                  <span class="tipe-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V4"/><path d="M12 4c-1.8 0-3.2 1.2-3.2 3s1.4 3 3.2 3"/><path d="M12 7c1.5 0 2.6-1 2.6-2.4"/><line x1="3" y1="20" x2="21" y2="20"/><line x1="3" y1="17" x2="21" y2="17"/></svg></span><span class="tipe-lbl">PEMANFAATAN</span><span class="tipe-sub">Penyiraman / Pencucian</span>
+                  <span class="tipe-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="tipe-anim tx-scene tx-manfaat" aria-hidden="true">
+<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice">
+<rect class="s-bg" width="480" height="260"/>
+<rect class="s-ground" x="0" y="196" width="480" height="64"/>
+<g class="s-unit"><rect x="48" y="104" width="84" height="92" rx="8"/><rect class="s-unit2" x="58" y="148" width="64" height="38" rx="3"/><path class="s-lvl" d="M58 148h64"/><text x="90" y="94" text-anchor="middle" class="s-tag">AIR OLAHAN</text></g>
+<path class="s-pipe" d="M132 176H300"/>
+<path class="s-flow" d="M132 176H300"/>
+<path class="s-pipe" d="M300 176V132"/>
+<path class="s-flow" d="M300 176V132"/>
+<circle class="s-head" cx="300" cy="126" r="8"/>
+<g class="s-spray"><path d="M300 126q-40-30-78 4"/><path d="M300 126q-26-34-48 0"/><path d="M300 126q26-34 48 0"/><path d="M300 126q40-30 78 4"/></g>
+<g class="s-plants"><g><path d="M222 196v-18"/><ellipse cx="216" cy="176" rx="7" ry="4" transform="rotate(-30 216 176)"/><ellipse cx="228" cy="172" rx="7" ry="4" transform="rotate(30 228 172)"/></g><g><path d="M252 196v-14"/><ellipse cx="246" cy="180" rx="6" ry="3.5" transform="rotate(-30 246 180)"/><ellipse cx="258" cy="176" rx="6" ry="3.5" transform="rotate(30 258 176)"/></g><g><path d="M348 196v-14"/><ellipse cx="342" cy="180" rx="6" ry="3.5" transform="rotate(-30 342 180)"/><ellipse cx="354" cy="176" rx="6" ry="3.5" transform="rotate(30 354 176)"/></g><g><path d="M378 196v-18"/><ellipse cx="372" cy="176" rx="7" ry="4" transform="rotate(-30 372 176)"/><ellipse cx="384" cy="172" rx="7" ry="4" transform="rotate(30 384 172)"/></g></g>
+</svg></span>
+<span class="tx-body"><span class="tx-top"><span class="tipe-lbl">PEMANFAATAN</span><span class="tx-pill">Terpilih</span></span><span class="tipe-sub">Penyiraman / Pencucian</span><span class="tx-chips"><i>Penyiraman tanaman</i><i>Cuci kendaraan</i><i>Pencucian lantai</i></span></span>
                 </button>
               </div>
               <input type="hidden" id="ipalType" value="buang">
@@ -2276,8 +2508,19 @@ html[data-theme="dark"] .pa-selbar-ico,html[data-theme="dark"] .pa-selbar-btn2,h
                   <div id="qTotalAutoHint" class="unit-hint" style="display:none;margin-top:4px;"></div>
                   <span class="unit-hint">m³/hari</span>
                 </div>
-                <div class="fg"><label>MLVSS <span style="font-weight:400;font-style:italic;text-transform:none;">(Unit Aerobik)</span></label><input type="text" id="mlvssG" placeholder="2.500" oninput="maskID(this)" onblur="formatID(this);recalcAll();updateSummary()"><span class="unit-hint">mg/l — untuk hitung F/M ratio</span></div>
-                <div class="fg"><label>Peak Flow Factor <span style="font-weight:400;font-style:italic;text-transform:none;">(Clarifier)</span></label><input type="text" id="peakFF" placeholder="1,5" oninput="maskID(this)" onblur="formatID(this);recalcAll();updateSummary()"><span class="unit-hint">× Q rata-rata</span></div>
+              </div>
+
+              <div class="d1-adv" id="d1AdvBox">
+                <div class="d1-adv-hd" onclick="document.getElementById('d1AdvBox').classList.toggle('open')">
+                  <span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9c.3-.47.33-1.08.08-1.82l-.06-.06A2 2 0 1 1 7.45 4.3l.06.06c.47.3 1.08.33 1.82.08.47-.3.7-.82.7-1.51V3a2 2 0 0 1 4 0v.09c0 .69.23 1.21.7 1.51.74.25 1.35.22 1.82-.08l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.47.47-.5 1.08-.25 1.82.3.47.82.7 1.51.7H21a2 2 0 0 1 0 4h-.09c-.69 0-1.21.23-1.51.7z"/></svg> Pengaturan Lanjutan (MLVSS &amp; Peak Flow)</span>
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="d1-adv-body">
+                  <div class="d1-adv-grid">
+                    <div class="fg"><label>MLVSS <span style="font-weight:400;font-style:italic;text-transform:none;">(Unit Aerobik)</span></label><input type="text" id="mlvssG" placeholder="2.500" oninput="maskID(this)" onblur="formatID(this);recalcAll();updateSummary()"><span class="unit-hint">mg/l — untuk hitung F/M ratio</span></div>
+                    <div class="fg"><label>Peak Flow Factor <span style="font-weight:400;font-style:italic;text-transform:none;">(Clarifier)</span></label><input type="text" id="peakFF" placeholder="1,5" oninput="maskID(this)" onblur="formatID(this);recalcAll();updateSummary()"><span class="unit-hint">× Q rata-rata</span></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2316,7 +2559,7 @@ html[data-theme="dark"] .pa-selbar-ico,html[data-theme="dark"] .pa-selbar-btn2,h
                       <select id="simScale"><option value="0.25">1 detik = 15 menit</option><option value="1" selected>1 detik = 1 jam</option><option value="6">1 detik = 6 jam</option></select>
                     </label>
                     <label class="sim-sc">Tampilan
-                      <select id="simView"><option value="vel" selected>Kecepatan |u|</option><option value="real">Realistis</option><option value="tss">Lumpur / TSS</option><option value="do">Oksigen terlarut (DO)</option><option value="age">Umur air (zona mati)</option><option value="air">Fraksi udara / gas</option><option value="bod">BOD terlarut</option><option value="nut">Viskositas turbulen</option></select>
+                      <select id="simView"><option value="vel">Kecepatan |u|</option><option value="real" selected>Realistis</option><option value="tss">Lumpur / TSS</option><option value="do">Oksigen terlarut (DO)</option><option value="age">Umur air (zona mati)</option><option value="air">Fraksi udara / gas</option><option value="bod">BOD terlarut</option><option value="nut">Viskositas turbulen</option></select>
                     </label>
                     <button type="button" class="sim-btn" id="simStream" aria-pressed="true" title="Jejak partikel tracer yang mengikuti medan kecepatan">Streamline</button>
                     <button type="button" class="sim-btn" id="simVec" aria-pressed="false" title="Panah vektor kecepatan">Vektor</button>
@@ -2477,6 +2720,27 @@ html[data-theme="dark"] .pa-selbar-ico,html[data-theme="dark"] .pa-selbar-btn2,h
                 <button type="button" class="da-btn" id="daEdgeDelBtn" style="display:none;margin-right:auto;" onclick="daDeleteEdgeConfirm()">Hapus</button>
                 <button type="button" class="da-btn" onclick="daCloseEdgeModal()">Batal</button>
                 <button type="button" class="da-btn" onclick="daConfirmEdge()">Simpan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal: tambah/ubah titik aliran (non-IPAL) -->
+          <div id="daNodeModalWrap" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;align-items:center;justify-content:center;">
+            <div style="background:var(--card);color:var(--ink);border-radius:12px;padding:18px 20px;width:360px;max-width:92vw;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35);">
+              <h3 id="daNodeModalTitle" style="margin:0 0 12px;font-size:0.92rem;font-weight:700;color:var(--ink);line-height:1.35;">Titik Aliran</h3>
+              <label style="font-size:0.74rem;color:var(--ink-soft);display:block;margin-bottom:4px;">Nama titik aliran</label>
+              <input type="text" id="daNodeNameInput" placeholder="mis. Instalasi RO, Groundtank, Sungai" style="width:100%;font-size:0.9rem;padding:9px 11px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;box-sizing:border-box;">
+              <label style="font-size:0.74rem;color:var(--ink-soft);display:block;margin-bottom:4px;">Jenis titik</label>
+              <select id="daNodeKindInput" style="width:100%;font-size:0.9rem;padding:9px 11px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px;box-sizing:border-box;">
+                <option value="sumber">Sumber / Inlet</option>
+                <option value="proses">Unit / Proses (RO, tangki, grease trap)</option>
+                <option value="tujuan">Tujuan (groundtank, sungai)</option>
+              </select>
+              <div id="daNodeErr" style="display:none;color:#c0392b;font-size:0.72rem;margin-bottom:8px;">Isi nama titik aliran terlebih dahulu.</div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button type="button" class="da-btn" id="daNodeDelBtn" style="display:none;margin-right:auto;color:#c0392b;border-color:#e3b3ad;" onclick="daDeleteNodeConfirm()">🗑 Hapus</button>
+                <button type="button" class="da-btn" onclick="daCloseNodeModal()">Batal</button>
+                <button type="button" class="da-btn" onclick="daConfirmNode()">Simpan</button>
               </div>
             </div>
           </div>
@@ -4640,25 +4904,57 @@ function daToggleConnect(){
   renderDiagramAlirPage();
 }
 // ── Titik aliran non-IPAL (RO, tangki, groundtank, sungai, dst.) ──
+let daPendingNodeEditId = null; // null = mode tambah baru; selain itu = sedang mengubah titik ini
 function daAddNode(){
-  const name = (prompt('Nama titik aliran (mis. Instalasi RO, Inlet IPAL, Groundtank Air Bersih, Sungai):')||'').trim();
-  if(!name) return;
-  const k = (prompt('Jenis titik:\n1 = Sumber / Inlet\n2 = Unit / Proses (RO, tangki, grease trap)\n3 = Tujuan (groundtank, sungai)','2')||'2').trim();
-  diagramNodeCounter++;
-  diagramNodes.push({id:'n'+diagramNodeCounter, name, kind: k==='1'?'sumber':k==='3'?'tujuan':'proses'});
-  daMaybeTidy(); renderDiagramAlirPage(); scheduleAutosave();
+  daPendingNodeEditId = null;
+  const t = document.getElementById('daNodeModalTitle'); if(t) t.textContent = 'Tambah Titik Aliran';
+  const ni = document.getElementById('daNodeNameInput'); if(ni) ni.value = '';
+  const ki = document.getElementById('daNodeKindInput'); if(ki) ki.value = 'proses';
+  const del = document.getElementById('daNodeDelBtn'); if(del) del.style.display = 'none';
+  const err = document.getElementById('daNodeErr'); if(err) err.style.display = 'none';
+  const w = document.getElementById('daNodeModalWrap'); if(w) w.style.display = 'flex';
+  setTimeout(()=>{ if(ni) ni.focus(); }, 0);
 }
 function daEditNode(id){
   const n = diagramNodes.find(x=>String(x.id)===String(id));
   if(!n) return;
-  const v = prompt('Ubah nama titik aliran.\nKosongkan nama untuk MENGHAPUS titik ini beserta sambungannya.', n.name);
-  if(v===null) return;
-  if(!v.trim()){
-    diagramNodes = diagramNodes.filter(x=>x!==n);
-    diagramEdges = diagramEdges.filter(e=>String(e.from)!==String(id)&&String(e.to)!==String(id));
-    delete diagramNodePos[id];
-  } else n.name = v.trim();
+  daPendingNodeEditId = id;
+  const t = document.getElementById('daNodeModalTitle'); if(t) t.textContent = 'Ubah Titik Aliran';
+  const ni = document.getElementById('daNodeNameInput'); if(ni) ni.value = n.name;
+  const ki = document.getElementById('daNodeKindInput'); if(ki) ki.value = n.kind;
+  const del = document.getElementById('daNodeDelBtn'); if(del) del.style.display = '';
+  const err = document.getElementById('daNodeErr'); if(err) err.style.display = 'none';
+  const w = document.getElementById('daNodeModalWrap'); if(w) w.style.display = 'flex';
+  setTimeout(()=>{ if(ni) ni.focus(); }, 0);
+}
+function daCloseNodeModal(){
+  const w = document.getElementById('daNodeModalWrap'); if(w) w.style.display = 'none';
+  daPendingNodeEditId = null;
+}
+function daConfirmNode(){
+  const ni = document.getElementById('daNodeNameInput'), ki = document.getElementById('daNodeKindInput');
+  const name = (ni ? ni.value : '').trim(), kind = ki ? ki.value : 'proses';
+  if(!name){ const err = document.getElementById('daNodeErr'); if(err) err.style.display = ''; return; }
+  if(daPendingNodeEditId==null){
+    diagramNodeCounter++;
+    diagramNodes.push({id:'n'+diagramNodeCounter, name, kind});
+  } else {
+    const n = diagramNodes.find(x=>String(x.id)===String(daPendingNodeEditId));
+    if(n){ n.name = name; n.kind = kind; }
+  }
+  daCloseNodeModal();
   daMaybeTidy(); renderDiagramAlirPage(); scheduleAutosave();
+}
+function daDeleteNode(id){
+  diagramNodes = diagramNodes.filter(x=>String(x.id)!==String(id));
+  diagramEdges = diagramEdges.filter(e=>String(e.from)!==String(id)&&String(e.to)!==String(id));
+  delete diagramNodePos[id];
+  daMaybeTidy(); renderDiagramAlirPage(); scheduleAutosave();
+}
+function daDeleteNodeConfirm(){
+  if(daPendingNodeEditId==null) return;
+  daDeleteNode(daPendingNodeEditId);
+  daCloseNodeModal();
 }
 // ── Hitung debit: angka, "50%" (dari total masuk asal), atau "sisa" ──
 function daParseSpec(s){
@@ -4784,9 +5080,19 @@ function renderDiagramAlirPage(){
       (grpNames.length ? `<div style="font-weight:400;font-size:0.66rem;opacity:.85;margin-top:5px;padding-top:5px;border-top:1px solid rgba(0,0,0,0.12);display:flex;flex-direction:column;gap:2px;">` +
         grpNames.map(n=>`<div style="display:flex;gap:4px;align-items:flex-start;"><span style="opacity:.6;">•</span><span>${daEsc(n)}</span></div>`).join('') +
         `</div>` : '');
+    if(nd.kind!=='ipal'){
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.title = 'Hapus titik aliran ini';
+      delBtn.textContent = '×';
+      delBtn.style.cssText = 'position:absolute;top:3px;right:3px;width:18px;height:18px;line-height:16px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.75);color:#8a1f1f;font-size:13px;font-weight:700;cursor:pointer;z-index:2;';
+      delBtn.addEventListener('pointerdown', ev=>ev.stopPropagation());
+      delBtn.addEventListener('click', ev=>{ ev.stopPropagation(); if(confirm(`Hapus titik aliran "${nd.name}" beserta sambungannya?`)) daDeleteNode(nd.id); });
+      div.style.position = 'absolute';
+      div.appendChild(delBtn);
+    }
     nodeLayer.appendChild(div);
     Hn[nd.id] = div.offsetHeight || 64;
-    if(nd.kind!=='ipal'){ div.title='Klik dua kali untuk ubah nama / hapus'; div.addEventListener('dblclick', ()=>daEditNode(nd.id)); }
+    if(nd.kind!=='ipal'){ div.title='Klik dua kali untuk ubah nama/jenis, atau klik × untuk menghapus'; div.addEventListener('dblclick', ()=>daEditNode(nd.id)); }
     div.addEventListener('pointerdown', function(ev){
       ev.stopPropagation();
       if(daConnectMode){ daHandleNodeClick(nd.id); return; }
@@ -6593,6 +6899,9 @@ function buildCard(u,seq){
   const _col = UC_COLLAPSED.has(u.id);
   const _svgBox='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="11" rx="2"/></svg>';
   const _svgTub='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="2.5"/><path d="M5 6.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11"/></svg>';
+const _svgHous='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="7" rx="3"/><path d="M8 15v4M16 15v4M2 9v5M22 9v5"/></svg>';
+  const _svgFrp='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5c0-1.4 1.8-2.5 4-2.5s4 1.1 4 2.5v13c0 1.4-1.8 2.5-4 2.5s-4-1.1-4-2.5z"/><path d="M10 3V1.5h4V3M8 18h8"/></svg>';
+  const _lookBtn=(u.type==='disinfeksi')?`<button type="button" class="shp-btn ${u.look==='housing'?'active':''}" id="sx_${u.id}" onclick="setLook(${u.id},'housing')">${_svgHous}<span>Klorinator Housing</span><small>D × L</small></button>`:((u.type==='filtrasi_lambat'||u.type==='filtrasi_cepat')?`<button type="button" class="shp-btn ${u.look==='frp'?'active':''}" id="sx_${u.id}" onclick="setLook(${u.id},'frp')">${_svgFrp}<span>Tabung FRP</span><small>D × T</small></button>`:'');
   return `<div class="unit-card${_col?' collapsed':''}" id="card_${u.id}">
   <div class="uc-hd" onclick="toggleUnitCard(${u.id})">
     <div class="u-seq">${seq}</div>
@@ -6608,7 +6917,8 @@ function buildCard(u,seq){
       <div class="uc-sec-hd"><div class="sub-lbl">Dimensi</div>
         <div class="shape-row" role="group" aria-label="Bentuk tangki">
           <button type="button" class="shp-btn ${u.shape==='kotak'?'active':''}" id="sk_${u.id}" onclick="setShape(${u.id},'kotak')">${_svgBox}<span>Kotak</span><small>P × L × T</small></button>
-          <button type="button" class="shp-btn ${u.shape==='tabung'?'active':''}" id="st_${u.id}" onclick="setShape(${u.id},'tabung')">${_svgTub}<span>Tabung / Dome</span><small>D × T</small></button>
+          <button type="button" class="shp-btn ${u.shape==='tabung'&&!u.look?'active':''}" id="st_${u.id}" onclick="setShape(${u.id},'tabung')">${_svgTub}<span>Tabung / Dome</span><small>D × T</small></button>
+          ${_lookBtn}
         </div>
       </div>
       <div id="dim_${u.id}">${dimHtml}</div>
@@ -7128,10 +7438,21 @@ function dimTabung(uid){return `<div class="dim-row">
 function setShape(uid,shape){
   const ipal = getActiveIpal(); if(!ipal) return;
   const u = ipal.units.find(x=>x.id===uid); if(!u) return;
-  u.shape=shape;
+  u.shape=shape;u.look=null;
   document.getElementById(`sk_${uid}`)?.classList.toggle('active',shape==='kotak');
   document.getElementById(`st_${uid}`)?.classList.toggle('active',shape==='tabung');
+  document.getElementById(`sx_${uid}`)?.classList.remove('active');
   document.getElementById(`dim_${uid}`).innerHTML=shape==='kotak'?dimKotak(uid):dimTabung(uid);
+}
+
+function setLook(uid,look){
+  const ipal = getActiveIpal(); if(!ipal) return;
+  const u = ipal.units.find(x=>x.id===uid); if(!u) return;
+  u.shape='tabung';u.look=look;
+  document.getElementById(`sk_${uid}`)?.classList.remove('active');
+  document.getElementById(`st_${uid}`)?.classList.remove('active');
+  document.getElementById(`sx_${uid}`)?.classList.add('active');
+  document.getElementById(`dim_${uid}`).innerHTML=dimTabung(uid);
 }
 
 // ── CALC — KASKADE VOLUME (geometris → efektif operasi → efektif cair) ─────
@@ -16782,21 +17103,23 @@ var KIND={
 grease:{mode:'up'},screen:{mode:'stick'},mix:{mode:'fade'},settle:{mode:'down'},pond:{mode:'down'},anaerob:{mode:'down'},
 aerob:{mode:'fade'},media:{mode:'fade'},mbr:{mode:'fade'},anoxic:{mode:'fade'},wetland:{mode:'fade'},filter:{mode:'sand'},disinfect:{mode:'fade'},generic:{mode:'fade'}
 };
-var RC={grease:[.4,.85,.05,0],screen:[.35,0,0,0],mix:[.03,0,.05,0],settle:[.6,.25,.08,0],pond:[.5,.2,.4,.2],anaerob:[.6,.4,.6,0],
-aerob:[.3,.2,.85,0],media:[.3,.2,.8,0],mbr:[.98,.3,.9,.95],anoxic:[.2,0,.4,0],wetland:[.6,.3,.5,.2],filter:[.85,.3,.1,.3],disinfect:[0,0,0,.95],generic:[.1,.05,.1,0]};
-var RCV={lamella:[.75,.3,.08,0],clar:[.7,.2,.1,0]};
+var RC={grease:[.35,.9,.1,0],screen:[.3,0,.02,0],mix:[0,0,.02,0],settle:[.6,.5,.25,.1],pond:[.55,.3,.5,.4],anaerob:[.65,.4,.7,.2],
+aerob:[.1,.3,.9,.2],media:[.2,.2,.85,.3],mbr:[.99,.95,.95,.99],anoxic:[.1,0,.4,0],wetland:[.7,.3,.6,.4],filter:[.9,.4,.2,.5],disinfect:[0,0,.02,.99],generic:[.1,.05,.1,0]};
+/* urutan: [padatan TSS, minyak/lemak, BOD terlarut, patogen] = fraksi tersisih per unit (tipikal literatur, indikatif) */
+var RCV={lamella:[.8,.4,.15,.1],clar:[.92,.3,.1,.1],grit:[.45,0,.03,0],septic:[.6,.5,.3,.1],anaer:[.6,.3,.5,.3],alg:[.5,.1,.6,.5],mat:[.3,0,.3,.9],abr:[.7,.3,.75,.2],af:[.8,.3,.7,.2],dig:[.6,.4,.7,.1]};
 var SSM={screen:'stick',filter:'sand',mbr:'stick',wetland:'stick'};
 var SHARE=[.35,.15,.4,.1];
-var DESC={grease:'Perangkap lemak: air masuk lewat T-pipe, sekat memaksa aliran turun-naik; lemak/minyak (lebih ringan) naik ke permukaan dan tertahan, air jernih keluar dari bawah.',screen:'Bar screen: batang penyaring menahan sampah kasar; rake menyisir naik secara berkala dan membuang sampah ke bak penampung.',eq:'Equalization: mencampur & meratakan debit/beban agar unit berikutnya stabil; mixer submersible membangkitkan sirkulasi seluruh volume.',sump:'Sumur pengumpul: menampung air limbah lalu dipompa ke unit berikutnya.',neut:'Netralisasi: dosing asam/basa + pengaduk untuk mengatur pH.',grit:'Bak pasir: kecepatan aliran rendah membuat pasir/grit mengendap ke hopper.',conv:'Pengendap primer: partikel mengendap karena gravitasi, scraper mengeruk lumpur ke hopper, air jernih melimpah lewat weir.',lamella:'Lamella: plat miring memperluas area pengendapan; padatan meluncur turun di plat, air jernih naik ke weir.',clar:'Clarifier sekunder: feed well meredam energi jet, arus densitas membawa flok ke dasar, selimut lumpur terbentuk; underflow (RAS) ditarik dari hopper, efluen jernih lewat weir.',septic:'Septic tank: ruang 1 mengendapkan padatan & menahan scum, ruang 2 penyempurnaan; lumpur terurai anaerob.',aerob:'Aerasi: diffuser di dasar membentuk plume gelembung; gaya apung udara membangkitkan sel sirkulasi besar yang menjaga flok MLSS tersuspensi dan mendistribusikan oksigen terlarut.',ditch:'Oxidation ditch: air bersirkulasi mengelilingi pulau; rotor sikat memberi oksigen & dorongan aliran.',anoxic:'Anoksik: tanpa O₂ terlarut, mixer menjaga flok tersuspensi; bakteri mengubah nitrat jadi N₂ (denitrifikasi) dengan resirkulasi dari aerob.',bio:'Biofilter terendam: air mengalir naik menembus media; biofilm di permukaan media menguraikan organik, udara dari bawah memasok O₂.',mbbr:'MBBR/IFAS: carrier plastik bergerak bebas mengikuti sirkulasi aerasi; ayakan di outlet menahan carrier.',mbr:'MBR: membran memisahkan lumpur dari air dengan hisapan; udara scouring di bawah modul mencegah fouling, permeat keluar dari atas.',anaer:'Kolam/lagoon anaerob: penguraian tanpa O₂ menghasilkan biogas; kerak di permukaan menjaga kondisi anaerob.',dig:'Digester anaerob: lumpur terurai tanpa O₂, biogas naik dan terkumpul di kubah.',abr:'ABR: sekat membuat aliran naik-turun menembus selimut lumpur anaerob di tiap kompartemen.',af:'Anaerobic filter: aliran naik (upflow) melewati media tempat biofilm anaerob tumbuh.',alg:'Kolam fakultatif: lapisan atas aerob (alga + O₂ fotosintesis), bawah anaerob (lumpur); angin menggerakkan sirkulasi lemah.',mat:'Kolam maturasi: sinar UV matahari & alga menurunkan patogen.',ssf:'Wetland aliran bawah permukaan: air merembes melewati kerikil & akar tanaman yang menyaring dan menguraikan polutan.',fws:'Wetland aliran permukaan: air melewati batang tanaman; akar & biofilm menyerap/menguraikan polutan.',filter:'Filtrasi: air turun melewati pasir; schmutzdecke dan butiran menyaring partikel, ditampung underdrain.',press:'Filter tekan: air dipaksa melewati media dalam bejana tertutup.',dry:'Sludge drying bed: lumpur dikeringkan di atas pasir, filtrat turun ke underdrain.',disinfect:'Disinfeksi: klorin didosis di inlet, bak bersekat memaksa aliran berkelok (mendekati plug-flow) sehingga waktu kontak (CT) cukup untuk membunuh patogen.',generic:''};
+var DESC={grease:'Perangkap lemak: air masuk lewat T-pipe, sekat memaksa aliran turun-naik; lemak/minyak (lebih ringan) naik ke permukaan dan tertahan, air jernih keluar dari bawah.',screen:'Bar screen: batang penyaring menahan sampah kasar; rake menyisir naik secara berkala dan membuang sampah ke bak penampung.',eq:'Equalization: mencampur & meratakan debit/beban agar unit berikutnya stabil; mixer submersible membangkitkan sirkulasi seluruh volume.',sump:'Sumur pengumpul: menampung air limbah lalu dipompa ke unit berikutnya.',neut:'Netralisasi: dosing asam/basa + pengaduk untuk mengatur pH.',grit:'Bak pasir: kecepatan aliran rendah membuat pasir/grit mengendap ke hopper.',conv:'Pengendap primer: partikel mengendap karena gravitasi, scraper mengeruk lumpur ke hopper, air jernih melimpah lewat weir.',lamella:'Lamella: plat miring memperluas area pengendapan; padatan meluncur turun di plat, air jernih naik ke weir.',clar:'Clarifier sekunder: feed well meredam energi jet, arus densitas membawa flok ke dasar, selimut lumpur terbentuk; underflow (RAS) ditarik dari hopper, efluen jernih lewat weir.',septic:'Septic tank: ruang 1 mengendapkan padatan & menahan scum, ruang 2 penyempurnaan; lumpur terurai anaerob.',aerob:'Aerasi: diffuser di dasar membentuk plume gelembung; gaya apung udara membangkitkan sel sirkulasi besar yang menjaga flok MLSS tersuspensi dan mendistribusikan oksigen terlarut.',ditch:'Oxidation ditch: air bersirkulasi mengelilingi pulau; rotor sikat memberi oksigen & dorongan aliran.',anoxic:'Anoksik: tanpa O₂ terlarut, mixer menjaga flok tersuspensi; bakteri mengubah nitrat jadi N₂ (denitrifikasi) dengan resirkulasi dari aerob.',bio:'Biofilter terendam: air mengalir naik menembus media; biofilm di permukaan media menguraikan organik, udara dari bawah memasok O₂.',mbbr:'MBBR/IFAS: carrier plastik bergerak bebas mengikuti sirkulasi aerasi; ayakan di outlet menahan carrier.',mbr:'MBR: membran memisahkan lumpur dari air dengan hisapan; udara scouring di bawah modul mencegah fouling, permeat keluar dari atas.',anaer:'Kolam/lagoon anaerob: penguraian tanpa O₂ menghasilkan biogas; kerak di permukaan menjaga kondisi anaerob.',dig:'Digester anaerob: lumpur terurai tanpa O₂, biogas naik dan terkumpul di kubah.',abr:'ABR: sekat membuat aliran naik-turun menembus selimut lumpur anaerob di tiap kompartemen.',af:'Anaerobic filter: aliran naik (upflow) melewati media tempat biofilm anaerob tumbuh.',alg:'Kolam fakultatif: lapisan atas aerob (alga + O₂ fotosintesis), bawah anaerob (lumpur); angin menggerakkan sirkulasi lemah.',mat:'Kolam maturasi: sinar UV matahari & alga menurunkan patogen.',ssf:'Wetland aliran bawah permukaan: air merembes melewati kerikil & akar tanaman yang menyaring dan menguraikan polutan.',fws:'Wetland aliran permukaan: air melewati batang tanaman; akar & biofilm menyerap/menguraikan polutan.',filter:'Filtrasi: air turun melewati pasir; schmutzdecke dan butiran menyaring partikel, ditampung underdrain.',press:'Filter tabung FRP: air bertekanan dialirkan dari atas menembus lapisan media (pasir/kerikil), partikel tertahan di media dan filtrat keluar dari underdrain di bawah; dicuci balik berkala.',housing:'Klorinator housing: air melewati kartrid berisi tablet klorin yang terkikis perlahan sehingga klorin terlarut; kontak singkat di dalam tabung membunuh patogen.',dry:'Sludge drying bed: lumpur dikeringkan di atas pasir, filtrat turun ke underdrain.',disinfect:'Disinfeksi: klorin didosis di inlet, bak bersekat memaksa aliran berkelok (mendekati plug-flow) sehingga waktu kontak (CT) cukup untuk membunuh patogen.',generic:''};
 /* kecepatan acuan (m/s) tiap jenis unit — asumsi tipikal desain untuk mengonversi medan simulasi ke m/s (indikatif) */
 var VREF={aerob:.4,mbr:.4,media:.3,mix:.3,anoxic:.25,screen:.6,grease:.05,settle:.03,pond:.01,anaerob:.03,wetland:.003,filter:.004,disinfect:.1,generic:.1};
 var VIEWS={real:'Realistis',vel:'Kecepatan |u|',tss:'Konsentrasi lumpur (TSS)',do:'Oksigen terlarut (DO)',age:'Umur air',air:'Fraksi udara / gas',bod:'BOD terlarut',nut:'Viskositas turbulen'};
 
 var PAD_L=66,PAD_R=70,GAP=54,TOP=84,TH=176,DX=18,DY=12;
 var SIM=window.SIM_UL={units:[],g:[],parts:[],Q:0,rate:5,scale:1,running:true,visible:false,
- simT:0,acc:0,raf:0,last:0,sig:'',struct:'',W:0,H:356,dpr:1,col:{},font:'sans-serif',cv:null,ctx:null,ox:0,pipeY:0,hov:-1,sel:-1,
- cfd:true,view:'vel',stream:true,vec:false,mx:-1,my:-1,frame:0,v0:-1e9,v1:1e9,
- res:48,turb:true,temp:25,cal:{Q:0,bod:250,tss:200,mlss:3000,src:{}},sel3d:-1,rep:true,plant:[],show3d:false};
+ simT:0,acc:0,raf:0,last:0,sig:'',struct:'',W:0,H:404,dpr:1,col:{},font:'sans-serif',cv:null,ctx:null,ox:0,pipeY:0,hov:-1,sel:-1,
+ cfd:false,view:'real',stream:true,vec:false,mx:-1,my:-1,frame:0,v0:-1e9,v1:1e9,
+ res:48,turb:true,temp:25,cal:{Q:0,bod:250,tss:200,mlss:3000,src:{}},sel3d:-1,rep:true,plant:[],show3d:false,
+ quality:'oto',qMul:1,fps:60,fpsN:0,fpsAcc:0,fpsT:0};
 
 /* ── peta warna "turbo" (pelangi perseptual, umum dipakai di visualisasi CFD) ── */
 var LUT=new Uint8Array(768);
@@ -16877,7 +17200,7 @@ function build(u){
   function mixer(x,y,r,fx,fy,str,kind){F.mix.push({x:x,y:y,r:r,fx:fx,fy:fy,str:str,kind:kind||'prop'});}
   F.vref=VREF[k]||.1;F.kind=k;F.vari=v;
   /* tabung/dome horizontal: sel di luar kapsul = padat */
-  var tab=u.shape==='tabung'&&v!=='press';F.tab=tab;
+  var tab=u.shape==='tabung'&&v!=='press'&&v!=='housing';F.tab=tab;
   if(tab)each(function(i,j,fx,fy,k){var Y=.08+fy*.92,rx=.18,X=fx,e;
     if(X<rx){e=Math.pow((X-rx)/rx,2)+Math.pow((Y-.5)/.5,2);if(e>1)F.s[k]=0;}
     else if(X>1-rx){e=Math.pow((X-(1-rx))/rx,2)+Math.pow((Y-.5)/.5,2);if(e>1)F.s[k]=0;}});
@@ -16952,11 +17275,15 @@ function build(u){
     else{open('L',.08,.42,1,1);open('R',.08,.42,-1,1);for(i=0;i<9;i++)porous(.06+i*.105,0,.06+i*.105+.03,.85,6,'stem');F.Cin=.2;F.ws=.5;F.cref=500;F.vc=1;}
     F.shapes.push({t:'plants'});F.O0=.25;F.photo=.2;F.our=.05;
   }else if(k==='filter'){
-    open('L',.04,.2,1,1);open('B',.04,.96,-1,1);porous(0,.45,1,.82,14,'sand');porous(0,.82,1,1,5,'gravel');
+    if(v==='press'){open('L',.04,.18,1,1);porous(0,.4,1,.82,14,'sand');porous(0,.82,1,1,5,'gravel');solid(.45,0,.47,.9);F.shapes[F.shapes.length-1].riser=1;solid(.53,0,.55,.9);F.shapes[F.shapes.length-1].riser=1;open('T',.47,.53,-1,1);}
+    else{open('L',.04,.2,1,1);open('B',.04,.96,-1,1);porous(0,.45,1,.82,14,'sand');porous(0,.82,1,1,5,'gravel');}
     F.Cin=.22;F.ws=.25;F.cref=500;F.cap=2.4;F.vc=1.2;F.O0=.3;
+  }else if(k==='disinfect'&&v==='housing'){
+    open('B',.08,.17,1,1);open('B',.83,.92,-1,1);porous(.28,.12,.72,.62,5,'cart');F.clBox={x0:.28,x1:.72,y0:.12,y1:.62};
+    F.cl=1;F.Oin=0;F.Cin=.05;F.ws=.04;F.cref=300;F.vc=2.5;F.shapes.push({t:'tabs'});
   }else if(k==='disinfect'){
     open('L',.06,.26,1,1);open('R',.06,.26,-1,1);
-    solid(.24,0,.265,.74);solid(.49,.26,.515,1);solid(.74,0,.765,.74);
+    solid(.17,0,.19,.8);solid(.34,.2,.36,1);solid(.51,0,.53,.8);solid(.68,.2,.70,1);solid(.85,0,.87,.8);
     F.cl=1;F.Oin=1;F.Cin=.05;F.ws=.04;F.cref=300;F.vc=2.5;F.shapes.push({t:'doser'});
   }else{
     open('L',.1,.3,1,1);open('R',.1,.3,-1,1);F.Cin=.15;F.ws=.3;F.cref=500;F.vc=3;
@@ -17084,6 +17411,7 @@ function fstep(F,dt,t,iters){
     if(our)o-=dt*our*o/(o+.15)*(.4+C[k]);
     if(F.cl)o-=dt*.03*o;
     O[k]=clamp(o,0,1);if(C[k]<0)C[k]=0;}
+  if(F.clBox){var cb=F.clBox;for(i=Math.max(1,(cb.x0*nx)|0);i<=Math.min(nx,(cb.x1*nx)|0);i++)for(j=Math.max(1,(cb.y0*ny)|0);j<=Math.min(ny,(cb.y1*ny)|0);j++){k=i*NY+j;if(S[k])O[k]=Math.min(1,O[k]+dt*4*(1-O[k]));}}
   if(rot){for(i=1;i<=nx*.5;i++)for(j=1;j<=3;j++){k=i*NY+j;if(S[k])O[k]+=dt*rot*(1-O[k]);}}
   if(F.photo){var sun=.55+.45*Math.sin(t*.25);for(i=1;i<=nx;i++)for(j=1;j<=Math.max(2,ny*.3);j++){k=i*NY+j;if(S[k])O[k]=Math.min(1,O[k]+dt*F.photo*sun*(1-j/ny)*.6);}}
   /* nilai di inlet */
@@ -17112,10 +17440,10 @@ function simSync(force){
   if(!(Q>0)) Q=0;
   var info=units.map(function(u){var V=null,D=null;try{V=getVol(u.id);}catch(e){}try{if(typeof getBaseDims==='function')D=getBaseDims(u.id);}catch(e){}return {u:u,V:(V>0)?V:null,D:D};});
   readCal(Q);var cl=SIM.cal;
-  var sig=Q+'|'+SIM.scale+'|'+SIM.res+'|'+SIM.temp+'|'+cl.bod+'|'+cl.tss+'|'+cl.mlss+'|'+info.map(function(o){return o.u.id+o.u.type+(o.u.shape||'')+(o.V||0).toFixed(3)+(o.u.customName||'');}).join(',');
+  var sig=Q+'|'+SIM.scale+'|'+SIM.res+'|'+SIM.temp+'|'+cl.bod+'|'+cl.tss+'|'+cl.mlss+'|'+info.map(function(o){return o.u.id+o.u.type+(o.u.shape||'')+(o.u.look||'')+(o.V||0).toFixed(3)+(o.u.customName||'');}).join(',');
   if(!force&&sig===SIM.sig) return;
   SIM.sig=sig;
-  var struct=SIM.res+':'+info.map(function(o){return o.u.id+o.u.type+(o.u.shape||'');}).join(',');
+  var struct=SIM.res+':'+info.map(function(o){return o.u.id+o.u.type+(o.u.shape||'')+(o.u.look||'');}).join(',');
   var rebuild=struct!==SIM.struct, old=SIM.units;
   if(rebuild){SIM.struct=struct;SIM.parts=[];SIM.needWarm=true;}
   SIM.Q=Q;
@@ -17124,12 +17452,13 @@ function simSync(force){
   var med=vols.length?vols[Math.floor(vols.length/2)]:1;
   var T=1, sumH=0, known=0;
   SIM.units=info.map(function(o,i){
-    var m=MAP[o.u.type]||['generic'], kd={k:m[0],v:m[1]||''}, base=KIND[kd.k], rc=RCV[kd.v]||RC[kd.k]||RC.generic;
+    var m=MAP[o.u.type]||['generic'], kd={k:m[0],v:(m[1]||'')===''?((m[0]==='filter'&&o.u.look==='frp')?'press':((m[0]==='disinfect'&&o.u.look==='housing')?'housing':'')):(m[1]||'')}, base=KIND[kd.k], rc=RCV[kd.v]||RC[kd.k]||RC.generic;
     var rem=rc[0]*SHARE[0]+rc[1]*SHARE[1]+rc[2]*SHARE[2]+rc[3]*SHARE[3];
     var hrt=(o.V&&Q>0)?o.V/Q*24:null; if(hrt!=null){sumH+=hrt;known++;}
     var cIn=1-T; T*=(1-rem); var cOut=1-T;
     var nu={idx:i,id:o.u.id,type:o.u.type,shape:o.u.shape,kd:kd,rc:rc,rem:rem,mode:base.mode,V:o.V,D:o.D,hrt:hrt,cIn:cIn,cOut:cOut,
       label:(typeof getUnitLabel==='function'?getUnitLabel(o.u):o.u.type),sf:o.V?clamp(Math.pow(o.V/med,.3),.8,1.12):1};
+    nu.cnt=(!rebuild&&old[i]&&old[i].cnt)?old[i].cnt:{in:[0,0,0,0],rem:[0,0,0,0]};
     nu.F=(!rebuild&&old[i])?old[i].F:build(nu);
     /* kecepatan lintas fisik (m/s) bila dimensi lengkap: Q / (lebar × kedalaman) */
     if(o.D&&Q>0){var wd=o.D.shape==='kotak'?o.D.L:o.D.D,dp=o.D.T*.8;nu.vx=Q/86400/Math.max(.01,wd*dp);nu.sor=Q/24/o.D.area;}
@@ -17163,7 +17492,8 @@ function layout(){
   var space=slot-GAP; SIM.pipeY=TOP+44;
   SIM.g=SIM.units.map(function(u,i){
     var w=space*u.sf, x=PAD_L+SIM.ox+i*slot+(space-w)/2;
-    var shallow=u.kd.k==='pond', press=u.kd.v==='press', tab=u.shape==='tabung'&&!press;
+    var hous=u.kd.v==='housing', shallow=u.kd.k==='pond', press=u.kd.v==='press', tab=u.shape==='tabung'&&!press&&!hous;
+    if(hous){var hb=SIM.pipeY-20,hy=hb-52;return {x:x,y:hy,w:w,h:52,by:hb,wy:hy,tab:false,press:false,hous:true,lb:SIM.pipeY+8};}
     var wy=shallow?TOP+70:(press?TOP+4:(tab?TOP+TH*.08:TOP+16));
     return {x:x,y:shallow?TOP+58:TOP,w:w,h:TH,by:TOP+TH,wy:wy,tab:tab,press:press};
   });
@@ -17194,15 +17524,43 @@ function spawn(){
 function mainIn(F){for(var i=0;i<F.ops.length;i++)if(F.ops[i].q>0&&!F.ops[i].free&&F.ops[i].cells.length)return F.ops[i];return null;}
 function mainOut(F){for(var i=0;i<F.ops.length;i++)if(F.ops[i].q<0&&F.ops[i].main&&F.ops[i].cells.length)return F.ops[i];return null;}
 function cellXY(F,k){var i=(k/F.NY)|0;return [i+.5,k-i*F.NY+.5];}
+/* mekanisme penyisihan tiap kelas polutan per jenis unit: down=mengendap, up=mengapung (skimming), stick=tertahan fisik,
+   sand=tersaring media, floc=terjerap flok biomassa, bio=dioksidasi biomassa, film=dioksidasi biofilm, gas=jadi biogas, kill=dimatikan klorin, uv=mati oleh UV/alga */
+function modeFor(u,c){
+  var k=u.kd.k,v=u.kd.v;
+  if(c===0){
+    if(k==='screen'||k==='mbr'||k==='wetland')return 'stick';
+    if(k==='filter')return 'sand';
+    if(k==='aerob'||k==='media'||k==='anoxic')return 'floc';
+    return 'down';}
+  if(c===1){
+    if(k==='mbr'||k==='wetland')return 'stick';
+    if(k==='filter')return 'sand';
+    if(k==='aerob'||k==='media'||k==='anoxic')return 'floc';
+    return 'up';}
+  if(c===2){
+    if(k==='anaerob'||(k==='pond'&&v==='anaer'))return 'gas';
+    if(k==='aerob'||k==='mbr'||k==='anoxic'||(k==='pond'&&v!=='anaer')||(k==='media'&&v!=='bio'))return 'bio';
+    if(k==='media'||k==='wetland'||k==='filter')return 'film';
+    return 'fade';}
+  if(k==='disinfect')return 'kill';
+  if(k==='pond'&&(v==='alg'||v==='mat'))return 'uv';
+  if(k==='mbr'||k==='wetland')return 'stick';
+  if(k==='filter')return 'sand';
+  if(k==='settle'||k==='anaerob'||k==='grease')return 'down';
+  if(k==='aerob'||k==='media'||k==='anoxic')return 'floc';
+  return 'fade';
+}
 function enter(p,u){
   var F=u.F,op=mainIn(F);p.tk=true;p.st=0;p.life=1;p.age=0;
   var c=op?cellXY(F,op.cells[(Math.random()*op.cells.length)|0]):[1.5,F.ny*.3];
   p.x=c[0]+(Math.random()-.5)*.6;p.y=c[1]+(Math.random()-.5)*.8;
   p.rm=Math.random()<u.rc[p.c]?1:0;p.pr=.2+Math.random()*.65;
-  p.md=p.c===1?'up':(p.c===0?(SSM[u.kd.k]||'down'):'fade');
+  p.md=modeFor(u,p.c);u.cnt.in[p.c]++;
 }
 function stepParts(dt){
   var n=SIM.units.length; if(!n) return;
+  SIM._cd=(SIM._cd||0)+dt;if(SIM._cd>2){SIM._cd=0;SIM.units.forEach(function(q){if(q.cnt)for(var z=0;z<4;z++){q.cnt.in[z]*=.97;q.cnt.rem[z]*=.97;}});}
   SIM.simT+=dt; SIM.acc+=SIM.rate*dt*(1+.35*Math.sin(SIM.simT*.35));
   while(SIM.acc>=1){SIM.acc-=1;if(SIM.parts.length<650)spawn();}
   for(var k=SIM.parts.length-1;k>=0;k--){
@@ -17216,13 +17574,17 @@ function stepParts(dt){
     var mo=mainOut(F);
     if(mo&&p.age>T*2.2&&p.st===0){var oc=cellXY(F,mo.cells[(mo.cells.length/2)|0]),ddx=oc[0]-p.x,ddy=oc[1]-p.y,dl=Math.sqrt(ddx*ddx+ddy*ddy)+.01,pull=Math.min(12,(p.age-T*2.2)*4)*sc;vx+=ddx/dl*pull;vy+=ddy/dl*pull;}
     if(p.st===0){
-      if(p.rm&&p.age>=p.pr*T){p.st=1;p.life=1;}
+      if(p.rm&&p.age>=p.pr*T){p.st=1;p.life=1;u.cnt.rem[p.c]++;}
     }else{
       var m=p.md;
       if(m==='down'){vy+=Math.max(3*sc,F.ws*2);if(!isFluid(F,p.x,p.y+.8)){F.C[(p.x|0)*F.NY+(p.y|0)]+=.04;depAdd(F,p.x,'B',p.c===0?.35:.2);SIM.parts.splice(k,1);continue;}}
       else if(m==='up'){vy-=3.5*sc;if(p.y<1.6||!isFluid(F,p.x,p.y-.8)){F.L[(p.x|0)*F.NY+(p.y|0)]+=.05;depAdd(F,p.x,'T',.35);SIM.parts.splice(k,1);continue;}}
       else if(m==='stick'){vx=0;vy=0;p.life-=dt*.35;if(p.life<=0){F.scr=Math.min(F.scrMax,F.scr+.6);if(F.kind==='mbr')F.bio=Math.min(1,F.bio+.01);SIM.parts.splice(k,1);continue;}}
       else if(m==='sand'){if(p.y<F.ny*.46+1){vy+=3*sc;}else if(p.life>.98)F.cake=Math.min(6,F.cake+.05);else{vx=0;vy=0;p.life-=dt*.6;}if(p.life<=0){SIM.parts.splice(k,1);continue;}}
+      else if(m==='floc'){vx*=.35;vy*=.35;p.life-=dt*.6;if(p.life<=0){SIM.parts.splice(k,1);continue;}}
+      else if(m==='bio'||m==='film'){vx*=.3;vy*=.3;p.life-=dt*(m==='bio'?.8:.5);if(p.life<=0){if((F.kind==='anoxic'||F.vari==='anoxmbbr')&&F.bub.length<90)F.bub.push({x:p.x,y:p.y,r:.35+Math.random()*.3,ph:Math.random()*6.28,g:0});SIM.parts.splice(k,1);continue;}}
+      else if(m==='gas'){vy-=2.2*sc;p.life-=dt*.8;if(p.life<=0){if(F.bub.length<70)F.bub.push({x:p.x,y:p.y,r:.5+Math.random()*.6,ph:Math.random()*6.28,g:1});SIM.parts.splice(k,1);continue;}}
+      else if(m==='kill'||m==='uv'){vx*=.4;vy*=.4;p.life-=dt*1.1;if(p.life<=0){SIM.parts.splice(k,1);continue;}}
       else{p.life-=dt*.9;if(p.life<=0){SIM.parts.splice(k,1);continue;}}
     }
     p.x+=vx*dt;p.y+=vy*dt;
@@ -17264,9 +17626,10 @@ function stepVis(u,dt,t){
 function stepAll(dt){
   var n=SIM.units.length;if(!n)return;SIM.frame++;
   var fdt=Math.min(dt,.035);
+  var qm=SIM.qMul;
   for(var i=0;i<n;i++){var u=SIM.units[i],g=SIM.g[i];if(!u.F||!g)continue;u.F.Qg=qg(u,u.F);
     u.F.hps=u.hrt!=null?u.hrt/tauF(u.F):SIM.scale;
-    var it=Math.round(16*Math.sqrt(u.F.sc));
+    var it=Math.max(4,Math.round(16*Math.sqrt(u.F.sc)*qm));
     if(onScreen(g)||(SIM.show3d&&i===sel3d())){fstep(u.F,fdt,SIM.simT,it);stepVis(u,dt,SIM.simT);}
     else if((SIM.frame+i)%6===0){fstep(u.F,Math.min(.1,fdt*6),SIM.simT,Math.round(it/2));}}
   if(SIM.frame%6===0){plantLink();for(var di=0;di<n;di++)if(SIM.units[di].F)updDep(SIM.units[di].F,SIM.units[di],dt*6);}
@@ -17311,13 +17674,15 @@ function fieldImage(u,g,t){
     if(S[k]){if(sp>mx)mx=sp;sum+=sp;cnt++;}
     if(!S[k]){r=150;gg=156;b=165;if(real){r=158;gg=162;b=168;}}
     else if(real){
-      var fx=(i-.5)/nx,fy=(j-.5)/ny,w=wrRGB(lerp(u.cIn,u.cOut,fx)),dk=1-.3*fy;
+      var fy=(j-.5)/ny,dk=1-.3*fy,big=F.susp||F.ras,ds=clamp(F.S[k]*.6,0,.75),w=wrRGB(1-ds),ca;
       r=w[0]*dk;gg=w[1]*dk;b=w[2]*dk;
-      var ca=1-Math.exp(-F.C[k]*(F.cref>=6000?1.9:2.6));r=lerp(r,92,ca);gg=lerp(gg,64,ca);b=lerp(b,36,ca);
+      /* kekeruhan mengikuti konsentrasi padatan lokal: keruh di hulu, jernih di hilir setelah disisihkan */
+      if(big)ca=1-Math.exp(-F.C[k]*(F.cref>=6000?1.9:2.6));else ca=.85*(1-Math.exp(-F.C[k]*F.cref/Math.max(60,SIM.cal.tss)*.9));
+      r=lerp(r,92,ca);gg=lerp(gg,64,ca);b=lerp(b,36,ca);
       var aa=Math.min(.75,F.A[k]*1.8);if(aa>0){var ac=F.gas?[238,214,120]:[236,244,250];r=lerp(r,ac[0],aa);gg=lerp(gg,ac[1],aa);b=lerp(b,ac[2],aa);}
       if(F.L[k]>.35){var la=Math.min(.55,(F.L[k]-.35)*1.1);r=lerp(r,214,la);gg=lerp(gg,176,la);b=lerp(b,62,la);}
       if(alg&&fy<.45){var ga=(.45-fy)*.9;r=lerp(r,70,ga);gg=lerp(gg,150,ga);b=lerp(b,80,ga);}
-      if(F.cl&&F.O[k]>.05){var cla=F.O[k]*.25;r=lerp(r,40,cla);gg=lerp(gg,200,cla);b=lerp(b,180,cla);}
+      if(F.cl&&F.O[k]>.05){var cla=Math.min(.6,F.O[k]*.55);r=lerp(r,50,cla);gg=lerp(gg,215,cla);b=lerp(b,200,cla);}
       if(kd[k]>3){r=r*.72+40;gg=gg*.72+38;b=b*.72+34;}
     }else{
       var vv=viewVal(view,u,F,k,sp),li=(clamp(vv,0,1)*255|0)*3;r=LUT[li];gg=LUT[li+1];b=LUT[li+2];
@@ -17335,7 +17700,7 @@ function concrete(ctx,x,y,w,h){var gr=ctx.createLinearGradient(x,y,x+w,y+h);gr.a
 function drawShapes(ctx,g,u,F,t){
   var C=SIM.col,i,sh,steel=SIM.dark?'#8c96a3':'#7d8794';
   for(i=0;i<F.shapes.length;i++){sh=F.shapes[i];
-    if(sh.t==='rect'){var x0=fxp(g,sh.x0),x1=fxp(g,sh.x1),y0=sh.y0<=0?g.y+4:fyp(g,sh.y0),y1=fyp(g,sh.y1);concrete(ctx,x0,y0,Math.max(2.5,x1-x0),y1-y0);ctx.strokeStyle='rgba(40,50,60,.35)';ctx.lineWidth=.8;ctx.strokeRect(x0,y0,Math.max(2.5,x1-x0),y1-y0);}
+    if(sh.t==='rect'){var x0=fxp(g,sh.x0),x1=fxp(g,sh.x1),y0=sh.y0<=0?g.y+4:fyp(g,sh.y0),y1=fyp(g,sh.y1);if(sh.riser){ctx.fillStyle='#dcc457';ctx.fillRect(x0,y0,Math.max(2.5,x1-x0),y1-y0);}else concrete(ctx,x0,y0,Math.max(2.5,x1-x0),y1-y0);ctx.strokeStyle='rgba(40,50,60,.35)';ctx.lineWidth=.8;ctx.strokeRect(x0,y0,Math.max(2.5,x1-x0),y1-y0);}
     else if(sh.t==='floor'){ctx.beginPath();ctx.moveTo(g.x,g.by);sh.pts.forEach(function(p){ctx.lineTo(fxp(g,p[0]),fyp(g,p[1]));});ctx.lineTo(g.x+g.w,g.by);ctx.closePath();
       var fg=ctx.createLinearGradient(0,g.by-40,0,g.by);fg.addColorStop(0,SIM.dark?'#5d6672':'#aeb6bf');fg.addColorStop(1,SIM.dark?'#454c56':'#8f98a2');ctx.fillStyle=fg;ctx.fill();}
     else if(sh.t==='plate'){line(ctx,fxp(g,sh.x0),fyp(g,sh.y0),fxp(g,sh.x1),fyp(g,sh.y1),2.6,steel);line(ctx,fxp(g,sh.x0),fyp(g,sh.y0),fxp(g,sh.x1),fyp(g,sh.y1),.8,'rgba(255,255,255,.5)');}
@@ -17368,7 +17733,18 @@ function drawShapes(ctx,g,u,F,t){
       line(ctx,fxp(g,.62),g.y-2,fxp(g,.86),g.y-2,2,steel);tg(ctx,'permeat ↑',fxp(g,.74),g.y-6,'#2a9d8f');}
     else if(sh.t==='sieve'){var sx2=fxp(g,.9);ctx.strokeStyle=steel;ctx.lineWidth=1;for(var q6=0;q6<12;q6++){var yy=fyp(g,.04+q6*.045);line(ctx,sx2,yy,sx2,yy+2.5,1.6,steel);}}
     else if(sh.t==='decanter'){if(sbrPh(t)===3){var dy=g.wy+sbrLvl(t)*.4;line(ctx,fxp(g,.8),g.y-4,fxp(g,.8),dy+2,2,steel);ctx.fillStyle=C.soft;ctx.fillRect(fxp(g,.8)-8,dy+2,16,3);}}
-    else if(sh.t==='doser'){var pl=(t*1.2)%1;line(ctx,fxp(g,.06),g.y-10,fxp(g,.06),g.wy-6,2,steel);ctx.fillStyle='rgba(30,190,170,'+(1-pl)+')';ctx.beginPath();ctx.arc(fxp(g,.06),g.wy-6+pl*8,2.6,0,6.283);ctx.fill();tg(ctx,'Cl₂',fxp(g,.06),g.y-12,'#1a9f90');}
+    else if(sh.t==='tabs'){
+      /* kartrid tablet klorin (klorinator housing): tablet terkikis perlahan oleh aliran → klorin terlarut terbawa ke outlet */
+      var kx0=fxp(g,.28),kx1=fxp(g,.72),ky0=fyp(g,.12),ky1=fyp(g,.62),lv=1-((t*.03)%1)*.55,nT=7,tw=(kx1-kx0-6)/nT;
+      ctx.fillStyle='rgba(235,245,250,.2)';ctx.fillRect(kx0,ky0,kx1-kx0,ky1-ky0);
+      for(var q9=0;q9<nT;q9++){var th2=(ky1-ky0-6)*lv*(.85+.15*Math.sin(q9*1.7)),cx9=kx0+3+q9*tw+tw/2,cy9=(ky0+ky1)/2;ctx.fillStyle='rgba(250,252,255,.96)';ctx.beginPath();ctx.roundRect(cx9-tw/2+.8,cy9-th2/2,tw-1.6,th2,2);ctx.fill();ctx.strokeStyle='rgba(40,180,165,.85)';ctx.lineWidth=.8;ctx.stroke();}
+      ctx.strokeStyle=SIM.dark?'#8c96a3':'#7d8794';ctx.lineWidth=1.4;ctx.strokeRect(kx0,ky0,kx1-kx0,ky1-ky0);
+      for(var q10=0;q10<8;q10++){var ph=(t*.9+q10/8)%1;ctx.fillStyle='rgba(90,240,215,'+(1-ph)*.9+')';ctx.beginPath();ctx.arc(kx0+(kx1-kx0)*hh(q10*3.1)+ph*6,ky1+ph*(g.by-ky1)*.9,1.4,0,6.283);ctx.fill();}}
+    else if(sh.t==='doser'){
+      var tx=fxp(g,.075),pl=(t*1.4)%1;
+      ctx.fillStyle='rgba(40,215,190,'+(1-pl)+')';ctx.beginPath();ctx.arc(tx,g.wy+2+pl*10,2.8,0,6.283);ctx.fill();
+      var cg=ctx.createRadialGradient(tx,g.wy+14,2,tx,g.wy+14,34);cg.addColorStop(0,'rgba(60,230,205,.55)');cg.addColorStop(1,'rgba(60,230,205,0)');ctx.fillStyle=cg;ctx.fillRect(tx-36,g.wy-6,72,64);}
+
     else if(sh.t==='plants'){ctx.lineWidth=1.5;for(var q7=0;q7<Math.floor(g.w/7);q7++){var px0=g.x+5+q7*7,sw=Math.sin(t*1.4+q7)*2.2,top=g.wy-16-hh(q7)*14;ctx.strokeStyle='rgba(60,140,70,.95)';ctx.beginPath();ctx.moveTo(px0,g.wy+2);ctx.quadraticCurveTo(px0+sw,(g.wy+top)/2,px0+sw*1.6,top);ctx.stroke();
         ctx.strokeStyle='rgba(110,80,50,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px0,g.wy+2);ctx.lineTo(px0+hh(q7+2)*4-2,g.wy+(g.by-g.wy)*(.25+hh(q7)*.3));ctx.stroke();ctx.lineWidth=1.5;}}
   }
@@ -17381,13 +17757,13 @@ function drawStreams(ctx,g,F,real){
   var i,p,h;ctx.lineCap='round';
   for(i=0;i<F.trc.length;i++){p=F.trc[i];h=p.h;if(h.length<6)continue;
     var a=Math.min(1,p.life)*(real?.5:.7);
-    ctx.strokeStyle='rgba(255,255,255,'+(a*.45)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx(g,F,h[0]),gy(g,F,h[1]));
+    ctx.strokeStyle=(F.cl?'rgba(140,255,236,':'rgba(255,255,255,')+(a*.45)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx(g,F,h[0]),gy(g,F,h[1]));
     for(var q=2;q<h.length;q+=2)ctx.lineTo(gx(g,F,h[q]),gy(g,F,h[q+1]));ctx.lineTo(gx(g,F,p.x),gy(g,F,p.y));ctx.stroke();
-    ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.beginPath();ctx.arc(gx(g,F,p.x),gy(g,F,p.y),1.1,0,6.283);ctx.fill();}
+    ctx.fillStyle=(F.cl?'rgba(140,255,236,':'rgba(255,255,255,')+a+')';ctx.beginPath();ctx.arc(gx(g,F,p.x),gy(g,F,p.y),1.1,0,6.283);ctx.fill();}
 }
 function drawVectors(ctx,g,F){
   var NY=F.NY,sc=(g.w/F.nx);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.fillStyle='rgba(255,255,255,.75)';ctx.lineWidth=1;
-  var st=Math.round(4*F.sc);for(var i=2;i<=F.nx;i+=st)for(var j=2;j<=F.ny;j+=st){var k=i*NY+j;if(!F.s[k])continue;var uc=(F.u[k]+F.u[k+NY])*.5,vc=(F.v[k]+F.v[k+1])*.5,sp=Math.sqrt(uc*uc+vc*vc);if(sp<.3)continue;
+  var st=Math.max(2,Math.round(4*F.sc/Math.max(.5,SIM.qMul)));for(var i=2;i<=F.nx;i+=st)for(var j=2;j<=F.ny;j+=st){var k=i*NY+j;if(!F.s[k])continue;var uc=(F.u[k]+F.u[k+NY])*.5,vc=(F.v[k]+F.v[k+1])*.5,sp=Math.sqrt(uc*uc+vc*vc);if(sp<.3)continue;
     var L=Math.min(9,2+sp/Math.max(1,F.smax)*9),x=gx(g,F,i+.5),y=gy(g,F,j+.5),dx=uc/sp,dy=vc/sp*((g.by-g.wy)/F.ny)/sc;var dl=Math.sqrt(dx*dx+dy*dy);dx/=dl;dy/=dl;
     ctx.beginPath();ctx.moveTo(x-dx*L*.5,y-dy*L*.5);ctx.lineTo(x+dx*L*.5,y+dy*L*.5);ctx.stroke();
     ctx.beginPath();ctx.moveTo(x+dx*L*.5,y+dy*L*.5);ctx.lineTo(x+dx*L*.5-dx*3-dy*2,y+dy*L*.5-dy*3+dx*2);ctx.lineTo(x+dx*L*.5-dx*3+dy*2,y+dy*L*.5-dy*3-dx*2);ctx.fill();}
@@ -17417,6 +17793,10 @@ function partColor(p){
   if(p.st===0||!p.tk) return ['rgba(105,78,40,.95)','rgba(217,181,63,.95)','rgba(150,110,210,.9)','rgba(220,70,70,.95)'][p.c];
   var m=p.md,a=p.life;
   if(m==='up') return 'rgba(217,181,63,'+a+')';
+  if(m==='floc') return 'rgba(112,80,44,'+a+')';
+  if(m==='bio'||m==='film') return 'rgba(95,174,107,'+a+')';
+  if(m==='gas') return 'rgba(255,222,120,'+a+')';
+  if(m==='kill'||m==='uv') return 'rgba(220,70,70,'+a+')';
   if(m==='fade') return (p.c===3?'rgba(220,70,70,':'rgba(95,174,107,')+a+')';
   return 'rgba(96,66,34,'+(m==='down'?1:a)+')';
 }
@@ -17428,7 +17808,7 @@ function loops(ctx,t){
   for(i=0;i<n;i++){
     if(U[i].type.indexOf('secondary_clarifier')!==0)continue;
     var jj=-1;for(j=i-1;j>=0;j--){if(bio(U[j].kd.k))jj=j;else if(jj>=0)break;}
-    if(jj<0)continue;var ga=G[i],gt=G[jj],y=ga.by+56;
+    if(jj<0)continue;var ga=G[i],gt=G[jj],y=ga.by+92;
     path([[ga.x+ga.w*.1,ga.by],[ga.x+ga.w*.1,y],[gt.x+9,y],[gt.x+9,gt.by]],C,'RAS',(ga.x+gt.x)/2+gt.w/2,y-4);
     var an=-1,ae=-1;for(j=jj;j<i;j++){if(U[j].kd.k==='anoxic'&&an<0)an=j;if(U[j].kd.k==='aerob')ae=j;}
     if(an>=0&&ae>an){var gb=G[ae],gA=G[an],y0=TOP-40;path([[gb.x+gb.w*.85,gb.y-12],[gb.x+gb.w*.85,y0],[gA.x+gA.w*.28,y0],[gA.x+gA.w*.28,gA.wy+4]],N,'NRCY',(gb.x+gA.x)/2+gA.w/2,y0-4);}
@@ -17437,8 +17817,8 @@ function loops(ctx,t){
 function legend(ctx){
   var v=SIM.view,x=10,y=8,bw=150,i;ctx.textAlign='left';ctx.textBaseline='alphabetic';
   ctx.fillStyle=SIM.dark?'rgba(20,28,38,.85)':'rgba(255,255,255,.88)';ctx.fillRect(x-4,y-3,bw+250,30);
-  if(v==='real'){ctx.font='600 10px '+SIM.font;ctx.fillStyle=SIM.col.soft;ctx.fillText('Tampilan realistis · cokelat = lumpur/TSS · putih = gelembung udara · kuning = minyak/biogas · lapisan bertekstur = polutan terendapkan/mengapung',x,y+10);
-    ctx.font='500 9.5px '+SIM.font;ctx.fillStyle=SIM.col.muted;ctx.fillText('Garis putih = jejak aliran (streamline) dari solver 2D',x,y+22);return;}
+  if(v==='real'){ctx.font='600 10px '+SIM.font;ctx.fillStyle=SIM.col.soft;ctx.fillText('Partikel: cokelat = padatan · kuning = minyak/lemak · ungu = organik terlarut (BOD) · merah = patogen · Air keruh di hulu → jernih di hilir',x,y+10);
+    ctx.font='500 9.5px '+SIM.font;ctx.fillStyle=SIM.col.muted;ctx.fillText('Garis putih = jejak aliran (streamline) · lapisan bertekstur = polutan terendapkan/mengapung · gelembung = aerasi/biogas/N₂',x,y+22);return;}
   for(i=0;i<bw;i++){ctx.fillStyle=turbo(i/(bw-1));ctx.fillRect(x+i,y+4,1.2,8);}
   ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.6;ctx.strokeRect(x,y+4,bw,8);
   var ticks,ttl,fmtT;
@@ -17474,6 +17854,28 @@ function probe(ctx){
     rows.forEach(function(r,q){ctx.fillText(r,bx+7,by+15+q*13);});
     return;}
 }
+var MECH={grease:'Flotasi lemak ↑ + sedimentasi padatan ↓',screen:'Penyaringan fisik sampah kasar',eq:'Homogenisasi debit & beban',sump:'Penampungan & pemompaan',neut:'Netralisasi pH (dosing + pengaduk)',
+ grit:'Sedimentasi pasir (grit) ↓',conv:'Sedimentasi primer ↓ + skimming ↑',lamella:'Sedimentasi plat miring ↓',clar:'Sedimentasi flok ↓ + RAS',septic:'Sedimentasi ↓ + digesti anaerob',
+ anaer:'Sedimentasi ↓ + digesti anaerob → biogas',alg:'Oksidasi aerob alga–bakteri',mat:'Patogen mati oleh UV & alga',dig:'Digesti anaerob → biogas',abr:'Selimut lumpur anaerob',af:'Biofilm anaerob (upflow)',
+ anoxic:'Denitrifikasi (tanpa O₂)',aerob:'Oksidasi biologis oleh flok (+O₂)',ditch:'Oksidasi biologis (rotor)',mbbr:'Biofilm pada carrier bergerak',bio:'Biofilm pada media terendam',mbr:'Lumpur aktif + filtrasi membran',
+ ssf:'Filtrasi media + biofilm akar',fws:'Serapan akar & biofilm',filter:'Filtrasi media granular',press:'Filtrasi tekan',dry:'Pengeringan lumpur',disinfect:'Dosing klorin + kolam kontak (CT)',housing:'Klorinator housing (tablet klorin)',press:'Filter tabung FRP bertekanan'};
+var PCL=[['Padatan','#7a5230'],['Lemak','#d9b53f'],['BOD','#9a6ad2'],['Patogen','#dc4646']];
+function annot(ctx,g,u){
+  var cx=g.x+g.w/2,C=SIM.col,y=(g.lb||g.by)+50,tx=MECH[u.kd.v]||MECH[u.kd.k]||'';
+  if(u.type==='anoxic_mbbr')tx='Denitrifikasi pada biofilm carrier';
+  ctx.textAlign='center';ctx.font='600 9.5px '+SIM.font;ctx.fillStyle=C.active;ctx.fillText(tx,cx,y);
+  ctx.textAlign='left';
+}
+function doserStn(ctx,g,t){
+  /* stasiun dosing klorin di atas bak: drum NaOCl + pompa dosing + selang injeksi ke inlet */
+  var steel=SIM.dark?'#8c96a3':'#7d8794',dx0=g.x-2,dy0=g.y-40,tx=fxp(g,.075);
+  var dg=ctx.createLinearGradient(dx0,0,dx0+30,0);dg.addColorStop(0,'#1f9e92');dg.addColorStop(.5,'#58d6c8');dg.addColorStop(1,'#1a8579');ctx.fillStyle=dg;ctx.fillRect(dx0,dy0,30,28);
+  ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(dx0+3,dy0+9,24,10);ctx.fillStyle='#0f6f66';ctx.font='700 7.5px '+SIM.font;ctx.textAlign='center';ctx.fillText('NaOCl',dx0+15,dy0+17);
+  ctx.strokeStyle='#0f6f66';ctx.lineWidth=1.2;ctx.strokeRect(dx0,dy0,30,28);ctx.fillStyle='#0f6f66';ctx.fillRect(dx0+11,dy0-4,8,4);
+  ctx.fillStyle=steel;ctx.fillRect(dx0+32,dy0+12,16,16);ctx.fillStyle='#e8f2fa';ctx.beginPath();ctx.arc(dx0+40,dy0+20,3.6,0,6.283);ctx.fill();
+  ctx.strokeStyle='#2bbfae';ctx.lineWidth=1.8;ctx.setLineDash([4,3]);ctx.lineDashOffset=-t*14;ctx.beginPath();ctx.moveTo(dx0+48,dy0+20);ctx.lineTo(tx,dy0+20);ctx.lineTo(tx,g.wy+2);ctx.stroke();ctx.setLineDash([]);
+  ctx.font='600 9px '+SIM.font;ctx.fillStyle='#1a9f90';ctx.textAlign='left';ctx.fillText('dosing klorin',dx0+54,dy0+8);ctx.textAlign='left';
+}
 function draw(){
   var ctx=SIM.ctx; if(!ctx||!SIM.units.length||!SIM.g.length||!SIM.W) return;
   var t=SIM.simT,n=SIM.units.length,C=SIM.col,W=SIM.W,py0=SIM.pipeY,real=SIM.view==='real',i,g,u,F;
@@ -17487,9 +17889,14 @@ function draw(){
   /* tangki */
   for(i=0;i<n;i++){
     g=SIM.g[i];u=SIM.units[i];F=u.F;if(!F||!onScreen(g))continue;
-    fieldImage(u,g,t);
+    /* Kualitas rendah/sedang: lewati pembaruan citra medan (fieldImage, rebuild
+       per-piksel tiap frame) pada beberapa frame untuk unit yang tidak
+       di-hover/dipilih — sumber beban render utama saat banyak unit tampil
+       sekaligus. Unit fokus selalu diperbarui penuh. */
+    var skipFI=SIM.qMul<.95&&F.cv&&i!==SIM.hov&&i!==SIM.sel&&(SIM.frame+i)%(SIM.qMul<.65?3:2)!==0;
+    if(!skipFI)fieldImage(u,g,t);
     var x=g.x,w=g.w,y=g.y,wy=g.wy,by=g.by,lvl=u.type==='sbr'?sbrLvl(t)*.4:0;
-    if(!g.tab&&!g.press){
+    if(!g.tab&&!g.press&&!g.hous){
       /* bagian 3D: dinding belakang & samping kiri dalam (terlihat di atas muka air) */
       ctx.fillStyle=SIM.dark?'#56606b':'#c9d0d7';ctx.fillRect(x+DX,y-DY,w,wy-y+lvl);
       ctx.fillStyle=SIM.dark?'#4a535d':'#b3bbc4';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+DX,y-DY);ctx.lineTo(x+DX,wy-DY+lvl);ctx.lineTo(x,wy+lvl);ctx.closePath();ctx.fill();
@@ -17501,7 +17908,7 @@ function draw(){
       ctx.restore();
     }
     /* penampang depan (cut-plane CFD) */
-    ctx.save();ctx.beginPath();if(g.tab)capPath(ctx,g);else ctx.rect(x,wy+lvl,w,by-wy-lvl);ctx.clip();
+    ctx.save();ctx.beginPath();if(g.tab)capPath(ctx,g);else if(g.hous)ctx.roundRect(x,wy,w,by-wy,11);else ctx.rect(x,wy+lvl,w,by-wy-lvl);ctx.clip();
     if(g.tab){ctx.fillStyle=SIM.dark?'#56606b':'#cfd5dc';ctx.fillRect(x,y,w,wy-y);}
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(F.cv,x,wy,w,by-wy);
     if(real){var dg=ctx.createLinearGradient(0,wy,0,by);dg.addColorStop(0,'rgba(255,255,255,.14)');dg.addColorStop(1,'rgba(0,20,40,.18)');ctx.fillStyle=dg;ctx.fillRect(x,wy,w,by-wy);}
@@ -17518,15 +17925,39 @@ function draw(){
     ctx.restore();
     /* dinding beton: sisi kanan luar (3D), bingkai depan */
     ctx.lineJoin='round';
-    if(!g.tab&&!g.press){
+    if(!g.tab&&!g.press&&!g.hous){
       var sgr=ctx.createLinearGradient(x+w,0,x+w+DX,0);sgr.addColorStop(0,SIM.dark?'#5a636e':'#a9b1ba');sgr.addColorStop(1,SIM.dark?'#3f4650':'#8a939d');
       ctx.fillStyle=sgr;ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w+DX,y-DY);ctx.lineTo(x+w+DX,by-DY);ctx.lineTo(x+w,by);ctx.closePath();ctx.fill();
       ctx.strokeStyle=SIM.dark?'#9aa3ad':'#6c7682';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+DX,y-DY);ctx.lineTo(x+w+DX,y-DY);ctx.lineTo(x+w,y);ctx.moveTo(x+w+DX,y-DY);ctx.lineTo(x+w+DX,by-DY);ctx.lineTo(x+w,by);ctx.stroke();
       concrete(ctx,x-4,y-2,4,by-y+4);concrete(ctx,x+w,y-2,4,by-y+4);concrete(ctx,x-4,by,w+8,5);
       ctx.strokeStyle='rgba(40,50,60,.45)';ctx.lineWidth=.8;ctx.strokeRect(x-4,y-2,w+8,by-y+7);
+    }else if(g.hous){
+      /* klorinator housing: tabung bening horizontal, end-cap hitam bergerigi di kiri, cincin ulir di kanan, dua stub port di bawah */
+      var hd=SIM.dark,bh2=by-y,pyy=SIM.pipeY,s1=x+w*.12,s2=x+w*.88;
+      drawPipe(ctx,x-6,s1,pyy,u.cIn,pw,t,spd);drawPipe(ctx,s2,x+w+6,pyy,u.cOut,pw,t,spd);
+      [s1,s2].forEach(function(sx){ctx.fillStyle=hd?'#aeb7c1':'#d3d9df';ctx.fillRect(sx-9,by-2,18,pyy-by+2);ctx.strokeStyle='rgba(60,70,80,.5)';ctx.lineWidth=1;ctx.strokeRect(sx-9,by-2,18,pyy-by+2);for(var ty2=by+4;ty2<pyy-1;ty2+=3){ctx.beginPath();ctx.moveTo(sx-9,ty2);ctx.lineTo(sx+9,ty2);ctx.stroke();}
+        ctx.fillStyle=hd?'#8c96a3':'#a9b2bb';ctx.fillRect(sx-11,pyy-5,22,5);});
+      ctx.fillStyle=hd?'#9aa5b1':'#c9d1d9';ctx.fillRect(x+w-3,y+4,15,bh2-8);ctx.strokeStyle='rgba(60,70,80,.55)';ctx.lineWidth=1;for(var tq=0;tq<5;tq++){ctx.beginPath();ctx.moveTo(x+w-1+tq*2.8,y+4);ctx.lineTo(x+w-1+tq*2.8,by-4);ctx.stroke();}
+      ctx.fillStyle=hd?'#1d2127':'#2b2f36';ctx.beginPath();ctx.roundRect(x-14,y-3,20,bh2+6,6);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.2)';for(var rb=0;rb<4;rb++){ctx.beginPath();ctx.moveTo(x-10+rb*4,y+1);ctx.lineTo(x-10+rb*4,by-1);ctx.stroke();}
+      ctx.strokeStyle=hd?'rgba(205,220,235,.85)':'rgba(95,110,125,.85)';ctx.lineWidth=2.4;ctx.beginPath();ctx.roundRect(x,y,w,bh2,11);ctx.stroke();
+      var sg2=ctx.createLinearGradient(0,y,0,by);sg2.addColorStop(0,'rgba(255,255,255,.5)');sg2.addColorStop(.25,'rgba(255,255,255,.08)');sg2.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sg2;ctx.beginPath();ctx.roundRect(x+3,y+2,w-6,bh2*.5,9);ctx.fill();
+      tg(ctx,'klorinator housing',x+w/2,y-8,'#1a9f90');
     }else if(g.press){
-      ctx.strokeStyle=C.muted;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(x,y+10);ctx.quadraticCurveTo(x,y,x+12,y);ctx.lineTo(x+w-12,y);ctx.quadraticCurveTo(x+w,y,x+w,y+10);ctx.lineTo(x+w,by);ctx.lineTo(x,by);ctx.stroke();
-      ctx.strokeStyle=C.muted;ctx.lineWidth=1.5;ctx.fillStyle=C.card;ctx.beginPath();ctx.arc(x+w-14,y-9,7,0,6.283);ctx.fill();ctx.stroke();var na=-1.2+Math.sin(t*1.5)*.3;line(ctx,x+w-14,y-9,x+w-14+Math.cos(na)*5,y-9+Math.sin(na)*5,1.5,'#c0392b');
+      /* tabung FRP (mis. 1665): badan fiberglass putih kehijauan, kubah atas, boot hitam di dasar, head valve (multiport) di atas */
+      var dk2=SIM.dark,bodyC=dk2?'#c6d0c9':'#e8eee6',edgeC=dk2?'#8a968f':'#9aa59f',blk=dk2?'#15181c':'#23272d';
+      ctx.fillStyle='#2b2f36';ctx.beginPath();ctx.roundRect(x+w*.1,by-3,w*.8,13,[0,0,7,7]);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(x+w*.14,by+1,w*.72,2);
+      ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(x,y+16);ctx.bezierCurveTo(x,y-2,x+w*.2,y-13,x+w/2,y-13);ctx.bezierCurveTo(x+w*.8,y-13,x+w,y-2,x+w,y+16);ctx.lineTo(x+w,by);ctx.lineTo(x,by);
+      ctx.strokeStyle=bodyC;ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle=edgeC;ctx.lineWidth=1;ctx.stroke();
+      ctx.strokeStyle='rgba(120,135,125,.35)';ctx.lineWidth=1;for(var fy2=y+18;fy2<by-4;fy2+=7){ctx.beginPath();ctx.moveTo(x-3,fy2);ctx.lineTo(x+3,fy2+4);ctx.moveTo(x+w-3,fy2);ctx.lineTo(x+w+3,fy2+4);ctx.stroke();}
+      ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillRect(x-3,y+22,2,by-y-34);
+      /* head valve */
+      var hx=x+w/2;ctx.fillStyle=blk;ctx.beginPath();ctx.roundRect(hx-13,y-30,26,18,4);ctx.fill();
+      ctx.fillRect(hx-30,y-26,18,8);ctx.fillRect(hx+12,y-26,18,8);
+      ctx.fillStyle='#7d8794';ctx.beginPath();ctx.arc(hx,y-33,6,0,6.283);ctx.fill();ctx.strokeStyle=blk;ctx.lineWidth=1.5;ctx.stroke();line(ctx,hx-5,y-33,hx+5,y-33,1.4,blk);
+      ctx.fillStyle='#dcc457';ctx.fillRect(hx-5,y-12,10,3);
+      ctx.strokeStyle=C.muted;ctx.lineWidth=1.5;ctx.fillStyle=C.card;ctx.beginPath();ctx.arc(x+w-8,y+2,6,0,6.283);ctx.fill();ctx.stroke();var na=-1.2+Math.sin(t*1.5)*.3;line(ctx,x+w-8,y+2,x+w-8+Math.cos(na)*4.5,y+2+Math.sin(na)*4.5,1.4,'#c0392b');
+      tg(ctx,'Tabung FRP',x+w*.2,y-16,'#3a4a42');
     }else{
       ctx.strokeStyle=C.muted;ctx.lineWidth=2.4;ctx.beginPath();capPath(ctx,g);ctx.stroke();
       ctx.fillStyle='rgba(140,155,175,.6)';ctx.strokeStyle=C.muted;ctx.lineWidth=1.4;var mx2=x+w*.5;ctx.fillRect(mx2-6,y-7,12,7);ctx.strokeRect(mx2-6,y-7,12,7);ctx.fillStyle=C.muted;ctx.fillRect(mx2-8,y-9,16,3);ctx.fillStyle='rgba(140,155,175,.6)';ctx.fillRect(x+w*.2-3,by+1,6,6);ctx.fillRect(x+w*.8-3,by+1,6,6);
@@ -17537,11 +17968,14 @@ function draw(){
   for(var k=0;k<SIM.parts.length;k++){
     var p=SIM.parts[k],X,Y,rr=2.1*p.sz*(p.c>=2?.75:1),col;
     if(p.tk){var gg=SIM.g[p.s]; if(!gg||!onScreen(gg)) continue;var FF=SIM.units[p.s].F;
-      X=gx(gg,FF,p.x);Y=gy(gg,FF,p.y);col=partColor(p);if(p.st===1&&(p.md==='fade'||p.md==='stick'||p.md==='sand'))rr*=(.4+.6*p.life);
+      X=gx(gg,FF,p.x);Y=gy(gg,FF,p.y);col=partColor(p);if(p.st===1&&(p.md==='fade'||p.md==='stick'||p.md==='sand'||p.md==='bio'||p.md==='film'||p.md==='gas'||p.md==='kill'||p.md==='uv'))rr*=(.4+.6*p.life);
     }else{
       var xa=p.s===0?6:SIM.g[p.s-1].x+SIM.g[p.s-1].w, xb=p.s>=n?W-14:SIM.g[p.s].x;
       X=lerp(xa,xb,clamp(p.x,0,1)); Y=py0+(p.y0-.5)*pw*.7; col='rgba(105,78,40,.9)'; rr=1.8*p.sz;
     }
+    if(p.tk&&p.st===1){var m2=p.md;
+      if(m2==='bio'||m2==='film'||m2==='floc'){ctx.fillStyle=m2==='film'?'rgba(55,105,50,.4)':'rgba(125,90,52,.4)';ctx.beginPath();ctx.arc(X,Y,rr*(1.7+(1-p.life)*.5)+1,0,6.283);ctx.fill();}
+      else if(m2==='kill'||m2==='uv'){ctx.strokeStyle=(m2==='kill'?'rgba(40,215,190,':'rgba(255,205,60,')+p.life+')';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(X,Y,rr+(1-p.life)*9,0,6.283);ctx.stroke();}}
     ctx.fillStyle=col;
     if(p.c===1){ctx.beginPath();ctx.ellipse(X,Y,rr*1.2,rr*.9,0,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(X-rr*.5,Y-rr*.5,rr*.5,rr*.4);}
     else if(p.c===3){ctx.beginPath();ctx.arc(X,Y,rr,0,6.283);ctx.fill();ctx.strokeStyle='rgba(220,70,70,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(X,Y,rr+1.8,0,6.283);ctx.stroke();}
@@ -17557,9 +17991,9 @@ function draw(){
     ctx.fillStyle=C.active;ctx.beginPath();ctx.arc(cx,ly,9,0,6.283);ctx.fill();
     ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 10px '+SIM.font;ctx.fillText(String(i+1),cx,ly+.5);
     ctx.textBaseline='alphabetic';ctx.font='600 11px '+SIM.font;ctx.fillStyle=C.ink;
-    ctx.fillText(shortName(u.label,Math.max(10,Math.floor(g.w/6.2))),cx,g.by+22);
+    ctx.fillText(shortName(u.label,Math.max(10,Math.floor(g.w/6.2))),cx,(g.lb||g.by)+22);
     ctx.font='500 10.5px '+SIM.font;ctx.fillStyle=C.muted;
-    ctx.fillText(u.hrt!=null?'HRT '+fmtHRT(u.hrt):(u.V?'—':'dimensi belum diisi'),cx,g.by+36);
+    ctx.fillText(u.hrt!=null?'HRT '+fmtHRT(u.hrt):(u.V?'—':'dimensi belum diisi'),cx,(g.lb||g.by)+36);annot(ctx,g,u);if(u.F&&u.F.cl&&u.kd.v!=='housing')doserStn(ctx,g,t);
   }
   ctx.font='600 11px '+SIM.font;ctx.fillStyle=C.soft;ctx.textAlign='left';ctx.fillText('Influen',8,py0-14);
   ctx.textAlign='right';ctx.fillText('Efluen',W-8,py0-14);ctx.textAlign='left';
@@ -17635,7 +18069,7 @@ function plantLink(){
     var avgO=0,avgC=0;for(var q2=0;q2<F.nfl;q2+=3){avgO+=F.O[F.fl[q2]];avgC+=F.C[F.fl[q2]];}avgO=avgO/Math.ceil(F.nfl/3)*(F.cl?2:8);avgC=avgC/Math.ceil(F.nfl/3)*F.cref;
     SIM.plant.push({i:i,name:u.label,hrt:u.hrt,tssIn:tssIn,tssOut:F.out.tss,bodIn:bodIn,bodOut:F.out.bod,do:avgO,x:avgC,dead:F.dead,ras:F.ras?F.out.ras:null,cl:F.cl,susp:F.susp});
     /* warna air (progres pengolahan) mengikuti BOD hasil simulasi */
-    u.cIn=lerp(u.cIn,clamp(1-bodIn/c.bod,0,1),.2);u.cOut=lerp(u.cOut,clamp(1-F.out.bod/c.bod,0,1),.2);
+    u.cIn=lerp(u.cIn,clamp(1-(.5*bodIn/c.bod+.5*Math.min(1.2,tssIn/Math.max(1,c.tss))),0,1),.2);u.cOut=lerp(u.cOut,clamp(1-(.5*F.out.bod/c.bod+.5*Math.min(1.2,F.out.tss/Math.max(1,c.tss))),0,1),.2);
     tssIn=F.out.tss;bodIn=F.out.bod;doIn=F.cl?doIn:F.out.do;
   }
 }
@@ -17897,10 +18331,34 @@ function frame(ts){
   SIM.raf=0;
   if(!SIM.visible||document.hidden) return;
   var dt=Math.min(.05,(ts-SIM.last)/1000||.016);SIM.last=ts;
+  var t0=performance.now();
   if(SIM.running) stepAll(dt);
   draw();
   if(SIM.show3d)draw3d();
+  govQuality(performance.now()-t0,ts);
   if(SIM.running) SIM.raf=requestAnimationFrame(frame);
+}
+/* Penata kualitas adaptif: mengukur waktu kerja (solver+render) tiap frame dan,
+   pada mode "Otomatis" (default), menurunkan/naikkan iterasi solver & kerapatan
+   render agar tetap mendekati target 60fps (~16.7ms/frame) — tanpa mengubah
+   pengaturan manual bila pengguna memilih tingkat Kualitas sendiri. Juga
+   menghitung FPS berjalan untuk indikator di toolbar. */
+function govQuality(workMs,ts){
+  SIM.fpsN++;SIM.fpsAcc+=workMs;
+  if(ts-SIM.fpsT>500){
+    SIM.fps=Math.round(1000/Math.max(1,SIM.fpsAcc/Math.max(1,SIM.fpsN)));
+    SIM.fpsN=0;SIM.fpsAcc=0;SIM.fpsT=ts;
+    if(SIM.quality==='oto'){
+      if(workMs>22&&SIM.qMul>.4) SIM.qMul=Math.max(.4,SIM.qMul-.12);
+      else if(workMs<10&&SIM.qMul<1) SIM.qMul=Math.min(1,SIM.qMul+.06);
+    }
+    var el=$('simFps'); if(el) el.textContent=SIM.fps+' FPS · '+QLBL[SIM.quality]+(SIM.quality==='oto'?' ('+Math.round(SIM.qMul*100)+'%)':'');
+  }
+}
+var QLBL={oto:'Otomatis',hemat:'Hemat',seimbang:'Seimbang',maksimal:'Maksimal'};
+function setQuality(q){
+  SIM.quality=q;
+  SIM.qMul=q==='hemat'?.45:q==='seimbang'?.75:q==='maksimal'?1:SIM.qMul||.75;
 }
 function kick(){
   if(!SIM.raf&&SIM.visible&&!document.hidden&&SIM.units.length){SIM.last=performance.now();SIM.raf=requestAnimationFrame(frame);}
@@ -17940,7 +18398,9 @@ function init(){
       '<button type="button" class="sim-btn" id="simBtn3d" aria-pressed="false" title="Tampilan 3D unit terpilih dengan bidang potongan">Tampilan 3D</button>'+
       '<button type="button" class="sim-btn" id="simPng" title="Unduh gambar seluruh IPAL">Unduh PNG</button>'+
       '<button type="button" class="sim-btn" id="simCsv" title="Unduh tabel hasil per unit">Unduh CSV</button>'+
-      '<label class="sim-sc" title="Tambahkan BAB 8 Simulasi Aliran ke Laporan Verifikasi Desain (Word)"><input type="checkbox" id="simRep" checked> Masukkan ke laporan Word</label>';
+      '<label class="sim-sc" title="Tambahkan BAB 8 Simulasi Aliran ke Laporan Verifikasi Desain (Word)"><input type="checkbox" id="simRep" checked> Masukkan ke laporan Word</label>'+
+      '<label class="sim-sc" title="Otomatis menurunkan beban render saat banyak unit tampil sekaligus agar tetap lancar. Browser tidak diberi akses langsung ke GPU/CPU perangkat secara eksklusif — ini menyesuaikan beban kerja aplikasi sendiri.">Kualitas <select id="simQ"><option value="oto" selected>Otomatis</option><option value="hemat">Hemat</option><option value="seimbang">Seimbang</option><option value="maksimal">Maksimal</option></select></label>'+
+      '<span id="simFps" class="sim-fps" title="Perkiraan FPS (frame per detik) &amp; tingkat kualitas aktif">— FPS</span>';
     hd.insertAdjacentElement('afterend',c2);
   }
   var w3=document.createElement('div');w3.id='sim3dWrap';w3.hidden=true;
@@ -17951,10 +18411,12 @@ function init(){
     '<button type="button" class="sim-btn" id="s3reset">Reset kamera</button></div><canvas id="sim3d" style="width:100%;height:400px;display:block;touch-action:none;cursor:grab"></canvas>';
   cv.parentElement.insertAdjacentElement('afterend',w3);
   var rs=document.createElement('div');rs.id='simRes';$('simDesc').insertAdjacentElement('afterend',rs);
-  var st=document.createElement('style');st.textContent='#page_dashboard .sim-ctl2{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line)}#page_dashboard .sim-ctl2 input[type=number]{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 6px;font-family:inherit}#page_dashboard .sim-btn[aria-pressed=true]{outline:2px solid var(--active)}#sim3dWrap{border-top:1px solid var(--line)}#page_dashboard .sim3-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px}#page_dashboard .sim3-bar input[type=range]{width:110px;vertical-align:middle}#simRes{margin:6px 14px 4px;font-size:12px;color:var(--ink-soft)}#simRes .simr-hd{display:flex;flex-direction:column;gap:2px;margin:4px 0 6px}#simRes .simr-hd b{color:var(--ink);font-size:.82rem}#simRes .simr-hd span{color:var(--muted);font-size:11px}#simRes .simr-tw{overflow-x:auto}#simRes table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}#simRes th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line);padding:4px 8px}#simRes td{padding:4px 8px;border-bottom:1px solid var(--line)}#simRes td small{color:var(--muted)}#simRes .simr-ft{margin:6px 0 2px;color:var(--ink-soft)}';
+  var st=document.createElement('style');st.textContent='#page_dashboard .sim-ctl2{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line)}#page_dashboard .sim-ctl2 input[type=number]{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 6px;font-family:inherit}#page_dashboard .sim-btn[aria-pressed=true]{outline:2px solid var(--active)}#page_dashboard .sim-fps{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-soft);padding:3px 8px;border:1px solid var(--line);border-radius:999px;margin-left:auto}#sim3dWrap{border-top:1px solid var(--line)}#page_dashboard .sim3-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px}#page_dashboard .sim3-bar input[type=range]{width:110px;vertical-align:middle}#simRes{margin:6px 14px 4px;font-size:12px;color:var(--ink-soft)}#simRes .simr-hd{display:flex;flex-direction:column;gap:2px;margin:4px 0 6px}#simRes .simr-hd b{color:var(--ink);font-size:.82rem}#simRes .simr-hd span{color:var(--muted);font-size:11px}#simRes .simr-tw{overflow-x:auto}#simRes table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}#simRes th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line);padding:4px 8px}#simRes td{padding:4px 8px;border-bottom:1px solid var(--line)}#simRes td small{color:var(--muted)}#simRes .simr-ft{margin:6px 0 2px;color:var(--ink-soft)}';
   document.head.appendChild(st);
   var setP=function(b,on){b.setAttribute('aria-pressed',String(on));};
   var rsel=$('simGrid');if(rsel)rsel.addEventListener('change',function(){SIM.res=parseInt(rsel.value,10)||48;simSync(true);});
+  setQuality('oto');
+  var qsel=$('simQ');if(qsel)qsel.addEventListener('change',function(){setQuality(qsel.value);});
   var tb=$('simTurb');if(tb)tb.addEventListener('click',function(){SIM.turb=!SIM.turb;setP(tb,SIM.turb);});
   var te=$('simTemp');if(te)te.addEventListener('change',function(){SIM.temp=clamp(parseFloat(te.value)||25,5,40);te.value=SIM.temp;simSync(true);});
   var rp=$('simRep');if(rp)rp.addEventListener('change',function(){SIM.rep=rp.checked;});
@@ -18040,6 +18502,54 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.paSyncStickyOffsets=sync;
 })();
 </script>
+<style id="tx-scenes">
+/* ===== Tujuan Pelepasan: scene besar ===== */
+html body #page_dashboard .tipe-row,html body .d1-row .tipe-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0}
+html body #page_dashboard .tipe-btn{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:left;line-height:1.3;color:var(--ink);overflow:hidden}
+html body #page_dashboard .tipe-btn::before{pointer-events:none;z-index:1}
+html body #page_dashboard .tipe-btn:hover{border-color:var(--active);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,60,120,.16)}
+html body #page_dashboard .tipe-btn.active{background:var(--tint);border-color:var(--active);color:var(--ink);box-shadow:0 0 0 4px rgba(0,119,204,.14),0 12px 30px rgba(0,80,160,.2)}
+html body #page_dashboard .tipe-btn .tipe-anim.tx-scene{display:block;width:100%;height:auto;aspect-ratio:480/260;min-height:220px;max-height:340px;border-radius:0;border-bottom:2px solid var(--line);overflow:hidden;filter:saturate(.7) brightness(.97);transition:filter .3s}
+html body #page_dashboard .tipe-btn:hover .tx-scene,html body #page_dashboard .tipe-btn.active .tx-scene{filter:none}
+html body #page_dashboard .tipe-btn.active .tipe-anim.tx-scene{border-bottom-color:var(--active)}
+.tx-scene svg{width:100%;height:100%;display:block;overflow:hidden}
+html body #page_dashboard .tipe-btn .tipe-check{top:12px;right:12px;width:28px;height:28px;z-index:3;background:var(--active);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+html body #page_dashboard .tipe-btn .tipe-check svg{width:16px;height:16px}
+.tx-body{display:flex;flex-direction:column;gap:6px;padding:16px 20px 18px}
+.tx-top{display:flex;align-items:center;gap:10px}
+html body #page_dashboard .tx-body .tipe-lbl{font-size:1.15rem;font-weight:800;letter-spacing:.04em;margin:0;padding:0;align-self:auto;color:var(--ink)}
+html body #page_dashboard .tipe-btn.active .tx-body .tipe-lbl{color:var(--active)}
+html body #page_dashboard .tx-body .tipe-sub{font-size:.9rem;margin:0;padding:0;color:var(--muted);font-weight:600;align-self:auto}
+.tx-pill{display:none;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--active);color:#fff}
+.tipe-btn.active .tx-pill{display:inline-block}
+.tx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tx-chips i{font-style:normal;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.tipe-btn.active .tx-chips i{border-color:var(--tint-line,var(--active));color:var(--active)}
+@media(max-width:700px){html body #page_dashboard .tipe-row{grid-template-columns:1fr;gap:14px}}
+
+/* paleta & animasi — versi sederhana */
+.tx-scene{--s-bg:#eef4fa;--s-ground:#dfe8f1;--s-unit:#fff;--s-unit2:#d6e6f4;--s-stroke:#8aa0b5;--s-pipe:#c3d0dc;--s-flow:#0077cc;--s-water:#cfe5f6;--s-wave:#7fb4dd;--s-text:#35506b;--s-plant:#3f9a63;--s-spray:#4aa3de}
+html[data-theme="dark"] .tx-scene{--s-bg:#0c1b2c;--s-ground:#12263b;--s-unit:#16304a;--s-unit2:#1d4468;--s-stroke:#3b5f82;--s-pipe:#2a4560;--s-flow:#3fb0ff;--s-water:#12385a;--s-wave:#2f7fb8;--s-text:#bcd3e8;--s-plant:#4fbf80;--s-spray:#5cbcf5}
+.s-bg{fill:var(--s-bg)}.s-ground{fill:var(--s-ground)}
+.s-unit rect{fill:var(--s-unit);stroke:var(--s-stroke);stroke-width:1.5}.s-unit .s-unit2{fill:var(--s-unit2)}
+.s-lvl{fill:none;stroke:var(--s-flow);stroke-width:1.5;opacity:.7}
+.s-tag{fill:var(--s-text);font:700 11px system-ui,sans-serif;letter-spacing:.12em}
+.s-cap{fill:var(--s-text);font:600 10px system-ui,sans-serif;letter-spacing:.08em;opacity:.8}
+.s-pipe{fill:none;stroke:var(--s-pipe);stroke-width:8;stroke-linecap:round}
+.s-flow{fill:none;stroke:var(--s-flow);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 10;animation:sFlow 1.6s linear infinite}
+.s-water{fill:var(--s-water)}
+.s-waves path{fill:none;stroke:var(--s-wave);stroke-width:1.6;opacity:.7;animation:sWave 6s linear infinite}
+.s-waves path:last-child{animation-duration:9s;opacity:.45}
+.s-head{fill:var(--s-pipe);stroke:var(--s-stroke);stroke-width:1.5}
+.s-spray path{fill:none;stroke:var(--s-spray);stroke-width:2;stroke-linecap:round;stroke-dasharray:4 7;opacity:.85;animation:sFlow 1.8s linear infinite}
+.s-plants path{fill:none;stroke:var(--s-plant);stroke-width:2.4;stroke-linecap:round}
+.s-plants ellipse{fill:var(--s-plant);opacity:.9}
+@keyframes sFlow{to{stroke-dashoffset:-32}}
+@keyframes sWave{to{transform:translateX(-80px)}}
+@media(prefers-reduced-motion:reduce){.tx-scene *{animation:none!important}}
+html body #page_dashboard .tipe-btn .tipe-anim.tx-scene{filter:none;min-height:0;max-height:220px;aspect-ratio:480/260}
+
+</style>
 </body>
 
 </html>
