@@ -2634,6 +2634,9 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px;background:none;ma
 @media(max-width:430px){#page_dashboard .inf-card-body,#page_dashboard .uc-body [id^="dim_"],#page_dashboard .uc-body .form-grid,.kl-grid{grid-template-columns:1fr 1fr!important}}
 @media print{.topbar,.sidebar,.bnav,#toTop,.stepnav,.stepfoot,#paHead .pa-toolbar{display:none!important}.app-shell{padding:0}.main-with-sidebar,footer{margin:0}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.flowbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.flowbar[hidden],.flowbox[hidden]{display:none}.flowbar .fl-l{font-size:13px;font-weight:650;color:var(--muted)}.flowbar .fl-sp{flex:1}
+.rail.off{display:none}.flowbox{margin:0 0 16px}.flowbox svg{display:block;width:100%;height:auto;margin:0 auto}
+.fl-hit{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:3}.fl-hit:hover{stroke:var(--line)}.fl-hit.on,.fl-hit:focus-visible{stroke:var(--p);outline:none}
 </style>
 </head>
 
@@ -17537,16 +17540,35 @@ function draw3d(){
 }
 
 /* ═══════════════════ EKSPOR (PNG, CSV, laporan Word) ═══════════════════ */
+function shotClean(fn){var h=SIM.hov,sl=SIM.sel,mx=SIM.mx;SIM.hov=-1;SIM.mx=-1;try{return fn(h,sl);}finally{SIM.hov=h;SIM.sel=sl;SIM.mx=mx;draw();}}
+function shotBg(oc,w,h){oc.fillStyle=SIM.dark?SIM.col.card:'#ffffff';oc.fillRect(0,0,w,h);}
 function snapshotRows(view,perRow){
-  var oldV=SIM.view,o0=SIM.v0,o1=SIM.v1;SIM.view=view||oldV;
-  var f0=SIM.force;SIM.force=1100;layout();SIM.v0=-40;SIM.v1=1e9;var cv=SIM.cv,dpr=SIM.dpr*SIM.K,n=SIM.g.length,rows=Math.ceil(n/perRow),slotW=0,i;
-  draw();for(i=0;i<n;i++)slotW=Math.max(slotW,(SIM.g[i+1]?SIM.g[i+1].x-SIM.g[i].x:SIM.g[i].w+GAP));
-  var rw=Math.round(Math.min(SIM.W,perRow*slotW+SIM.g[0].x+60)),rh=SIM.H-24,out=document.createElement('canvas');out.width=rw*dpr;out.height=(rows*rh+30)*dpr;var oc=out.getContext('2d');
-  oc.fillStyle='#ffffff';oc.fillRect(0,0,out.width,out.height);
-  oc.drawImage(cv,0,0,Math.min(cv.width,rw*dpr),34*dpr,0,0,Math.min(cv.width,rw*dpr),34*dpr);
-  for(var r=0;r<rows;r++){var a=r*perRow,x0=r?SIM.g[a].x-20:0,w=Math.min(rw,(SIM.g[a+perRow]?SIM.g[a+perRow].x-20:SIM.W)-x0);oc.drawImage(cv,x0*dpr,(SIM.view==='real'?18:36)*dpr,w*dpr,(rh)*dpr,0,(30+r*rh)*dpr,w*dpr,rh*dpr);}
-  SIM.view=oldV;SIM.force=f0;layout();draw();
-  return {url:out.toDataURL('image/png'),w:out.width,h:out.height};
+  return shotClean(function(){
+    var oldV=SIM.view,f0=SIM.force;SIM.view=view||oldV;SIM.sel=-1;
+    SIM.force=1100;layout();SIM.v0=-40;SIM.v1=1e9;draw();
+    var cv=SIM.cv,k=SIM.dpr*SIM.K,n=SIM.g.length,rows=Math.ceil(n/perRow),slotW=0,i;
+    for(i=0;i<n;i++)slotW=Math.max(slotW,(SIM.g[i+1]?SIM.g[i+1].x-SIM.g[i].x:SIM.g[i].w+GAP));
+    var rw=Math.round(Math.min(SIM.W,perRow*slotW+SIM.g[0].x+60)),rh=SIM.H,out=document.createElement('canvas');out.width=rw*k;out.height=rows*rh*k;var oc=out.getContext('2d');
+    shotBg(oc,out.width,out.height);
+    for(var r=0;r<rows;r++){var a=r*perRow,x0=r?SIM.g[a].x-20:0,w=Math.min(rw,(SIM.g[a+perRow]?SIM.g[a+perRow].x-20:SIM.W)-x0);oc.drawImage(cv,x0*k,0,w*k,rh*k,0,r*rh*k,w*k,rh*k);}
+    SIM.view=oldV;SIM.force=f0;layout();
+    return {url:out.toDataURL('image/png'),w:out.width,h:out.height};
+  });
+}
+function snapshotUnit(){
+  return shotClean(function(){
+    var cv=SIM.cv,d0=SIM.dpr,i=clamp(SIM.sel,0,SIM.units.length-1),k=clamp(2200/SIM.W,2,4.5),top=TOP-44,head=SIM.view==='real'?30:66;
+    SIM.sel=i;SIM.dpr=k/SIM.K;cv.width=Math.round(SIM.W*k);cv.height=Math.round(SIM.H*k);
+    var v0=SIM.v0,v1=SIM.v1;SIM.v0=-40;SIM.v1=1e9;draw();
+    var out=document.createElement('canvas');out.width=cv.width;out.height=Math.round((head+SIM.H-top)*k);var oc=out.getContext('2d');
+    shotBg(oc,out.width,out.height);
+    oc.drawImage(cv,0,Math.round(top*k),cv.width,cv.height-Math.round(top*k),0,Math.round(head*k),cv.width,cv.height-Math.round(top*k));
+    oc.setTransform(k,0,0,k,0,0);oc.fillStyle=SIM.col.ink;oc.font='700 13px '+SIM.font;oc.textAlign='left';oc.textBaseline='alphabetic';oc.fillText((i+1)+'. '+shortName(SIM.units[i].label,60),10,20);
+    if(SIM.view!=='real'){oc.translate(0,28);legend(oc);}
+    var res={url:out.toDataURL('image/png'),w:out.width,h:out.height,i:i};
+    SIM.dpr=d0;SIM.v0=v0;SIM.v1=v1;cv.width=Math.round(SIM.W*SIM.K*d0);cv.height=Math.round(SIM.H*SIM.K*d0);
+    return res;
+  });
 }
 function dl(name,url){var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
 function dc(v,d){return v.toFixed(d).replace('.',',');}
@@ -17554,7 +17576,10 @@ function csvRows(){var P=SIM.plant,rows=[['No','Unit','HRT (jam)','TSS masuk (mg
   P.forEach(function(r){rows.push([r.i+1,r.name,r.hrt!=null?dc(r.hrt,2):'',dc(r.tssIn,0),dc(r.tssOut,0),dc(r.bodIn,0),dc(r.bodOut,0),dc(r.bodIn>0?Math.max(0,(1-r.bodOut/r.bodIn)*100):0,0),dc(r.do,2),dc(r.x,0),r.dead!=null?dc(r.dead,0):'',r.ras!=null?dc(r.ras,0):'']);});return rows;}
 function exportCSV(){var rows=csvRows().map(function(r){return r.map(function(c){c=String(c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(';');}).join('\n');
   dl('Hasil_Simulasi_CFD_IPAL.csv',URL.createObjectURL(new Blob(['﻿'+rows],{type:'text/csv'})));}
-function exportPNG(){var s=snapshotRows(SIM.view==='real'?'real':SIM.view,5);dl('Simulasi_CFD_IPAL_'+SIM.view+'.png',s.url);}
+function exportPNG(){
+  if(SIM.focus){var u=snapshotUnit(),nm=shortName(SIM.units[u.i].label,40).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');dl('Simulasi_CFD_'+(u.i+1)+'_'+nm+'_'+SIM.view+'.png',u.url);}
+  else dl('Simulasi_CFD_IPAL_'+SIM.view+'.png',snapshotRows(SIM.view,5).url);
+}
 /* dipanggil oleh buildReport() saat Export Laporan Verifikasi Desain (Word) */
 window.__cfdReport=function(D){
   try{
@@ -18204,7 +18229,7 @@ function tabView(){var w=$('ipalTabs'),a=w.querySelector('.active'),k=activeIpal
 function syncNow(){
   clearTimeout(timer);timer=0;var o;try{o=facts();if(!o)return;}catch(e){console.error('ringkasan',e);return;}
   var p=page();applyPick();kop(o);menu(o);tabView();
-  if(p==='dashboard'){steps(o);rail($('rail'),o,'pick');}
+  if(p==='dashboard'){steps(o);rail($('rail'),o,'pick');window.wFlow&&wFlow(o,sel[o.ip.id]);}
   if(p==='hasil'){rail($('rail2'),o,'go');tabs();}
   if(p==='laporan')report(o);
 }
@@ -18261,6 +18286,208 @@ new MutationObserver(function(){Q('.fg>label:not([for])').forEach(function(l){va
 all=ls('ww-allunit')==='1';var st0=+ls('ww-step');if(st0>=1&&st0<=4)dash.dataset.step=st0;
 var p0=page();Q('.bnav button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p0);});var a0=$('nav_'+p0);if(a0)a0.setAttribute('aria-current','page');
 syncNow();
+})();
+/* Rangkaian unit proses: bentuk Garis atau Kotak, unduh PNG dan draw.io */
+(function(){
+'use strict';
+var FUNGSI={
+  grease_trap:'Memisahkan lemak dan minyak yang mengapung agar tidak mengganggu unit berikutnya.',
+  equalization:'Menyeragamkan debit dan kualitas air limbah agar aliran ke unit berikutnya relatif stabil.',
+  presed_konv:'Mengendapkan pasir, lumpur, dan padatan tersuspensi sebelum pengolahan biologis.',
+  presed_lamella:'Mengendapkan padatan tersuspensi dengan bantuan pelat miring sebelum pengolahan biologis.',
+  anaerobic:'Menguraikan zat organik oleh mikroorganisme tanpa bantuan oksigen.',
+  aerobic:'Menguraikan zat organik oleh mikroorganisme dengan bantuan oksigen.',
+  secondary_clarifier:'Mengendapkan lumpur biologis sehingga diperoleh air yang lebih jernih.',
+  secondary_clarifier_lamella:'Mengendapkan lumpur biologis dengan bantuan pelat miring sehingga air lebih jernih.',
+  filtrasi:'Menyaring sisa padatan tersuspensi dari air olahan.',
+  disinfeksi:'Mengontakkan air olahan dengan desinfektan untuk mematikan bakteri patogen.',
+  anaerobic_lagoon:'Kolam dalam untuk menguraikan zat organik tanpa oksigen.',
+  anaerobic_digester:'Menguraikan zat organik dan lumpur tanpa oksigen serta menghasilkan biogas.',
+  septic_tank:'Mengendapkan padatan dan menguraikan lumpur secara anaerobik.',
+  baffled_reactor:'Mengalirkan air naik turun melewati sekat agar bersentuhan dengan lumpur anaerobik.',
+  anaerobic_filter:'Menguraikan zat organik oleh biofilm anaerobik yang melekat pada media.',
+  activated_sludge:'Menguraikan zat organik dengan lumpur aktif melalui aerasi panjang.',
+  sbr:'Mengolah air secara bergiliran dalam satu bak: pengisian, aerasi, pengendapan, pembuangan.',
+  mbr:'Menguraikan zat organik lalu memisahkan lumpur dengan membran.',
+  mbbr:'Menguraikan zat organik oleh biofilm pada media yang bergerak dalam bak aerasi.',
+  biofilter:'Menguraikan zat organik oleh biofilm pada media filter.',
+  pond_anaerobic:'Kolam stabilisasi untuk menurunkan beban organik tinggi tanpa oksigen.',
+  pond_facultative:'Kolam dengan lapisan aerobik di atas dan anaerobik di bawah untuk menguraikan zat organik.',
+  pond_maturation:'Menurunkan bakteri patogen dengan bantuan sinar matahari.',
+  cw_fws:'Lahan basah buatan beraliran permukaan; tanaman dan mikroorganisme mengolah air.',
+  cw_ssf_h:'Lahan basah buatan; air mengalir mendatar melewati media dan akar tanaman.',
+  cw_ssf_v:'Lahan basah buatan; air merembes ke bawah melewati media dan akar tanaman.',
+  filtrasi_lambat:'Menyaring air perlahan melewati pasir dan lapisan biologis di permukaannya.',
+  filtrasi_cepat:'Menyaring sisa padatan melewati media pasir dengan laju tinggi.',
+  filtrasi_tekanan:'Menyaring sisa padatan melewati media dalam tabung bertekanan.',
+  pretreat_laundry:'Menahan serat, minyak, dan busa deterjen dari air limbah laundry.',
+  bar_screen:'Menahan sampah kasar agar tidak masuk ke unit dan pompa.',
+  sand_trap:'Mengendapkan pasir dan kerikil halus.',
+  sumur_pengumpul:'Menampung air limbah sebelum dipompa ke unit berikutnya.',
+  neutralization:'Mengatur pH air limbah agar sesuai untuk proses berikutnya.',
+  anoxic_tank:'Mengubah nitrat menjadi gas nitrogen (denitrifikasi) tanpa oksigen terlarut.',
+  anoxic_mbbr:'Denitrifikasi oleh biofilm pada media yang bergerak, tanpa oksigen terlarut.',
+  oxidation_ditch:'Menguraikan zat organik dalam saluran melingkar yang diaerasi.',
+  ifas:'Menggabungkan lumpur aktif dan biofilm pada media untuk menguraikan zat organik.',
+  polishing_pond:'Menyempurnakan kualitas air olahan sebelum dibuang atau dimanfaatkan.',
+  sludge_drying_bed:'Mengeringkan lumpur di atas lapisan pasir dan kerikil.',
+  oil_water_separator:'Memisahkan minyak bebas dari air berdasarkan perbedaan berat jenis.',
+  custom:'Unit proses tambahan.'
+};
+var $=function(i){return document.getElementById(i);},mode='garis',last=null,cur=null,mc=document.createElement('canvas').getContext('2d');
+try{mode=localStorage.getItem('ww-flow')==='kotak'?'kotak':'garis';}catch(e){}
+function font(){return getComputedStyle(document.body).fontFamily;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function wrap(t,w,size,weight){
+  mc.font=weight+' '+size+'px '+font();var L=[],a='';
+  String(t).split(/\s+/).forEach(function(k){var j=a?a+' '+k:k;if(a&&mc.measureText(j).width>w){L.push(a);a=k;}else a=j;});
+  if(a)L.push(a);return L;
+}
+var PAL={light:{bg:'#ffffff',card:'#ffffff',head:'#0a2540',onhead:'#ffffff',ink:'#14263b',muted:'#55677c',line:'#31465e',accent:'#0565b5',ok:'#1b7a43',bad:'#b42318',na:'#8a5a00'},
+  screen:{bg:'transparent',card:'var(--card)',head:'#0a2540',onhead:'#ffffff',ink:'var(--ink)',muted:'var(--muted)',line:'var(--muted)',accent:'var(--p)',ok:'var(--ok)',bad:'var(--bad,#b42318)',na:'#8a5a00'}};
+
+/* ── model ── */
+function kotak(o,cols){
+  var W=210,GX=38,GY=46,PAD=20,items=o.units.map(function(u,i){return {id:u.id,title:(i+1)+'. '+getUnitLabel(u).replace(/ — /g,' '),body:FUNGSI[u.type]||FUNGSI.custom};});
+  var per=($('ipalPeruntukan')||{}).value,tujuan=o.tipe!=='buang'?'Dimanfaatkan kembali':per==='buang_nonkakus_drainase'?'Dibuang ke drainase atau irigasi':per?'Dibuang ke media air':'Air hasil olahan';
+  var TL=items.map(function(it){return wrap(it.title,W-24,13.5,700);}),BL=items.map(function(it){return wrap(it.body,W-28,12,500);});
+  var hh=Math.max.apply(null,TL.map(function(l){return l.length;}))*17+18,bh=Math.max.apply(null,BL.map(function(l){return l.length;}))*16+26,H=hh+bh;
+  var N=[],E=[],n=items.length+1;cols=Math.max(1,Math.min(cols,n));
+  var name=wrap(o.ip.name,W-30,12,500),sh=28+name.length*15,top=PAD+sh+34;
+  N.push({k:'term',id:'start',x:PAD,y:PAD,w:W,h:sh,title:'Air Limbah',sub:name});
+  function at(i){var r=Math.floor(i/cols),c=i%cols;if(r%2)c=cols-1-c;return {x:PAD+c*(W+GX),y:top+r*(H+GY),r:r};}
+  items.forEach(function(it,i){var p=at(i);N.push({k:'box',id:'u'+it.id,uid:it.id,x:p.x,y:p.y,w:W,h:H,hh:hh,title:TL[i],full:it.title,body:BL[i],text:it.body});});
+  var q=at(n-1),sub=wrap(tujuan,W-30,12,500),eh=Math.max(H*.7,30+sub.length*15);
+  N.push({k:'term',id:'end',x:q.x,y:q.y+(H-eh)/2,w:W,h:eh,title:'Efluen',sub:sub});
+  for(var i=1;i<N.length;i++){var a=N[i-1],b=N[i],pts,ex;
+    if(i===1||Math.abs((a.y+a.h/2)-(b.y+b.h/2))>2){pts=[[a.x+a.w/2,a.y+a.h],[b.x+b.w/2,b.y]];ex=[.5,1,.5,0];}
+    else if(b.x>a.x){pts=[[a.x+a.w,a.y+a.h/2],[b.x,b.y+b.h/2]];ex=[1,.5,0,.5];}
+    else{pts=[[a.x,a.y+a.h/2],[b.x+b.w,b.y+b.h/2]];ex=[0,.5,1,.5];}
+    E.push({a:a.id,b:b.id,pts:pts,ex:ex});}
+  var rows=Math.ceil(n/cols);
+  return {type:'kotak',w:PAD*2+cols*W+(cols-1)*GX,h:top+rows*H+(rows-1)*GY+PAD,N:N,E:E};
+}
+function garis(){
+  var li=[].slice.call(document.querySelectorAll('#rail li')),P=128,PAD=16,cy=34,N=[],E=[],maxH=0;
+  li.forEach(function(el,i){
+    var get=function(s){var x=el.querySelector(s);return x?x.textContent.trim():'';},b=el.querySelector('button'),em=el.querySelector('em'),end=el.classList.contains('rl-e');
+    var t=b?b.title:get('b'),T=wrap(t,P-12,12,700),x=PAD+i*P+P/2,h=T.length*15+(get('small')?16:0)+(get('em')?16:0);maxH=Math.max(maxH,h);
+    var col=el.style.getPropertyValue('--b').trim();
+    N.push({k:'dot',id:'n'+i,x:x-(end?13:19),y:cy-(end?13:19),w:end?26:38,h:end?26:38,cx:x,cy:cy,end:end,num:end?'':String(i),color:col,title:T,full:t,sub:get('small'),st:get('em'),sc:em?em.className:''});
+    if(i)E.push({a:'n'+(i-1),b:'n'+i,color:el.style.getPropertyValue('--a').trim()||col,pts:[[N[i-1].cx,cy],[x,cy]]});
+  });
+  return {type:'garis',w:PAD*2+li.length*P,h:cy+30+maxH+PAD,N:N,E:E};
+}
+
+/* ── gambar: daftar perintah yang dipakai SVG dan PNG ── */
+function prims(m,C){
+  var P=[],rect=function(x,y,w,h,r,fill,stroke){P.push({t:'r',x:x,y:y,w:w,h:h,r:r,fill:fill,stroke:stroke});},
+    text=function(x,y,s,size,wt,c){P.push({t:'t',x:x,y:y,s:s,size:size,wt:wt,c:c});};
+  if(m.type==='garis'){
+    m.E.forEach(function(e){P.push({t:'l',pts:e.pts,c:e.color,lw:10});});
+    m.N.forEach(function(n){
+      P.push({t:'c',x:n.cx,y:n.cy,r:n.w/2,fill:n.end?n.color:C.card,stroke:n.color,lw:4});
+      if(n.num)text(n.cx,n.cy+5,n.num,14,700,C.ink);
+      var y=n.cy+40;n.title.forEach(function(l){text(n.cx,y,l,12,700,C.ink);y+=15;});
+      if(n.sub){text(n.cx,y+1,n.sub,11.5,500,C.muted);y+=16;}
+      if(n.st)text(n.cx,y+1,n.st,11.5,700,C[n.sc]||C.na);
+    });
+    return P;
+  }
+  m.E.forEach(function(e){P.push({t:'l',pts:e.pts,c:C.line,lw:1.8,arrow:1});});
+  m.N.forEach(function(n){
+    if(n.k==='term'){rect(n.x,n.y,n.w,n.h,18,C.card,C.line);var y=n.y+n.h/2-(n.sub.length*15)/2;text(n.x+n.w/2,y+2,n.title,13.5,700,C.ink);n.sub.forEach(function(l,i){text(n.x+n.w/2,y+19+i*15,l,12,500,C.muted);});return;}
+    rect(n.x,n.y,n.w,n.h,10,C.card,C.line);
+    P.push({t:'h',x:n.x,y:n.y,w:n.w,h:n.hh,r:10,fill:C.head});
+    var ty=n.y+n.hh/2-(n.title.length-1)*8.5+5;n.title.forEach(function(l,i){text(n.x+n.w/2,ty+i*17,l,13.5,700,C.onhead);});
+    var by=n.y+n.hh+(n.h-n.hh)/2-(n.body.length-1)*8+4;n.body.forEach(function(l,i){text(n.x+n.w/2,by+i*16,l,12,500,C.ink);});
+  });
+  return P;
+}
+function topPath(p){var r=p.r;return 'M'+p.x+' '+(p.y+p.h)+'V'+(p.y+r)+'Q'+p.x+' '+p.y+' '+(p.x+r)+' '+p.y+'H'+(p.x+p.w-r)+'Q'+(p.x+p.w)+' '+p.y+' '+(p.x+p.w)+' '+(p.y+r)+'V'+(p.y+p.h)+'Z';}
+function head(a,b){var an=Math.atan2(b[1]-a[1],b[0]-a[0]),s=9;return [b,[b[0]-s*Math.cos(an-.42),b[1]-s*Math.sin(an-.42)],[b[0]-s*Math.cos(an+.42),b[1]-s*Math.sin(an+.42)]];}
+function one(p){
+  if(p.t==='r')return '<rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="'+p.r+'" style="fill:'+p.fill+';stroke:'+p.stroke+';stroke-width:1.5"/>';
+  if(p.t==='h')return '<path d="'+topPath(p)+'" style="fill:'+p.fill+'"/>';
+  if(p.t==='c')return '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" style="fill:'+p.fill+';stroke:'+p.stroke+';stroke-width:'+p.lw+'"/>';
+  if(p.t==='t')return '<text x="'+p.x+'" y="'+p.y+'" text-anchor="middle" style="fill:'+p.c+';font-size:'+p.size+'px;font-weight:'+p.wt+'">'+esc(p.s)+'</text>';
+  var a=p.pts[0],b=p.pts[1],s='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="stroke:'+p.c+';stroke-width:'+p.lw+'"/>';
+  if(p.arrow)s+='<path d="M'+head(a,b).join('L')+'Z" style="fill:'+p.c+'"/>';return s;
+}
+function paint(m){
+  var C=PAL.light,k=Math.min(3,8000/m.w,8000/m.h),cv=document.createElement('canvas');cv.width=Math.round(m.w*k);cv.height=Math.round(m.h*k);
+  var x=cv.getContext('2d'),f=font();x.scale(k,k);x.fillStyle=C.bg;x.fillRect(0,0,m.w,m.h);x.textAlign='center';
+  prims(m,C).forEach(function(p){
+    x.beginPath();
+    if(p.t==='r'){x.roundRect(p.x,p.y,p.w,p.h,p.r);x.fillStyle=p.fill;x.fill();x.strokeStyle=p.stroke;x.lineWidth=1.5;x.stroke();}
+    else if(p.t==='h'){x.fillStyle=p.fill;x.fill(new Path2D(topPath(p)));}
+    else if(p.t==='c'){x.arc(p.x,p.y,p.r,0,6.2832);x.fillStyle=p.fill;x.fill();x.strokeStyle=p.stroke;x.lineWidth=p.lw;x.stroke();}
+    else if(p.t==='t'){x.fillStyle=p.c;x.font=p.wt+' '+p.size+'px '+f;x.fillText(p.s,p.x,p.y);}
+    else{x.moveTo(p.pts[0][0],p.pts[0][1]);x.lineTo(p.pts[1][0],p.pts[1][1]);x.strokeStyle=p.c;x.lineWidth=p.lw;x.stroke();
+      if(p.arrow){var h=head(p.pts[0],p.pts[1]);x.beginPath();x.moveTo(h[0][0],h[0][1]);x.lineTo(h[1][0],h[1][1]);x.lineTo(h[2][0],h[2][1]);x.closePath();x.fillStyle=p.c;x.fill();}}
+  });
+  return cv;
+}
+
+/* ── draw.io ── */
+function hex(c){var m=String(c).match(/\d+/g);return /^rgb/.test(c)&&m?'#'+m.slice(0,3).map(function(v){return ('0'+(+v).toString(16)).slice(-2);}).join(''):c;}
+function xml(m,name){
+  var C=PAL.light,out=[],r=function(v){return Math.round(v*10)/10;};
+  var geo=function(x,y,w,h){return '<mxGeometry x="'+r(x)+'" y="'+r(y)+'" width="'+r(w)+'" height="'+r(h)+'" as="geometry"/>';};
+  var v=function(id,val,st,x,y,w,h,par){out.push('<mxCell id="'+id+'" value="'+esc(val)+'" style="'+st+'" vertex="1" parent="'+(par||'1')+'">'+geo(x,y,w,h)+'</mxCell>');};
+  var edge=function(id,e,st){out.push('<mxCell id="'+id+'" style="'+st+'" edge="1" parent="1" source="'+e.a+'" target="'+e.b+'"><mxGeometry relative="1" as="geometry"/></mxCell>');};
+  if(m.type==='garis'){
+    m.E.forEach(function(e,i){edge('e'+i,e,'html=1;endArrow=none;strokeWidth=10;strokeColor='+hex(e.color)+';exitX=0.5;exitY=0.5;entryX=0.5;entryY=0.5;');});
+    m.N.forEach(function(n){
+      v(n.id,n.num,'ellipse;html=1;fontStyle=1;fontSize=14;fontColor='+C.ink+';strokeWidth=4;strokeColor='+hex(n.color)+';fillColor='+(n.end?hex(n.color):C.card)+';',n.x,n.y,n.w,n.h);
+      var t='<b>'+esc(n.full)+'</b>'+(n.sub?'<br><font color="'+C.muted+'">'+esc(n.sub)+'</font>':'')+(n.st?'<br><b><font color="'+(C[n.sc]||C.na)+'">'+esc(n.st)+'</font></b>':'');
+      v(n.id+'t',t,'text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontSize=12;fontColor='+C.ink+';',n.cx-60,n.cy+28,120,m.h-n.cy-30);
+    });
+  }else{
+    m.E.forEach(function(e,i){var x=e.ex;edge('e'+i,e,'edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;endArrow=classic;endFill=1;strokeWidth=2;strokeColor='+C.line+';exitX='+x[0]+';exitY='+x[1]+';exitDx=0;exitDy=0;entryX='+x[2]+';entryY='+x[3]+';entryDx=0;entryDy=0;');});
+    m.N.forEach(function(n){
+      if(n.k==='term'){v(n.id,'<b>'+esc(n.title)+'</b><br>'+esc(n.sub.join(' ')),'rounded=1;arcSize=30;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=12;fontColor='+C.ink+';strokeColor='+C.line+';fillColor='+C.card+';',n.x,n.y,n.w,n.h);return;}
+      v(n.id,esc(n.full),'swimlane;rounded=1;arcSize=10;absoluteArcSize=1;startSize='+n.hh+';whiteSpace=wrap;html=1;collapsible=0;swimlaneLine=0;strokeWidth=1.5;fontStyle=1;fontSize=13;fontColor='+C.onhead+';fillColor='+C.head+';swimlaneFillColor='+C.card+';strokeColor='+C.line+';',n.x,n.y,n.w,n.h);
+      v(n.id+'f',esc(n.text),'text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=8;fontSize=12;fontColor='+C.ink+';',0,n.hh,n.w,n.h-n.hh,n.id);
+    });
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<mxfile host="app.diagrams.net"><diagram id="rangkaian" name="'+esc(name)+'"><mxGraphModel grid="1" gridSize="10" page="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>'+out.join('')+'</root></mxGraphModel></diagram></mxfile>';
+}
+
+/* ── tampilan dan tombol ── */
+function save(name,blob){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);}
+function model(){return mode==='kotak'?kotak(last,5):garis();}
+function fname(ext){return 'Rangkaian_'+(String(last.ip.name).replace(/[^\w\-]+/g,'_')||'IPAL')+'_'+mode+'.'+ext;}
+function ensure(){
+  var rail=$('rail');if(!rail)return false;if($('flowBar'))return true;
+  var bar=document.createElement('div');bar.id='flowBar';bar.className='flowbar';
+  bar.innerHTML='<span class="fl-l">Bentuk</span><div class="seg" role="group" aria-label="Bentuk rangkaian"><button type="button" data-m="garis">Garis</button><button type="button" data-m="kotak">Kotak</button></div><span class="fl-sp"></span><button type="button" class="btn-tool" data-d="png">Unduh PNG</button><button type="button" class="btn-tool" data-d="drawio">Unduh draw.io</button>';
+  var box=document.createElement('div');box.id='flowBox';box.className='flowbox';
+  rail.parentNode.insertBefore(bar,rail);rail.parentNode.insertBefore(box,rail.nextSibling);
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!last)return;
+    if(b.dataset.m){mode=b.dataset.m;try{localStorage.setItem('ww-flow',mode);}catch(x){}draw();return;}
+    var m=model();
+    if(b.dataset.d==='png')paint(m).toBlob(function(bl){save(fname('png'),bl);},'image/png');
+    else save(fname('drawio'),new Blob([xml(m,last.ip.name)],{type:'application/vnd.jgraph.mxfile;charset=utf-8'}));
+  });
+  var pick=function(e){var g=e.target.closest('[data-u]');if(!g||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();var id=+g.getAttribute('data-u');uPick(id);if(e.type==='keydown')setTimeout(function(){var n=box.querySelector('[data-u="'+id+'"]');if(n)n.focus();},150);};
+  box.addEventListener('click',pick);box.addEventListener('keydown',pick);
+  return true;
+}
+var html='';
+function draw(){
+  if(!last||!ensure())return;var bar=$('flowBar'),box=$('flowBox'),rail=$('rail'),has=!rail.hidden&&last.units.length>0;
+  bar.hidden=!has;box.hidden=!has||mode!=='kotak';rail.classList.toggle('off',mode==='kotak');
+  [].forEach.call(bar.querySelectorAll('[data-m]'),function(b){var on=b.dataset.m===mode;b.className=on?'on':'';b.setAttribute('aria-pressed',on);});
+  if(box.hidden){html='';box.innerHTML='';return;}
+  var w=box.clientWidth||rail.parentNode.clientWidth||1000,cols=Math.max(1,Math.min(5,Math.floor(w/215))),m=kotak(last,cols),C=PAL.screen;
+  var h='<svg viewBox="0 0 '+m.w+' '+m.h+'" style="max-width:'+Math.round(m.w*1.1)+'px" role="group" aria-label="Diagram kotak rangkaian unit proses">'+prims(m,C).map(one).join('')+
+    m.N.filter(function(n){return n.k==='box';}).map(function(n){return '<rect class="fl-hit'+(n.uid===cur?' on':'')+'" data-u="'+n.uid+'" tabindex="0" role="button" aria-label="'+esc(n.full+'. '+n.text)+'" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10"/>';}).join('')+'</svg>';
+  if(h!==html||!box.firstChild){html=h;box.innerHTML=h;}
+}
+var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,200);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw();});
+window.wFlow=function(o,sel){last=o;cur=sel;draw();};
 })();
 /* grafik fluktuasi: gambar ulang bila kanvas kosong, misalnya setelah laptop tidur atau driver GPU dimuat ulang */
 window.fluktCek=function(){
